@@ -347,11 +347,6 @@
    "boot_efi": false
   }
  },
- "esp": {
-  "path": "-",
-  "sha256": "-",
-  "note": "No pristine ESP tarball cached yet; OpenCore EFI is built from pinned OCLP during assembly."
- },
  "platform_data": {
   "opencore_reasons": {
    "device:PciRoot(0x0)/Pci(0x1b,0x0)": "OCLP: HDEF audio layout-id and AppleALC properties for MacBookPro8,2 (Cirrus Logic CS4206A)",
