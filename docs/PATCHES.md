@@ -272,7 +272,7 @@ Revision r1, status product. [Recipe](../patches/golden-gate-mbp161-drivers/READ
 
 ## golden-gate-mbp161-runtime-fixes
 
-Revision r1, status product. [Recipe](../patches/golden-gate-mbp161-runtime-fixes/README.md)
+Revision r2, status product. [Recipe](../patches/golden-gate-mbp161-runtime-fixes/README.md)
 
 - `usr/lib/m161_act.dylib`: whole file from hao (row mbp161_actuator_shim). Built from src/mbp161_actuator_stub.c by make (23-byte install path -> 48-byte LC_LOAD_DYLIB); interposes MTActuatorGetSystemActuationsEnabled inside WindowServer. Installed mode 0755, owner root:wheel, flags restricted.
 - `usr/lib/windowserver_filter.dylib`: from hao (row windowserver_filter_shim); 1 edit, applied by the installer, then signed: ad hoc, once, keeping the file's identifier, entitlements, flags, runtime. Installed mode 0755, owner root:wheel, flags restricted.
@@ -282,6 +282,10 @@ Revision r1, status product. [Recipe](../patches/golden-gate-mbp161-runtime-fixe
 - `System/Library/PrivateFrameworks/IO80211.framework/Versions/A/IO80211Tahoe.dylib`: whole file from hao (row mbp161_io80211_tahoe). Tahoe 25G342 IO80211 extracted via tools/cache-dylib (x86_64 cpusubtype 3) for BCM4364 kernel ABI parity. Installed mode 0755, owner root:wheel, flags restricted.
 - `System/Library/PrivateFrameworks/IO80211.framework/Versions/A/IO80211`: whole file from hao (row mbp161_io80211_compat). 26B131 IO80211 compat wrapper re-exporting IO80211Tahoe.dylib. Installed mode 0755, owner root:wheel, flags restricted.
 - `System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libMTLIGCCompilerPlugin.dylib`: whole file from hao (row mbp161_igc_plugin). Tahoe 25G342 Intel UHD 630 IGC Metal compiler plugin normalized from x86_64h to x86_64 for 26B131 dyld. Installed mode 0755, owner root:wheel, flags restricted.
+- `usr/lib/libm161_amd_mtl.dylib`: whole file from hao (row mbp161_amd_mtl_shim). Built by make from mbp161_amd_mtl_{frontend.mm,encoder.m} + lower.cpp: lowers RenderBox fragment framebuffer reads and synchronizes dirty MTLStorageModeManaged targets on AMD Navi 14. Installed mode 0755, owner root:wheel, flags restricted.
+- `System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver`: from Tahoe donor (row tahoe_mbp161_drivers); 1 edit, applied by the installer, then signed: ad hoc, once, keeping the file's identifier, entitlements, flags, runtime. Installed mode 0755, owner root:wheel, flags restricted.
+  1. `weak-load-mbp161-amd-mtl-shim`: macho.add-dylib LC_LOAD_WEAK_DYLIB /usr/lib/libm161_amd_mtl.dylib.
+     AMDRadeonX6000MTLDriver loads libm161_amd_mtl.dylib so Golden Gate RenderBox fragment framebuffer reads lower to texture reads and dirty MTLStorageModeManaged targets synchronize before signal/commit on discrete AMD Navi 14.
 
 ## golden-gate-mbp82-gpuswitch
 

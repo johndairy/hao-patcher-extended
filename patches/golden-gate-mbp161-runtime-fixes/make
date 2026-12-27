@@ -31,6 +31,21 @@ def clang_cmd() -> list[str]:
     return ["xcrun", "clang"]
 
 
+def compiler_cmd(tool: str = "clang") -> list[str]:
+    r_sdk = subprocess.run(["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"], capture_output=True, text=True)
+    r_bin = subprocess.run(["/usr/bin/xcrun", "--sdk", "macosx", "--find", tool], capture_output=True, text=True)
+    if r_sdk.returncode == 0 and r_bin.returncode == 0:
+        sdk, exe = r_sdk.stdout.strip(), r_bin.stdout.strip()
+        if Path(exe).is_file() and Path(sdk).is_dir():
+            return [exe, "-isysroot", sdk]
+    for root_cand in (Path("/"), Path("/Volumes/Macintosh SSD")):
+        clt = root_cand / "Library/Developer/CommandLineTools"
+        exe_p, sdk_p = clt / "usr/bin" / tool, clt / "SDKs/MacOSX.sdk"
+        if exe_p.is_file() and sdk_p.is_dir():
+            return [str(exe_p), "-isysroot", str(sdk_p)]
+    return ["/usr/bin/xcrun", tool]
+
+
 def run(*args) -> str:
     return subprocess.check_output(list(map(str, args)), cwd=TOP, text=True).strip()
 
@@ -54,6 +69,7 @@ def write_artifact(root: Path, slug: str, binary: Path, meta: dict, now: datetim
 def build_actuator_shim(root: Path, sources: dict, rev: int, now: datetime.datetime) -> Path:
     cc = clang_cmd()
     with tempfile.TemporaryDirectory(prefix="mbp161-actuator-") as tmp_s:
+        cc = compiler_cmd("clang")
         tmp = Path(tmp_s)
         mts_src, mts_dylib, binary = tmp / "mts_stub.c", tmp / "libmts_stub.dylib", tmp / "m161_act.dylib"
         mts_src.write_text("int MTActuatorGetSystemActuationsEnabled(void *a, void *b, void *c) { (void)a;(void)b;(void)c; return 0; }\n")
@@ -83,6 +99,7 @@ def build_io80211_pair(root: Path, donor_cache: Path, sources: dict, rev: int, n
     cache_tool = TOP / "tools/cache-dylib/cache_dylib.py"
     check_tool = TOP / "tools/cache-dylib/check.py"
     with tempfile.TemporaryDirectory(prefix="mbp161-io80211-") as tmp_s:
+        cc = compiler_cmd("clang")
         tmp = Path(tmp_s)
         iot, rep, ioc = tmp / "IO80211Tahoe.dylib", tmp / "cache-report.json", tmp / "IO80211"
         run(sys.executable, "-I", cache_tool, "extract", "--install-name", f"{IO_FW}/IO80211Tahoe.dylib",
@@ -106,6 +123,29 @@ def build_io80211_pair(root: Path, donor_cache: Path, sources: dict, rev: int, n
         return iot_dst, ioc_dst
 
 
+def build_amd_mtl_shim(root: Path, sources: dict, rev: int, now: datetime.datetime) -> Path:
+    src_dir = HERE / "src"
+    cc = compiler_cmd("clang")
+    cxx = compiler_cmd("clang++")
+    with tempfile.TemporaryDirectory(prefix="mbp161-amd-mtl-") as tmp_s:
+        tmp = Path(tmp_s)
+        enc_o = tmp / "enc.o"
+        dylib = tmp / "libm161_amd_mtl.dylib"
+        run(*cc, "-arch", "x86_64", "-mmacosx-version-min=14.0", "-O2", "-fobjc-arc",
+            "-Wall", "-Wextra", "-Werror", "-Wno-deprecated-declarations",
+            "-I", src_dir, "-c", src_dir / "mbp161_amd_mtl_encoder.m", "-o", enc_o)
+        run(*cxx, "-std=c++17", "-arch", "x86_64", "-mmacosx-version-min=14.0", "-O2", "-fobjc-arc",
+            "-Wall", "-Wextra", "-Werror", "-Wno-deprecated-declarations",
+            "-dynamiclib", "-Wl,-not_for_dyld_shared_cache", "-install_name", "/usr/lib/libm161_amd_mtl.dylib",
+            "-framework", "Foundation", "-framework", "Metal", "-framework", "IOSurface",
+            "-I", src_dir, enc_o, src_dir / "mbp161_amd_mtl_frontend.mm", src_dir / "mbp161_amd_mtl_lower.cpp", "-o", dylib)
+        run("/usr/bin/codesign", "-f", "-s", "-", "-i", "libm161_amd_mtl", dylib)
+        return write_artifact(root, "mbp161-amd-mtl-shim", dylib, {
+            "artifact": "amd-mtl-shim", "install_name": "/usr/lib/libm161_amd_mtl.dylib",
+            "revision": rev, "inputs": sources, "compiler": run(*cxx, "--version"),
+        }, now)
+
+
 def build_igc_plugin(root: Path, donor_sys: Path, sources: dict, rev: int, now: datetime.datetime) -> Path:
     src = donor_sys / IGC_REL
     with tempfile.TemporaryDirectory(prefix="mbp161-igc-") as tmp_s:
@@ -125,9 +165,10 @@ def build_igc_plugin(root: Path, donor_sys: Path, sources: dict, rev: int, now: 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
-    ap.add_argument("--xpc", type=Path, required=True)
+    ap.add_argument("--xpc", type=Path, default=None)
     ap.add_argument("--donor-system", type=Path, default=None)
     ap.add_argument("--donor-cache", type=Path, default=None)
+    ap.add_argument("--only", choices=("actuator", "amd-mtl", "mtlcompiler", "io80211", "igc"), default=None)
     args = ap.parse_args()
     args.root.mkdir(parents=True, exist_ok=True)
     rev = json.loads((HERE / "patch.json").read_text())["revision"]
@@ -137,22 +178,28 @@ def main() -> None:
         if p.is_file()
     }
     now = datetime.datetime.now(datetime.timezone.utc)
-    result = {
-        "mbp161_actuator_shim": str(build_actuator_shim(args.root, sources, rev, now)),
-        "mbp161_mtlcompiler_service": str(build_mtl_artifact(args.root, args.xpc, sources, rev, now)),
-    }
-    dsys = args.donor_system
-    if dsys is None:
-        for cand in (Path("/Volumes/Macintosh SSD"), Path("/")):
-            if (cand / IGC_REL).is_file() and (cand / "System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64h").is_file():
-                dsys = cand
-                break
-    dcache = args.donor_cache or (dsys / "System/Cryptexes/OS/System/Library/dyld" if dsys else None)
-    if dsys and dcache and (dcache / "dyld_shared_cache_x86_64h").is_file():
-        iot, ioc = build_io80211_pair(args.root, dcache, sources, rev, now)
-        result["mbp161_io80211_tahoe"] = str(iot)
-        result["mbp161_io80211_compat"] = str(ioc)
-        result["mbp161_igc_plugin"] = str(build_igc_plugin(args.root, dsys, sources, rev, now))
+    result = {}
+    if args.only in (None, "actuator"):
+        result["mbp161_actuator_shim"] = str(build_actuator_shim(args.root, sources, rev, now))
+    if args.only in (None, "amd-mtl"):
+        result["mbp161_amd_mtl_shim"] = str(build_amd_mtl_shim(args.root, sources, rev, now))
+    if args.only in (None, "mtlcompiler") and args.xpc is not None:
+        result["mbp161_mtlcompiler_service"] = str(build_mtl_artifact(args.root, args.xpc, sources, rev, now))
+    if args.only in (None, "io80211", "igc"):
+        dsys = args.donor_system
+        if dsys is None:
+            for cand in (Path("/"), Path("/Volumes/Macintosh SSD")):
+                if (cand / IGC_REL).is_file() and (cand / "System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64h").is_file():
+                    dsys = cand
+                    break
+        dcache = args.donor_cache or (dsys / "System/Cryptexes/OS/System/Library/dyld" if dsys else None)
+        if dsys and dcache and (dcache / "dyld_shared_cache_x86_64h").is_file():
+            if args.only in (None, "io80211"):
+                iot, ioc = build_io80211_pair(args.root, dcache, sources, rev, now)
+                result["mbp161_io80211_tahoe"] = str(iot)
+                result["mbp161_io80211_compat"] = str(ioc)
+            if args.only in (None, "igc"):
+                result["mbp161_igc_plugin"] = str(build_igc_plugin(args.root, dsys, sources, rev, now))
     print(json.dumps(result))
 
 

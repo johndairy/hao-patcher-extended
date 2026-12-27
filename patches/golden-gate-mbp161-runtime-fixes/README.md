@@ -24,6 +24,9 @@ python3 -I -B -m unittest discover -s patches/golden-gate-mbp161-runtime-fixes/t
 
 NEEDS VALIDATION: Boot-tested on physical `MacBookPro16,1` (`Mac-E1008331FDC96864`, Core i9-9980HK, UHD 630 + Radeon Pro 5500M, `26B131` with `25G342` donor, 2026-12-23): boots cleanly to the desktop with full dual-GPU Metal acceleration, Force Touch trackpad, Touch Bar, `BCM4364` (`en0`) Wi-Fi scanning/association and Control Center menu bar item, and `MacBook Pro (16-inch, 2019)` in About This Mac. Known limitations: internal T2 speakers remain silent (`BridgeAudioSP.driver` is `x86_64`-only while `coreaudiod` runs `arm64e` under `hao`), and `Maps.app` (`VectorKit`) requires Automatic Graphics Switching (`gpuswitch 2`); end-to-end fresh image rebuild validation pending.
 
+- `mbp161_amd_mtl_shim` (`/usr/lib/libm161_amd_mtl.dylib`): weak-linked onto Tahoe `25G342`'s `AMDRadeonX6000MTLDriver` (`edits/amd-mtl-driver.json`) to lower specialized Golden Gate `RenderBox` fragment framebuffer reads (`[[color(N)]]`) into explicit texture reads with `textureBarrier` and automatically synchronize dirty `MTLStorageModeManaged` targets before `encodeSignalEvent:value:` and `commit` on discrete AMD Navi 14.
+
 ## Revisions
+- r2 2026-12-27 Add `mbp161_amd_mtl_shim` (`/usr/lib/libm161_amd_mtl.dylib`) and `edits/amd-mtl-driver.json` for discrete AMD Navi 14 `RenderBox` framebuffer-read lowering and `MTLStorageModeManaged` synchronization.
 
 - r1 2026-12-21 MacBookPro16,1 26B131 runtime fixes: WindowServer Force Touch actuator interposer, 3-slice RTLD_GLOBAL MTLCompilerService with x86_64 Intel IGC compiler plugin, and Tahoe 25G342 IO80211 compatibility wrapper for BCM4364 Wi-Fi.

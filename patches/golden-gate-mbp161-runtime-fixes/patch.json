@@ -1,5 +1,5 @@
 {
- "revision": 1,
+ "revision": 2,
  "pack": "mbp161",
  "stage": "oclp-hook",
  "status": "product",
@@ -9,7 +9,8 @@
   "mbp161_mtlcompiler_service",
   "mbp161_io80211_tahoe",
   "mbp161_io80211_compat",
-  "mbp161_igc_plugin"
+  "mbp161_igc_plugin",
+  "mbp161_amd_mtl_shim"
  ],
  "files": [
   {
@@ -90,6 +91,32 @@
     "row": "mbp161_igc_plugin",
     "note": "Tahoe 25G342 Intel UHD 630 IGC Metal compiler plugin normalized from x86_64h to x86_64 for 26B131 dyld"
    },
+   "install": {
+    "mode": "0755",
+    "owner": "root:wheel",
+    "flags": [
+     "restricted"
+    ]
+   }
+  },
+  {
+   "path": "usr/lib/libm161_amd_mtl.dylib",
+   "origin": {
+    "kind": "hao",
+    "row": "mbp161_amd_mtl_shim",
+    "note": "built by make from mbp161_amd_mtl_{frontend.mm,encoder.m} + lower.cpp: lowers RenderBox fragment framebuffer reads and synchronizes dirty MTLStorageModeManaged targets on AMD Navi 14"
+   },
+   "install": {
+    "mode": "0755",
+    "owner": "root:wheel",
+    "flags": [
+     "restricted"
+    ]
+   }
+  },
+  {
+   "path": "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+   "edits": "edits/amd-mtl-driver.json",
    "install": {
     "mode": "0755",
     "owner": "root:wheel",

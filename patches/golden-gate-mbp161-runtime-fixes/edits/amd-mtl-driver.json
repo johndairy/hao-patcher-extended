@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "path": "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+ "arch": "x86_64",
+ "origin": {
+  "kind": "tahoe",
+  "row": "tahoe_mbp161_drivers",
+  "note": "after golden-gate-mbp161-drivers: appends weak load of /usr/lib/libm161_amd_mtl.dylib to Tahoe 25G342 AMDRadeonX6000MTLDriver"
+ },
+ "applied_by": "installer",
+ "edits": [
+  {
+   "id": "weak-load-mbp161-amd-mtl-shim",
+   "kind": "op",
+   "op": "macho.add-dylib",
+   "args": {
+    "path": "/usr/lib/libm161_amd_mtl.dylib",
+    "weak": true,
+    "timestamp": 2,
+    "current_version": 0,
+    "compat_version": 0
+   },
+   "reason": "AMDRadeonX6000MTLDriver loads libm161_amd_mtl.dylib so Golden Gate RenderBox fragment framebuffer reads lower to texture reads and dirty MTLStorageModeManaged targets synchronize before signal/commit on discrete AMD Navi 14"
+  }
+ ],
+ "sign": {
+  "mode": "adhoc",
+  "preserve": [
+   "identifier",
+   "entitlements",
+   "flags",
+   "runtime"
+  ]
+ }
+}

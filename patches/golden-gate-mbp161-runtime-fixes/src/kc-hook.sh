@@ -40,6 +40,20 @@ put 755 "$IOC_SRC" "$S/System/Library/PrivateFrameworks/IO80211.framework/Versio
 IGC_SRC=${MBP161_IGC_PLUGIN:-$H/inputs/mbp161_igc_plugin}
 [ -f "$IGC_SRC" ] || IGC_SRC="$H/inputs/mbp161_igc_plugin/libMTLIGCCompilerPlugin.dylib"
 put 755 "$IGC_SRC" "$S/System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libMTLIGCCompilerPlugin.dylib"
+AMD_SHIM_SRC=${MBP161_AMD_MTL_SHIM:-$H/inputs/mbp161_amd_mtl_shim}
+[ -f "$AMD_SHIM_SRC" ] || AMD_SHIM_SRC="$H/inputs/mbp161_amd_mtl_shim/libm161_amd_mtl.dylib"
+put 755 "$AMD_SHIM_SRC" "$S/usr/lib/libm161_amd_mtl.dylib"
+AMD_DRV="$S/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver"
+if [ -f "$AMD_DRV" ]; then
+  AMD_ID=$(codesign -dv "$AMD_DRV" 2>&1 | sed -n 's/^Identifier=//p')
+  "$PY" -I "$H/add_weak_dylib.py" "$AMD_DRV" "$W/AMDRadeonX6000MTLDriver" "/usr/lib/libm161_amd_mtl.dylib"
+  if [ -n "$AMD_ID" ]; then
+    codesign -f -s - -i "$AMD_ID" --preserve-metadata=entitlements,flags,runtime "$W/AMDRadeonX6000MTLDriver"
+  else
+    codesign -f -s - --preserve-metadata=entitlements,flags,runtime "$W/AMDRadeonX6000MTLDriver"
+  fi
+  put 755 "$W/AMDRadeonX6000MTLDriver" "$AMD_DRV"
+fi
 chflags noschg,nouchg,norestricted "$STUBS" 2>/dev/null || true
 grep -v "System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService" "$STUBS" > "$W/stub-identities" || true
 cat "$W/stub-identities" > "$STUBS"
