@@ -16,7 +16,8 @@ class DesktopDefaultsTest(unittest.TestCase):
         cmd = gpu_pl["ProgramArguments"][2]
         self.assertIn("/Library/Preferences/com.apple.PowerManagement.plist", cmd)
         self.assertNotIn("SystemConfiguration/com.apple.PowerManagement.plist", cmd)
-        self.assertIn("IGAccelSurface", cmd)
+        self.assertNotIn("kickstart", cmd)
+        self.assertNotIn("WindowServer", cmd)
         self.assertIn("_NSSolariumEnabled", cmd)
 
         abt_pl = plistlib.loads((PATCH / "src/local.hao.about-mac-model.plist").read_bytes())

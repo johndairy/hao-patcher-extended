@@ -1,5 +1,5 @@
 {
- "revision": 3,
+ "revision": 4,
  "pack": "mbp161",
  "stage": "post",
  "inputs": [],
@@ -10,7 +10,7 @@
    "path": "Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist",
    "origin": {
     "kind": "hao",
-    "note": "launchd daemon (root 644, Data volume): reads /Library/Preferences/com.apple.PowerManagement.plist GPUSwitch, enforces pmset -a gpuswitch, restarts WindowServer once if first-boot IGAccelSurface race occurred in dgpu mode, and reinforces loginwindow/SecurityAgent _NSSolariumEnabled opt-outs"
+    "note": "launchd daemon (root 644, Data volume): reads /Library/Preferences/com.apple.PowerManagement.plist GPUSwitch, enforces pmset -a gpuswitch without restarting WindowServer, and reinforces loginwindow/SecurityAgent _NSSolariumEnabled opt-outs"
    }
   },
   {

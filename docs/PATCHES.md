@@ -252,9 +252,9 @@ Revision r15, status product. [Recipe](../patches/golden-gate-live-text-shared/R
 
 ## golden-gate-mbp161-desktop-defaults
 
-Revision r3, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defaults/README.md)
+Revision r4, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defaults/README.md)
 
-- `Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist`: whole file from hao. Launchd daemon (root 644, Data volume): reads /Library/Preferences/com.apple.PowerManagement.plist GPUSwitch, enforces pmset -a gpuswitch, restarts WindowServer once if first-boot IGAccelSurface race occurred in dgpu mode, and reinforces loginwindow/SecurityAgent _NSSolariumEnabled opt-outs.
+- `Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist`: whole file from hao. Launchd daemon (root 644, Data volume): reads /Library/Preferences/com.apple.PowerManagement.plist GPUSwitch, enforces pmset -a gpuswitch without restarting WindowServer, and reinforces loginwindow/SecurityAgent _NSSolariumEnabled opt-outs.
 - `Library/LaunchAgents/local.hao.about-mac-model.plist`: whole file from hao. Launchd agent (root 644, Data volume): populates com.apple.SystemProfiler model subtitle (16-inch, 2019), seeds user loginwindow _NSSolariumEnabled=false, and repairs 0-byte EncodedOptionValues in com.apple.wallpaper/Store/Index.plist.
 - `Library/Preferences/FeatureFlags/Domain/LoginUIKit.plist`: whole file from hao. FeatureFlags override (root 644, Data volume): disables LoginUIKit/Solarium on Data volume.
 - `Library/Preferences/com.apple.loginwindow.plist`: whole file from hao. Data volume; apply.sh seeds AppKit _NSSolariumEnabled=false and NSSolariumEnabled=false for loginwindow before first boot. Seed (macOS changes it after install): Loginwindow updates RecentUsers and console session state at boot and login.

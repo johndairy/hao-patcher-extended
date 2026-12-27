@@ -186,7 +186,7 @@ def _hao_fix_wallpaper_index():
 _hao_fix_wallpaper_index()
 
 def _hao_seed_user_lockscreen_defaults():
-    for _k in ("_NSSolariumEnabled", "NSSolariumEnabled", "_NSGlassEnabled", "NSGlassEnabled", "SolariumEnabled"):
+    for _k in ("_NSSolariumEnabled", "NSSolariumEnabled", "SolariumEnabled"):
         subprocess.run(["/usr/bin/defaults", "write", "com.apple.loginwindow", _k, "-bool", "false"], check=False, capture_output=True)
 
 _hao_seed_user_lockscreen_defaults()

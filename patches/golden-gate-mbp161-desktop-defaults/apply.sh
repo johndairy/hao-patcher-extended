@@ -46,8 +46,6 @@ for F in \
     [ -f "$F" ] || plutil -create xml1 "$F"
     plutil -replace "_NSSolariumEnabled" -bool NO "$F"
     plutil -replace "NSSolariumEnabled" -bool NO "$F"
-    plutil -replace "_NSGlassEnabled" -bool NO "$F"
-    plutil -replace "NSGlassEnabled" -bool NO "$F"
     plutil -replace "SolariumEnabled" -bool NO "$F"
     [ "${HAO_TEST_NONROOT:-}" = "1" ] || chown root:wheel "$F"
     chmod 0644 "$F"
