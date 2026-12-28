@@ -143,6 +143,7 @@ class DeclarationAndRuntimeFixesTest(unittest.TestCase):
 #import <Metal/Metal.h>
 #include <dlfcn.h>
 #include <stdlib.h>
+#include <string.h>
 @interface NSObject (M161NoCopySPI)
 - (id<MTLTexture>)newTextureWithBytesNoCopy:(void *)p length:(NSUInteger)l descriptor:(MTLTextureDescriptor *)d deallocator:(void (^)(void *, NSUInteger))b;
 @end
@@ -360,6 +361,169 @@ int main(int argc, const char **argv) {
             cov4[0] < 0.62f || cov4[0] > 0.63f || cov4[1] < 0.74f || cov4[1] > 0.76f) {
             fprintf(stderr, "dual fb_read failed: px4=0x%08x cov=(%f,%f)\n", px4, cov4[0], cov4[1]);
             return 1;
+        }
+
+        // Liquid Glass discrete-VRAM checks:
+        // (a) Managed MTLBuffer (& NoCopy) -> Shared coherent coercion + safe didModifyRange:/synchronizeResource: no-ops
+        NSString *cohMSL = @"#include <metal_stdlib>\nusing namespace metal;\n"
+                           @"kernel void k_buf(constant uint *inB [[buffer(0)]], device uint *outB [[buffer(1)]]) {\n"
+                           @"  outB[0] = inB[0];\n}\n"
+                           @"kernel void k_poison(texture2d<half, access::write> t [[texture(0)]], uint2 gid [[thread_position_in_grid]]) {\n"
+                           @"  t.write(as_type<half4>(ushort4(0x7e00, 0x7e00, 0x7e00, 0x7e00)), gid);\n}\n"
+                           @"kernel void k_backdrop(texture2d<float, access::write> t [[texture(0)]], uint2 gid [[thread_position_in_grid]]) {\n"
+                           @"  t.write(float4(0.25, 0.5, 0.75, 1.0), gid);\n}\n";
+        id<MTLLibrary> plib = [amd newLibraryWithSource:cohMSL options:opts error:&err];
+        if (!plib) { fprintf(stderr, "cohMSL err: %s\n", err.localizedDescription.UTF8String); return 1; }
+        id<MTLComputePipelineState> kbufPSO = [amd newComputePipelineStateWithFunction:[plib newFunctionWithName:@"k_buf"] error:&err];
+        id<MTLComputePipelineState> pcps = [amd newComputePipelineStateWithFunction:[plib newFunctionWithName:@"k_poison"] error:&err];
+        id<MTLComputePipelineState> bcps = [amd newComputePipelineStateWithFunction:[plib newFunctionWithName:@"k_backdrop"] error:&err];
+        if (!kbufPSO || !pcps || !bcps) { fprintf(stderr, "compute PSO err\n"); return 1; }
+
+        id<MTLBuffer> mbuf = [amd newBufferWithLength:256 options:MTLResourceStorageModeManaged];
+        id<MTLBuffer> obuf = [amd newBufferWithLength:16 options:MTLResourceStorageModeShared];
+        if (!mbuf || mbuf.storageMode != MTLStorageModeShared) {
+            fprintf(stderr, "expected Managed->Shared buffer coercion, got %lu\n", mbuf ? (unsigned long)mbuf.storageMode : 999UL);
+            return 1;
+        }
+        *(uint32_t *)mbuf.contents = 0x11223344;
+        [mbuf didModifyRange:NSMakeRange(0, 4)];
+        id<MTLCommandBuffer> cbb1 = [q commandBuffer];
+        id<MTLBlitCommandEncoder> blb1 = [cbb1 blitCommandEncoder];
+        [blb1 synchronizeResource:mbuf];
+        [blb1 endEncoding];
+        id<MTLComputeCommandEncoder> ceb1 = [cbb1 computeCommandEncoder];
+        [ceb1 setComputePipelineState:kbufPSO];
+        [ceb1 setBuffer:mbuf offset:0 atIndex:0];
+        [ceb1 setBuffer:obuf offset:0 atIndex:1];
+        [ceb1 dispatchThreads:MTLSizeMake(1, 1, 1) threadsPerThreadgroup:MTLSizeMake(1, 1, 1)];
+        [ceb1 endEncoding];
+        [cbb1 commit];
+        [cbb1 waitUntilCompleted];
+        if (*(uint32_t *)obuf.contents != 0x11223344) { fprintf(stderr, "initial mbuf read failed\n"); return 1; }
+
+        *(uint32_t *)mbuf.contents = 0xdeadbeef;
+        id<MTLCommandBuffer> cbb2 = [q commandBuffer];
+        id<MTLComputeCommandEncoder> ceb2 = [cbb2 computeCommandEncoder];
+        [ceb2 setComputePipelineState:kbufPSO];
+        [ceb2 setBuffer:mbuf offset:0 atIndex:0];
+        [ceb2 setBuffer:obuf offset:0 atIndex:1];
+        [ceb2 dispatchThreads:MTLSizeMake(1, 1, 1) threadsPerThreadgroup:MTLSizeMake(1, 1, 1)];
+        [ceb2 endEncoding];
+        [cbb2 commit];
+        [cbb2 waitUntilCompleted];
+        if (*(uint32_t *)obuf.contents != 0xdeadbeef) {
+            fprintf(stderr, "unsynced mbuf CPU write was stale: 0x%08x\n", *(uint32_t *)obuf.contents);
+            return 1;
+        }
+
+        void *ncBuf2 = NULL;
+        posix_memalign(&ncBuf2, 4096, 4096);
+        *(uint32_t *)ncBuf2 = 0x55667788;
+        id<MTLBuffer> ncMtlBuf = [amd newBufferWithBytesNoCopy:ncBuf2 length:4096 options:MTLResourceStorageModeManaged deallocator:nil];
+        if (!ncMtlBuf || ncMtlBuf.storageMode != MTLStorageModeShared) {
+            free(ncBuf2);
+            fprintf(stderr, "newBufferWithBytesNoCopy Managed->Shared coercion failed\n");
+            return 1;
+        }
+        [ncMtlBuf didModifyRange:NSMakeRange(0, 4)];
+        ncMtlBuf = nil;
+        free(ncBuf2);
+
+        // (b) Recycled Private & MTLHeap-aliased RGBA16Float NaN sanitization on MTLLoadActionDontCare
+        MTLHeapDescriptor *hd = [MTLHeapDescriptor new];
+        hd.size = 2 * 1024 * 1024;
+        hd.storageMode = MTLStorageModeShared;
+        hd.hazardTrackingMode = MTLHazardTrackingModeUntracked;
+        id<MTLHeap> heap = [amd newHeapWithDescriptor:hd];
+        if (!heap || heap.storageMode != MTLStorageModePrivate || heap.hazardTrackingMode != MTLHazardTrackingModeTracked) {
+            fprintf(stderr, "heap coercion failed: %p sm=%lu hz=%lu\n", (__bridge void *)heap,
+                    heap ? (unsigned long)heap.storageMode : 999UL, heap ? (unsigned long)heap.hazardTrackingMode : 999UL);
+            return 1;
+        }
+        MTLTextureDescriptor *htd = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA16Float width:32 height:32 mipmapped:NO];
+        htd.storageMode = MTLStorageModePrivate;
+        htd.hazardTrackingMode = MTLHazardTrackingModeUntracked;
+        htd.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+        id<MTLTexture> htex1 = [heap newTextureWithDescriptor:htd];
+        if (!htex1 || htex1.hazardTrackingMode != MTLHazardTrackingModeTracked) {
+            fprintf(stderr, "heap tex hazard coercion failed\n"); return 1;
+        }
+        id<MTLCommandBuffer> cbp = [q commandBuffer];
+        id<MTLComputeCommandEncoder> cep = [cbp computeCommandEncoder];
+        [cep setComputePipelineState:pcps];
+        [cep setTexture:htex1 atIndex:0];
+        [cep dispatchThreads:MTLSizeMake(32, 32, 1) threadsPerThreadgroup:MTLSizeMake(8, 8, 1)];
+        [cep endEncoding];
+        [cbp commit];
+        [cbp waitUntilCompleted];
+        [htex1 makeAliasable];
+        htex1 = nil;
+
+        id<MTLTexture> htex2 = [heap newTextureWithDescriptor:htd];
+        MTLTextureDescriptor *stgd = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA16Float width:32 height:32 mipmapped:NO];
+        stgd.storageMode = MTLStorageModeManaged;
+        id<MTLTexture> stg = [amd newTextureWithDescriptor:stgd];
+
+        MTLRenderPassDescriptor *dcPass = [MTLRenderPassDescriptor renderPassDescriptor];
+        dcPass.colorAttachments[0].texture = htex2;
+        dcPass.colorAttachments[0].loadAction = MTLLoadActionDontCare;
+        dcPass.colorAttachments[0].storeAction = MTLStoreActionStore;
+        dcPass.colorAttachments[0].clearColor = MTLClearColorMake(0.9, 0.7, 0.5, 1.0);
+        id<MTLCommandBuffer> cbdc = [q commandBuffer];
+        [[cbdc renderCommandEncoderWithDescriptor:dcPass] endEncoding];
+        if (dcPass.colorAttachments[0].loadAction != MTLLoadActionDontCare) {
+            fprintf(stderr, "caller RenderPassDescriptor mutated in place\n"); return 1;
+        }
+        id<MTLBlitCommandEncoder> bldc = [cbdc blitCommandEncoder];
+        [bldc copyFromTexture:htex2 toTexture:stg];
+        [bldc endEncoding];
+        [cbdc commit];
+        [cbdc waitUntilCompleted];
+
+        uint16_t hbuf[32 * 32 * 4];
+        memset(hbuf, 0xff, sizeof(hbuf));
+        [stg getBytes:hbuf bytesPerRow:32 * 8 fromRegion:MTLRegionMake2D(0, 0, 32, 32) mipmapLevel:0];
+        for (int i = 0; i < 32 * 32 * 4; ++i) {
+            if (hbuf[i] != 0) {
+                fprintf(stderr, "DontCare aliased RGBA16Float retained non-zero/NaN 0x%04x at %d\n", hbuf[i], i);
+                return 1;
+            }
+        }
+
+        // (c) IOSurface sm=0 -> Managed uniformity + Compute->Blit barrier check
+        NSDictionary *sprops2 = @{(id)kIOSurfaceWidth:@16, (id)kIOSurfaceHeight:@16, (id)kIOSurfaceBytesPerElement:@4, (id)kIOSurfacePixelFormat:@(0x42475241)};
+        IOSurfaceRef surf2 = IOSurfaceCreate((__bridge CFDictionaryRef)sprops2);
+        MTLTextureDescriptor *iosd = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm width:16 height:16 mipmapped:NO];
+        iosd.storageMode = MTLStorageModeShared;
+        iosd.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
+        id<MTLTexture> ioSharedCoerced = [amd newTextureWithDescriptor:iosd iosurface:surf2 plane:0];
+        CFRelease(surf2);
+        if (!ioSharedCoerced || ioSharedCoerced.storageMode != MTLStorageModeManaged) {
+            fprintf(stderr, "IOSurface sm=0->Managed coercion failed\n"); return 1;
+        }
+
+        MTLTextureDescriptor *cbd = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm width:16 height:16 mipmapped:NO];
+        cbd.storageMode = MTLStorageModePrivate;
+        cbd.usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+        id<MTLTexture> ctex = [amd newTextureWithDescriptor:cbd];
+        MTLTextureDescriptor *crd = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm width:16 height:16 mipmapped:NO];
+        crd.storageMode = MTLStorageModeManaged;
+        id<MTLTexture> cstage = [amd newTextureWithDescriptor:crd];
+        id<MTLCommandBuffer> cbc = [q commandBuffer];
+        id<MTLComputeCommandEncoder> cec = [cbc computeCommandEncoder];
+        [cec setComputePipelineState:bcps];
+        [cec setTexture:ctex atIndex:0];
+        [cec dispatchThreads:MTLSizeMake(16, 16, 1) threadsPerThreadgroup:MTLSizeMake(8, 8, 1)];
+        [cec endEncoding];
+        id<MTLBlitCommandEncoder> blc = [cbc blitCommandEncoder];
+        [blc copyFromTexture:ctex toTexture:cstage];
+        [blc endEncoding];
+        [cbc commit];
+        [cbc waitUntilCompleted];
+        uint32_t cpx = 0;
+        [cstage getBytes:&cpx bytesPerRow:64 fromRegion:MTLRegionMake2D(4, 4, 1, 1) mipmapLevel:0];
+        if (cpx != 0xffbf8040) {
+            fprintf(stderr, "compute->blit barrier readback failed: 0x%08x\n", cpx); return 1;
         }
     }
     return 0;

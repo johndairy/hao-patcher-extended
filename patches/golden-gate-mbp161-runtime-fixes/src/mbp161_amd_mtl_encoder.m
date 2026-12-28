@@ -12,13 +12,20 @@
 typedef id (*FBNewPipeline)(id,SEL,id,NSUInteger,id *,NSError **) __attribute__((ns_returns_retained));
 typedef id (*FBNewQueue)(id,SEL) __attribute__((ns_returns_retained));
 typedef id (*FBNewQueueCount)(id,SEL,NSUInteger) __attribute__((ns_returns_retained));
-typedef id (*FBNewQueueDesc)(id,SEL,id) __attribute__((ns_returns_retained));
-typedef id (*FBNewTexture)(id,SEL,id) __attribute__((ns_returns_retained));
-typedef id (*FBNewIOTexture)(id,SEL,id,IOSurfaceRef,NSUInteger) __attribute__((ns_returns_retained));
+typedef id (*M161NewQueueDesc)(id,SEL,id) __attribute__((ns_returns_retained));
+typedef id (*M161NewTexture)(id,SEL,id) __attribute__((ns_returns_retained));
+typedef id (*M161NewIOTexture)(id,SEL,id,IOSurfaceRef,NSUInteger) __attribute__((ns_returns_retained));
+typedef id (*M161NewHeap)(id,SEL,id) __attribute__((ns_returns_retained));
+typedef id (*M161NewHeapTex)(id,SEL,id) __attribute__((ns_returns_retained));
+typedef id (*M161NewHeapTexOff)(id,SEL,id,NSUInteger) __attribute__((ns_returns_retained));
+typedef id (*M161NewBufLen)(id,SEL,NSUInteger,MTLResourceOptions) __attribute__((ns_returns_retained));
+typedef id (*M161NewBufBytes)(id,SEL,const void *,NSUInteger,MTLResourceOptions) __attribute__((ns_returns_retained));
+typedef id (*M161NewBufNoCopy)(id,SEL,void *,NSUInteger,MTLResourceOptions,id) __attribute__((ns_returns_retained));
+typedef id (*M161NewHeapBufOff)(id,SEL,NSUInteger,MTLResourceOptions,NSUInteger) __attribute__((ns_returns_retained));
 
 static char pipelineKey, encoderKey, hooksKey, parallelKey, parallelHooksKey, deviceHooksKey, queueHooksKey, commandHooksKey;
-static char computeHooksKey, blitHooksKey, cmdStateKey, weakCBKey;
-static ptrdiff_t gCurrentEncoderIvarOffset = -1;
+static char gM161ComputeHooksKey, gM161ComputeDispatchedKey, gM161BlitHooksKey, gM161HeapHooksKey, gM161MtlBufferHooksKey, gM161CmdStateKey, gM161WeakCBKey;
+static ptrdiff_t gM161CurrentEncoderIvarOffset = -1;
 @interface FBState : NSObject
 @property MTLRenderPassDescriptor *pass;
 @property NSArray<NSDictionary *> *bindings;
@@ -146,7 +153,7 @@ static void bufferHooks(Class c,BOOL vertex) {
     });
 }
 
-static BOOL hasHook(Class c, const void *key) {
+static BOOL m161HasHook(Class c, const void *key) {
     for (Class cur = c; cur; cur = class_getSuperclass(cur)) {
         if (objc_getAssociatedObject(cur, key)) return YES;
     }
@@ -157,14 +164,14 @@ static BOOL hasHook(Class c, const void *key) {
 @end
 @implementation M161WeakCB
 @end
-static void attachWeakCB(id enc, id<MTLCommandBuffer> cb) {
+static void m161AttachWeakCB(id enc, id<MTLCommandBuffer> cb) {
     if (!enc || !cb) return;
     M161WeakCB *box = [M161WeakCB new];
     box.cb = cb;
-    objc_setAssociatedObject(enc, &weakCBKey, box, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(enc, &gM161WeakCBKey, box, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
-static id<MTLCommandBuffer> weakCBFor(id enc) {
-    M161WeakCB *box = enc ? objc_getAssociatedObject(enc, &weakCBKey) : nil;
+static id<MTLCommandBuffer> m161WeakCBFor(id enc) {
+    M161WeakCB *box = enc ? objc_getAssociatedObject(enc, &gM161WeakCBKey) : nil;
     return box ? box.cb : nil;
 }
 @interface M161CmdState : NSObject
@@ -177,57 +184,78 @@ static id<MTLCommandBuffer> weakCBFor(id enc) {
     return self;
 }
 @end
-static id<MTLTexture> rootManagedTexture(id<MTLTexture> tex) {
+static id<MTLTexture> m161RootManagedTexture(id<MTLTexture> tex) {
     if (!tex) return nil;
     id<MTLTexture> cur = tex;
     while (cur.parentTexture) cur = cur.parentTexture;
-    if (cur.buffer || cur.framebufferOnly || cur.storageMode != MTLStorageModeManaged || cur.sampleCount > 1) return nil;
+    if (cur.buffer || cur.iosurface || cur.framebufferOnly || cur.storageMode != MTLStorageModeManaged || cur.sampleCount > 1) return nil;
     return cur;
 }
-static M161CmdState *cmdStateFor(id cb, BOOL create) {
+static M161CmdState *m161CmdStateFor(id cb, BOOL create) {
     if (!cb) return nil;
-    M161CmdState *cs = objc_getAssociatedObject(cb, &cmdStateKey);
+    M161CmdState *cs = objc_getAssociatedObject(cb, &gM161CmdStateKey);
     if (!cs && create) {
         cs = [M161CmdState new];
-        objc_setAssociatedObject(cb, &cmdStateKey, cs, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(cb, &gM161CmdStateKey, cs, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
     return cs;
 }
-static void markManagedTextureDirty(id cb, id<MTLTexture> tex) {
-    id<MTLTexture> root = rootManagedTexture(tex);
+static void m161MarkManagedTextureDirty(id cb, id<MTLTexture> tex) {
+    id<MTLTexture> root = m161RootManagedTexture(tex);
     if (!root || !cb) return;
-    M161CmdState *cs = cmdStateFor(cb, YES);
+    M161CmdState *cs = m161CmdStateFor(cb, YES);
     @synchronized(cs) {
         if (![cs.managedDirty containsObject:root]) [cs.managedDirty addObject:root];
     }
 }
-static void unmarkManagedResource(id cb, id res) {
-    M161CmdState *cs = cmdStateFor(cb, NO);
+static void m161UnmarkManagedResource(id cb, id res) {
+    M161CmdState *cs = m161CmdStateFor(cb, NO);
     if (!cs || !res) return;
     @synchronized(cs) { [cs.managedDirty removeObject:res]; }
 }
-static void recordPassManagedTargets(id cb, MTLRenderPassDescriptor *passCopy) {
+static void m161RecordPassManagedTargets(id cb, MTLRenderPassDescriptor *passCopy) {
     if (!cb || !passCopy) return;
     for (NSUInteger i = 0; i < 8; ++i) {
         MTLRenderPassColorAttachmentDescriptor *ca = passCopy.colorAttachments[i];
         if (!ca) continue;
         MTLStoreAction sa = ca.storeAction;
         if (ca.texture && sa != MTLStoreActionDontCare && sa != MTLStoreActionMultisampleResolve)
-            markManagedTextureDirty(cb, ca.texture);
+            m161MarkManagedTextureDirty(cb, ca.texture);
         if (ca.resolveTexture && (sa == MTLStoreActionMultisampleResolve || sa == MTLStoreActionStoreAndMultisampleResolve))
-            markManagedTextureDirty(cb, ca.resolveTexture);
+            m161MarkManagedTextureDirty(cb, ca.resolveTexture);
     }
 }
-static BOOL hasActiveEncoder(id cb) {
-    if (!cb || gCurrentEncoderIvarOffset < 0) return NO;
+static MTLRenderPassDescriptor *m161SanitizeDiscreteRenderPass(MTLRenderPassDescriptor *desc) {
+    if (!desc) return desc;
+    BOOL needsClear = NO;
+    for (NSUInteger i = 0; i < 8; ++i) {
+        MTLRenderPassColorAttachmentDescriptor *ca = desc.colorAttachments[i];
+        if (ca && ca.texture && !ca.texture.device.hasUnifiedMemory && ca.loadAction == MTLLoadActionDontCare) {
+            needsClear = YES;
+            break;
+        }
+    }
+    if (!needsClear) return desc;
+    MTLRenderPassDescriptor *clean = [desc copy];
+    for (NSUInteger i = 0; i < 8; ++i) {
+        MTLRenderPassColorAttachmentDescriptor *ca = clean.colorAttachments[i];
+        if (ca && ca.texture && !ca.texture.device.hasUnifiedMemory && ca.loadAction == MTLLoadActionDontCare) {
+            ca.loadAction = MTLLoadActionClear;
+            ca.clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+        }
+    }
+    return clean;
+}
+static BOOL m161HasActiveEncoder(id cb) {
+    if (!cb || gM161CurrentEncoderIvarOffset < 0) return NO;
     const char *raw = (const char *)(__bridge const void *)cb;
     uintptr_t enc = 0;
-    memcpy(&enc, raw + gCurrentEncoderIvarOffset, sizeof(enc));
+    memcpy(&enc, raw + gM161CurrentEncoderIvarOffset, sizeof(enc));
     return enc != 0;
 }
-static void flushManagedDirty(id<MTLCommandBuffer> cb) {
-    M161CmdState *cs = cmdStateFor(cb, NO);
-    if (!cs || cs.flushing || cb.status >= MTLCommandBufferStatusCommitted || hasActiveEncoder(cb)) return;
+static void m161FlushManagedDirty(id<MTLCommandBuffer> cb) {
+    M161CmdState *cs = m161CmdStateFor(cb, NO);
+    if (!cs || cs.flushing || cb.status >= MTLCommandBufferStatusCommitted || m161HasActiveEncoder(cb)) return;
     NSArray<id<MTLTexture>> *toSync = nil;
     @synchronized(cs) {
         if (!cs.managedDirty.count || cs.flushing) return;
@@ -247,46 +275,98 @@ static void flushManagedDirty(id<MTLCommandBuffer> cb) {
         @synchronized(cs) { cs.flushing = NO; }
     }
 }
-static void computeHooks(Class c) { @synchronized(FBState.class) {
-    if (!c || hasHook(c, &computeHooksKey)) return;
-    objc_setAssociatedObject(c, &computeHooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+static void m161MtlBufferHooks(Class c) { @synchronized(FBState.class) {
+    if (!c || m161HasHook(c, &gM161MtlBufferHooksKey)) return;
+    objc_setAssociatedObject(c, &gM161MtlBufferHooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    SEL s = @selector(didModifyRange:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP bp = class_getMethodImplementation(c, s);
+        hook(c, s, ^(id<MTLBuffer> buf, NSRange range) {
+            if (buf.storageMode != MTLStorageModeManaged) return;
+            ((void(*)(id,SEL,NSRange))bp)(buf, s, range);
+        });
+    }
+}}
+static void m161ComputeHooks(Class c) { @synchronized(FBState.class) {
+    if (!c || m161HasHook(c, &gM161ComputeHooksKey)) return;
+    objc_setAssociatedObject(c, &gM161ComputeHooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SEL s = @selector(setTexture:atIndex:); IMP p = class_getMethodImplementation(c, s);
     hook(c, s, ^(id enc, id<MTLTexture> tex, NSUInteger idx) {
-        if (tex && (tex.usage & MTLTextureUsageShaderWrite)) markManagedTextureDirty(weakCBFor(enc), tex);
+        if (tex && (tex.usage & MTLTextureUsageShaderWrite)) m161MarkManagedTextureDirty(m161WeakCBFor(enc), tex);
         ((void(*)(id,SEL,id,NSUInteger))p)(enc, s, tex, idx);
     });
     s = @selector(setTextures:withRange:); p = class_getMethodImplementation(c, s);
     hook(c, s, ^(id enc, const id<MTLTexture> *textures, NSRange range) {
         if (textures) {
-            id cb = weakCBFor(enc);
+            id cb = m161WeakCBFor(enc);
             for (NSUInteger i = 0; i < range.length; ++i)
-                if (textures[i] && (textures[i].usage & MTLTextureUsageShaderWrite)) markManagedTextureDirty(cb, textures[i]);
+                if (textures[i] && (textures[i].usage & MTLTextureUsageShaderWrite)) m161MarkManagedTextureDirty(cb, textures[i]);
         }
         ((void(*)(id,SEL,const id *,NSRange))p)(enc, s, textures, range);
     });
+    s = @selector(dispatchThreadgroups:threadsPerThreadgroup:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP dp = class_getMethodImplementation(c, s);
+        hook(c, s, ^(id enc, MTLSize tg, MTLSize tptg) {
+            objc_setAssociatedObject(enc, &gM161ComputeDispatchedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            ((void(*)(id,SEL,MTLSize,MTLSize))dp)(enc, s, tg, tptg);
+        });
+    }
+    s = @selector(dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP dp = class_getMethodImplementation(c, s);
+        hook(c, s, ^(id enc, id buf, NSUInteger off, MTLSize tptg) {
+            objc_setAssociatedObject(enc, &gM161ComputeDispatchedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            ((void(*)(id,SEL,id,NSUInteger,MTLSize))dp)(enc, s, buf, off, tptg);
+        });
+    }
+    s = @selector(dispatchThreads:threadsPerThreadgroup:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP dp = class_getMethodImplementation(c, s);
+        hook(c, s, ^(id enc, MTLSize th, MTLSize tptg) {
+            objc_setAssociatedObject(enc, &gM161ComputeDispatchedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            ((void(*)(id,SEL,MTLSize,MTLSize))dp)(enc, s, th, tptg);
+        });
+    }
+    s = @selector(endEncoding);
+    if (class_getInstanceMethod(c, s)) {
+        IMP ep = class_getMethodImplementation(c, s);
+        hook(c, s, ^(id enc) {
+            if (objc_getAssociatedObject(enc, &gM161ComputeDispatchedKey)) {
+                @try {
+                    [(id<MTLComputeCommandEncoder>)enc memoryBarrierWithScope:(MTLBarrierScopeBuffers | MTLBarrierScopeTextures)];
+                } @catch (NSException *ex) {
+                    (void)ex;
+                }
+            }
+            ((void(*)(id,SEL))ep)(enc, s);
+        });
+    }
 }}
-static void blitHooks(Class c) { @synchronized(FBState.class) {
-    if (!c || hasHook(c, &blitHooksKey)) return;
-    objc_setAssociatedObject(c, &blitHooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+static void m161BlitHooks(Class c) { @synchronized(FBState.class) {
+    if (!c || m161HasHook(c, &gM161BlitHooksKey)) return;
+    objc_setAssociatedObject(c, &gM161BlitHooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SEL s = @selector(synchronizeResource:); IMP p = class_getMethodImplementation(c, s);
-    hook(c, s, ^(id enc, id res) {
-        id cb = weakCBFor(enc);
-        M161CmdState *cs = cmdStateFor(cb, NO);
-        if (cs && !cs.flushing) unmarkManagedResource(cb, res);
+    hook(c, s, ^(id enc, id<MTLResource> res) {
+        if (!res || res.storageMode != MTLStorageModeManaged) return;
+        id cb = m161WeakCBFor(enc);
+        M161CmdState *cs = m161CmdStateFor(cb, NO);
+        if (cs && !cs.flushing) m161UnmarkManagedResource(cb, res);
         ((void(*)(id,SEL,id))p)(enc, s, res);
     });
     s = @selector(synchronizeTexture:slice:level:); p = class_getMethodImplementation(c, s);
     hook(c, s, ^(id enc, id<MTLTexture> tex, NSUInteger slice, NSUInteger level) {
-        id cb = weakCBFor(enc);
-        M161CmdState *cs = cmdStateFor(cb, NO);
-        if (cs && !cs.flushing) unmarkManagedResource(cb, rootManagedTexture(tex) ?: tex);
+        if (!tex || tex.storageMode != MTLStorageModeManaged) return;
+        id cb = m161WeakCBFor(enc);
+        M161CmdState *cs = m161CmdStateFor(cb, NO);
+        if (cs && !cs.flushing) m161UnmarkManagedResource(cb, m161RootManagedTexture(tex) ?: tex);
         ((void(*)(id,SEL,id,NSUInteger,NSUInteger))p)(enc, s, tex, slice, level);
     });
     s = @selector(copyFromTexture:toTexture:);
     if (class_getInstanceMethod(c, s)) {
         IMP cp = class_getMethodImplementation(c, s);
         hook(c, s, ^(id enc, id<MTLTexture> src, id<MTLTexture> dst) {
-            markManagedTextureDirty(weakCBFor(enc), dst);
+            m161MarkManagedTextureDirty(m161WeakCBFor(enc), dst);
             ((void(*)(id,SEL,id,id))cp)(enc, s, src, dst);
         });
     }
@@ -294,7 +374,7 @@ static void blitHooks(Class c) { @synchronized(FBState.class) {
     if (class_getInstanceMethod(c, s)) {
         IMP cp = class_getMethodImplementation(c, s);
         hook(c, s, ^(id enc, id<MTLTexture> src, NSUInteger ss, NSUInteger sl, id<MTLTexture> dst, NSUInteger ds, NSUInteger dl, NSUInteger sc, NSUInteger lc) {
-            markManagedTextureDirty(weakCBFor(enc), dst);
+            m161MarkManagedTextureDirty(m161WeakCBFor(enc), dst);
             ((void(*)(id,SEL,id,NSUInteger,NSUInteger,id,NSUInteger,NSUInteger,NSUInteger,NSUInteger))cp)(enc, s, src, ss, sl, dst, ds, dl, sc, lc);
         });
     }
@@ -302,7 +382,7 @@ static void blitHooks(Class c) { @synchronized(FBState.class) {
     if (class_getInstanceMethod(c, s)) {
         IMP cp = class_getMethodImplementation(c, s);
         hook(c, s, ^(id enc, id<MTLTexture> src, NSUInteger ss, NSUInteger sl, MTLOrigin so, MTLSize sz, id<MTLTexture> dst, NSUInteger ds, NSUInteger dl, MTLOrigin dorig) {
-            markManagedTextureDirty(weakCBFor(enc), dst);
+            m161MarkManagedTextureDirty(m161WeakCBFor(enc), dst);
             ((void(*)(id,SEL,id,NSUInteger,NSUInteger,MTLOrigin,MTLSize,id,NSUInteger,NSUInteger,MTLOrigin))cp)(enc, s, src, ss, sl, so, sz, dst, ds, dl, dorig);
         });
     }
@@ -310,31 +390,110 @@ static void blitHooks(Class c) { @synchronized(FBState.class) {
     if (class_getInstanceMethod(c, s)) {
         IMP cp = class_getMethodImplementation(c, s);
         hook(c, s, ^(id enc, id<MTLTexture> src, NSUInteger ss, NSUInteger sl, MTLOrigin so, MTLSize sz, id<MTLTexture> dst, NSUInteger ds, NSUInteger dl, MTLOrigin dorig, MTLBlitOption opt) {
-            markManagedTextureDirty(weakCBFor(enc), dst);
+            m161MarkManagedTextureDirty(m161WeakCBFor(enc), dst);
             ((void(*)(id,SEL,id,NSUInteger,NSUInteger,MTLOrigin,MTLSize,id,NSUInteger,NSUInteger,MTLOrigin,MTLBlitOption))cp)(enc, s, src, ss, sl, so, sz, dst, ds, dl, dorig, opt);
         });
     }
 }}
-static BOOL isDepthOrStencilFormat(MTLPixelFormat fmt) {
+static BOOL m161IsDepthOrStencilFormat(MTLPixelFormat fmt) {
     return (fmt >= 250 && fmt <= 262);
 }
-static MTLTextureDescriptor *coerceDiscreteTextureDescriptor(id<MTLDevice> dev, MTLTextureDescriptor *desc, BOOL forIOSurface) {
-    if (!desc || dev.hasUnifiedMemory) return desc;
+static MTLTextureDescriptor *m161CoerceDiscreteTextureDescriptor(id<MTLDevice> dev, MTLTextureDescriptor *desc, BOOL forIOSurface) {
+    if (!desc || !dev || dev.hasUnifiedMemory) return desc;
     BOOL isMultiOrDepth = (desc.sampleCount > 1 ||
                            desc.textureType == MTLTextureType2DMultisample ||
                            desc.textureType == MTLTextureType2DMultisampleArray ||
-                           isDepthOrStencilFormat(desc.pixelFormat));
-    BOOL fixStorage = (!forIOSurface && desc.storageMode == MTLStorageModeShared);
+                           m161IsDepthOrStencilFormat(desc.pixelFormat));
+    BOOL fixStorage = (desc.storageMode == MTLStorageModeShared);
+    BOOL fixHazard = (desc.hazardTrackingMode == MTLHazardTrackingModeUntracked);
     BOOL fixUsage = (!isMultiOrDepth && (desc.usage & MTLTextureUsageRenderTarget) && !(desc.usage & MTLTextureUsageShaderRead));
-    if (!fixStorage && !fixUsage) return desc;
+    if (!fixStorage && !fixHazard && !fixUsage) return desc;
     MTLTextureDescriptor *copy = [desc copy];
-    if (fixStorage) copy.storageMode = isMultiOrDepth ? MTLStorageModePrivate : MTLStorageModeManaged;
+    if (fixStorage) copy.storageMode = (!forIOSurface && isMultiOrDepth) ? MTLStorageModePrivate : MTLStorageModeManaged;
+    if (fixHazard) copy.hazardTrackingMode = MTLHazardTrackingModeTracked;
     if (fixUsage) copy.usage |= MTLTextureUsageShaderRead;
     return copy;
 }
+static MTLResourceOptions m161CoerceDiscreteBufferOptions(id<MTLDevice> dev, MTLResourceOptions opts) {
+    if (!dev || dev.hasUnifiedMemory) return opts;
+    if ((opts & MTLResourceStorageModeMask) == MTLResourceStorageModeManaged) {
+        opts = (opts & ~MTLResourceStorageModeMask) | MTLResourceStorageModeShared;
+    }
+    if ((opts & MTLResourceHazardTrackingModeMask) == MTLResourceHazardTrackingModeUntracked) {
+        opts = (opts & ~MTLResourceHazardTrackingModeMask) | MTLResourceHazardTrackingModeTracked;
+    }
+    return opts;
+}
+static MTLHeapDescriptor *m161CoerceDiscreteHeapDescriptor(id<MTLDevice> dev, MTLHeapDescriptor *desc) {
+    if (!desc || !dev || dev.hasUnifiedMemory) return desc;
+    BOOL fixStorage = (desc.storageMode == MTLStorageModeShared);
+    BOOL fixHazard = (desc.type == MTLHeapTypeAutomatic && desc.hazardTrackingMode != MTLHazardTrackingModeTracked);
+    if (!fixStorage && !fixHazard) return desc;
+    MTLHeapDescriptor *copy = [desc copy];
+    if (fixStorage) copy.storageMode = MTLStorageModePrivate;
+    if (fixHazard) copy.hazardTrackingMode = MTLHazardTrackingModeTracked;
+    return copy;
+}
+static MTLTextureDescriptor *m161CoerceHeapTextureDescriptor(id<MTLHeap> heap, MTLTextureDescriptor *desc) {
+    if (!desc || !heap || heap.device.hasUnifiedMemory) return desc;
+    BOOL fixStorage = (desc.storageMode != heap.storageMode);
+    BOOL fixHazard = (heap.hazardTrackingMode == MTLHazardTrackingModeTracked &&
+                      desc.hazardTrackingMode == MTLHazardTrackingModeUntracked);
+    if (!fixStorage && !fixHazard) return desc;
+    MTLTextureDescriptor *copy = [desc copy];
+    if (fixStorage) copy.storageMode = heap.storageMode;
+    if (fixHazard) copy.hazardTrackingMode = MTLHazardTrackingModeTracked;
+    return copy;
+}
+static MTLResourceOptions m161CoerceHeapBufferOptions(id<MTLHeap> heap, MTLResourceOptions opts) {
+    if (!heap || heap.device.hasUnifiedMemory) return opts;
+    MTLResourceOptions modeBits = ((MTLResourceOptions)heap.storageMode) << MTLResourceStorageModeShift;
+    opts = (opts & ~MTLResourceStorageModeMask) | modeBits;
+    if (heap.hazardTrackingMode == MTLHazardTrackingModeTracked &&
+        (opts & MTLResourceHazardTrackingModeMask) == MTLResourceHazardTrackingModeUntracked) {
+        opts = (opts & ~MTLResourceHazardTrackingModeMask) | MTLResourceHazardTrackingModeTracked;
+    }
+    return opts;
+}
+static void m161HeapHooks(Class c) { @synchronized(FBState.class) {
+    if (!c || m161HasHook(c, &gM161HeapHooksKey)) return;
+    objc_setAssociatedObject(c, &gM161HeapHooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    SEL s = @selector(newTextureWithDescriptor:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP hp = class_getMethodImplementation(c, s);
+        hook(c, s, ^id(id<MTLHeap> heap, MTLTextureDescriptor *desc) __attribute__((ns_returns_retained)) {
+            return ((M161NewHeapTex)hp)(heap, s, m161CoerceHeapTextureDescriptor(heap, desc));
+        });
+    }
+    s = @selector(newTextureWithDescriptor:offset:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP hp = class_getMethodImplementation(c, s);
+        hook(c, s, ^id(id<MTLHeap> heap, MTLTextureDescriptor *desc, NSUInteger off) __attribute__((ns_returns_retained)) {
+            return ((M161NewHeapTexOff)hp)(heap, s, m161CoerceHeapTextureDescriptor(heap, desc), off);
+        });
+    }
+    s = @selector(newBufferWithLength:options:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP hp = class_getMethodImplementation(c, s);
+        hook(c, s, ^id(id<MTLHeap> heap, NSUInteger len, MTLResourceOptions opts) __attribute__((ns_returns_retained)) {
+            id b = ((M161NewBufLen)hp)(heap, s, len, m161CoerceHeapBufferOptions(heap, opts));
+            if (b) m161MtlBufferHooks(object_getClass(b));
+            return b;
+        });
+    }
+    s = @selector(newBufferWithLength:options:offset:);
+    if (class_getInstanceMethod(c, s)) {
+        IMP hp = class_getMethodImplementation(c, s);
+        hook(c, s, ^id(id<MTLHeap> heap, NSUInteger len, MTLResourceOptions opts, NSUInteger off) __attribute__((ns_returns_retained)) {
+            id b = ((M161NewHeapBufOff)hp)(heap, s, len, m161CoerceHeapBufferOptions(heap, opts), off);
+            if (b) m161MtlBufferHooks(object_getClass(b));
+            return b;
+        });
+    }
+}}
 
 static void encoderHooks(Class c) { @synchronized(FBState.class) {
-    if (!c || hasHook(c, &hooksKey)) return;
+    if (!c || m161HasHook(c, &hooksKey)) return;
     objc_setAssociatedObject(c, &hooksKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     bufferHooks(c,YES);bufferHooks(c,NO);
     SEL s = @selector(setFragmentTexture:atIndex:); IMP p = class_getMethodImplementation(c, s);
@@ -456,7 +615,7 @@ static FBState *trackEncoder(id e,MTLRenderPassDescriptor *desc) {
     objc_setAssociatedObject(e,&encoderKey,state,OBJC_ASSOCIATION_RETAIN_NONATOMIC);return state;
 }
 static void parallelHooks(Class c) { @synchronized(FBState.class) {
-    if(!c || hasHook(c,&parallelHooksKey))return;
+    if(!c || m161HasHook(c,&parallelHooksKey))return;
     objc_setAssociatedObject(c,&parallelHooksKey,@YES,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SEL selector=@selector(renderCommandEncoder);IMP original=class_getMethodImplementation(c,selector);
     hook(c,selector,^id(id parent) {
@@ -468,43 +627,45 @@ static void parallelHooks(Class c) { @synchronized(FBState.class) {
 }}
 
 static void commandHooks(Class c) { @synchronized(FBState.class) {
-    if(!c || hasHook(c,&commandHooksKey))return;
+    if(!c || m161HasHook(c,&commandHooksKey))return;
     objc_setAssociatedObject(c,&commandHooksKey,@YES,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SEL s=@selector(renderCommandEncoderWithDescriptor:);IMP p=class_getMethodImplementation(c,s);
     hook(c,s,^id(id command,MTLRenderPassDescriptor *desc){
-        id e=((id(*)(id,SEL,id))p)(command,s,desc);if(!e)return nil;
-        FBState *state=trackEncoder(e,desc);
-        recordPassManagedTargets(command,state.pass);
+        MTLRenderPassDescriptor *clean=m161SanitizeDiscreteRenderPass(desc);
+        id e=((id(*)(id,SEL,id))p)(command,s,clean);if(!e)return nil;
+        FBState *state=trackEncoder(e,clean);
+        m161RecordPassManagedTargets(command,state.pass);
         [command addCompletedHandler:^(id<MTLCommandBuffer> finished){(void)finished;(void)state.resources;}];
         return e;
     });
     s=@selector(parallelRenderCommandEncoderWithDescriptor:);p=class_getMethodImplementation(c,s);
     hook(c,s,^id(id command,MTLRenderPassDescriptor *desc) {
-        id parent=((id(*)(id,SEL,id))p)(command,s,desc);if(!parent)return nil;
-        MTLRenderPassDescriptor *passCopy=[desc copy];
-        recordPassManagedTargets(command,passCopy);
+        MTLRenderPassDescriptor *clean=m161SanitizeDiscreteRenderPass(desc);
+        id parent=((id(*)(id,SEL,id))p)(command,s,clean);if(!parent)return nil;
+        MTLRenderPassDescriptor *passCopy=[clean copy];
+        m161RecordPassManagedTargets(command,passCopy);
         parallelHooks(object_getClass(parent));NSMutableArray *lifetime=[NSMutableArray new];
         objc_setAssociatedObject(parent,&parallelKey,@{@"pass":passCopy,@"lifetime":lifetime},OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         [command addCompletedHandler:^(id<MTLCommandBuffer> finished){(void)finished;(void)lifetime.count;}];return parent;
     });
     SEL cs=@selector(computeCommandEncoder);
-    if(class_getInstanceMethod(c,cs)){IMP cp=class_getMethodImplementation(c,cs);hook(c,cs,^id(id cb){id e=((id(*)(id,SEL))cp)(cb,cs);if(e){attachWeakCB(e,cb);computeHooks(object_getClass(e));}return e;});}
+    if(class_getInstanceMethod(c,cs)){IMP cp=class_getMethodImplementation(c,cs);hook(c,cs,^id(id cb){id e=((id(*)(id,SEL))cp)(cb,cs);if(e){m161AttachWeakCB(e,cb);m161ComputeHooks(object_getClass(e));}return e;});}
     cs=@selector(computeCommandEncoderWithDispatchType:);
-    if(class_getInstanceMethod(c,cs)){IMP cp=class_getMethodImplementation(c,cs);hook(c,cs,^id(id cb,MTLDispatchType dt){id e=((id(*)(id,SEL,MTLDispatchType))cp)(cb,cs,dt);if(e){attachWeakCB(e,cb);computeHooks(object_getClass(e));}return e;});}
+    if(class_getInstanceMethod(c,cs)){IMP cp=class_getMethodImplementation(c,cs);hook(c,cs,^id(id cb,MTLDispatchType dt){id e=((id(*)(id,SEL,MTLDispatchType))cp)(cb,cs,dt);if(e){m161AttachWeakCB(e,cb);m161ComputeHooks(object_getClass(e));}return e;});}
     cs=@selector(computeCommandEncoderWithDescriptor:);
-    if(class_getInstanceMethod(c,cs)){IMP cp=class_getMethodImplementation(c,cs);hook(c,cs,^id(id cb,id d){id e=((id(*)(id,SEL,id))cp)(cb,cs,d);if(e){attachWeakCB(e,cb);computeHooks(object_getClass(e));}return e;});}
+    if(class_getInstanceMethod(c,cs)){IMP cp=class_getMethodImplementation(c,cs);hook(c,cs,^id(id cb,id d){id e=((id(*)(id,SEL,id))cp)(cb,cs,d);if(e){m161AttachWeakCB(e,cb);m161ComputeHooks(object_getClass(e));}return e;});}
     s=@selector(blitCommandEncoder);p=class_getMethodImplementation(c,s);
-    hook(c,s,^id(id cb){id e=((id(*)(id,SEL))p)(cb,s);if(e){attachWeakCB(e,cb);blitHooks(object_getClass(e));}return e;});
+    hook(c,s,^id(id cb){id e=((id(*)(id,SEL))p)(cb,s);if(e){m161AttachWeakCB(e,cb);m161BlitHooks(object_getClass(e));}return e;});
     s=@selector(blitCommandEncoderWithDescriptor:);
-    if(class_getInstanceMethod(c,s)){IMP bp=class_getMethodImplementation(c,s);hook(c,s,^id(id cb,id d){id e=((id(*)(id,SEL,id))bp)(cb,s,d);if(e){attachWeakCB(e,cb);blitHooks(object_getClass(e));}return e;});}
+    if(class_getInstanceMethod(c,s)){IMP bp=class_getMethodImplementation(c,s);hook(c,s,^id(id cb,id d){id e=((id(*)(id,SEL,id))bp)(cb,s,d);if(e){m161AttachWeakCB(e,cb);m161BlitHooks(object_getClass(e));}return e;});}
     s=@selector(encodeSignalEvent:value:);
-    if(class_getInstanceMethod(c,s)){IMP sp=class_getMethodImplementation(c,s);hook(c,s,^(id<MTLCommandBuffer> cb,id ev,uint64_t val){flushManagedDirty(cb);((void(*)(id,SEL,id,uint64_t))sp)(cb,s,ev,val);});}
+    if(class_getInstanceMethod(c,s)){IMP sp=class_getMethodImplementation(c,s);hook(c,s,^(id<MTLCommandBuffer> cb,id ev,uint64_t val){m161FlushManagedDirty(cb);((void(*)(id,SEL,id,uint64_t))sp)(cb,s,ev,val);});}
     s=@selector(commit);p=class_getMethodImplementation(c,s);
-    hook(c,s,^(id<MTLCommandBuffer> cb){flushManagedDirty(cb);((void(*)(id,SEL))p)(cb,s);});
+    hook(c,s,^(id<MTLCommandBuffer> cb){m161FlushManagedDirty(cb);((void(*)(id,SEL))p)(cb,s);});
 }}
 
 static void queueHooks(Class c) { @synchronized(FBState.class) {
-    if(!c || hasHook(c,&queueHooksKey))return;
+    if(!c || m161HasHook(c,&queueHooksKey))return;
     objc_setAssociatedObject(c,&queueHooksKey,@YES,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     for(NSString *name in @[@"commandBuffer",@"commandBufferWithUnretainedReferences"]) {
         SEL selector=NSSelectorFromString(name);IMP original=class_getMethodImplementation(c,selector);
@@ -517,7 +678,7 @@ static void queueHooks(Class c) { @synchronized(FBState.class) {
     }
 }}
 static void deviceHooks(Class c) { @synchronized(FBState.class) {
-    if(!c || hasHook(c,&deviceHooksKey))return;
+    if(!c || m161HasHook(c,&deviceHooksKey))return;
     objc_setAssociatedObject(c,&deviceHooksKey,@YES,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SEL options=@selector(newRenderPipelineStateWithDescriptor:options:reflection:error:);
     IMP optionsIMP=class_getMethodImplementation(c,options);
@@ -556,14 +717,50 @@ static void deviceHooks(Class c) { @synchronized(FBState.class) {
     if(class_getInstanceMethod(c,s)){
         IMP tp=class_getMethodImplementation(c,s);
         hook(c,s,^id(id<MTLDevice> dev,MTLTextureDescriptor *desc) __attribute__((ns_returns_retained)) {
-            return ((FBNewTexture)tp)(dev,s,coerceDiscreteTextureDescriptor(dev,desc,NO));
+            return ((M161NewTexture)tp)(dev,s,m161CoerceDiscreteTextureDescriptor(dev,desc,NO));
         });
     }
     s=@selector(newTextureWithDescriptor:iosurface:plane:);
     if(class_getInstanceMethod(c,s)){
         IMP itp=class_getMethodImplementation(c,s);
         hook(c,s,^id(id<MTLDevice> dev,MTLTextureDescriptor *desc,IOSurfaceRef surf,NSUInteger plane) __attribute__((ns_returns_retained)) {
-            return ((FBNewIOTexture)itp)(dev,s,coerceDiscreteTextureDescriptor(dev,desc,YES),surf,plane);
+            return ((M161NewIOTexture)itp)(dev,s,m161CoerceDiscreteTextureDescriptor(dev,desc,YES),surf,plane);
+        });
+    }
+    s=@selector(newHeapWithDescriptor:);
+    if(class_getInstanceMethod(c,s)){
+        IMP hp=class_getMethodImplementation(c,s);
+        hook(c,s,^id(id<MTLDevice> dev,MTLHeapDescriptor *desc) __attribute__((ns_returns_retained)) {
+            id heap=((M161NewHeap)hp)(dev,s,m161CoerceDiscreteHeapDescriptor(dev,desc));
+            if(heap)m161HeapHooks(object_getClass(heap));
+            return heap;
+        });
+    }
+    s=@selector(newBufferWithLength:options:);
+    if(class_getInstanceMethod(c,s)){
+        IMP bp=class_getMethodImplementation(c,s);
+        hook(c,s,^id(id<MTLDevice> dev,NSUInteger len,MTLResourceOptions opts) __attribute__((ns_returns_retained)) {
+            id b=((M161NewBufLen)bp)(dev,s,len,m161CoerceDiscreteBufferOptions(dev,opts));
+            if(b)m161MtlBufferHooks(object_getClass(b));
+            return b;
+        });
+    }
+    s=@selector(newBufferWithBytes:length:options:);
+    if(class_getInstanceMethod(c,s)){
+        IMP bp=class_getMethodImplementation(c,s);
+        hook(c,s,^id(id<MTLDevice> dev,const void *bytes,NSUInteger len,MTLResourceOptions opts) __attribute__((ns_returns_retained)) {
+            id b=((M161NewBufBytes)bp)(dev,s,bytes,len,m161CoerceDiscreteBufferOptions(dev,opts));
+            if(b)m161MtlBufferHooks(object_getClass(b));
+            return b;
+        });
+    }
+    s=@selector(newBufferWithBytesNoCopy:length:options:deallocator:);
+    if(class_getInstanceMethod(c,s)){
+        IMP bp=class_getMethodImplementation(c,s);
+        hook(c,s,^id(id<MTLDevice> dev,void *ptr,NSUInteger len,MTLResourceOptions opts,id dealloc) __attribute__((ns_returns_retained)) {
+            id b=((M161NewBufNoCopy)bp)(dev,s,ptr,len,m161CoerceDiscreteBufferOptions(dev,opts),dealloc);
+            if(b)m161MtlBufferHooks(object_getClass(b));
+            return b;
         });
     }
     SEL noCopySel=NSSelectorFromString(@"newTextureWithBytesNoCopy:length:descriptor:deallocator:");
@@ -575,15 +772,15 @@ static void deviceHooks(Class c) { @synchronized(FBState.class) {
     s=@selector(newCommandQueueWithMaxCommandBufferCount:);p=class_getMethodImplementation(c,s);
     hook(c,s,^id(id device,NSUInteger count) __attribute__((ns_returns_retained)) {id queue=((FBNewQueueCount)p)(device,s,count);if(queue)queueHooks(object_getClass(queue));return queue;});
     s=@selector(newCommandQueueWithDescriptor:);
-    if(class_getInstanceMethod(c,s)){IMP qp=class_getMethodImplementation(c,s);hook(c,s,^id(id device,id d) __attribute__((ns_returns_retained)) {id queue=((FBNewQueueDesc)qp)(device,s,d);if(queue)queueHooks(object_getClass(queue));return queue;});}
+    if(class_getInstanceMethod(c,s)){IMP qp=class_getMethodImplementation(c,s);hook(c,s,^id(id device,id d) __attribute__((ns_returns_retained)) {id queue=((M161NewQueueDesc)qp)(device,s,d);if(queue)queueHooks(object_getClass(queue));return queue;});}
 }}
 
 __attribute__((visibility("default"))) void M161AMDMetalShimInstall(void) {
     @autoreleasepool {
         Class baseCb = objc_getClass("_MTLCommandBuffer");
-        if (baseCb && gCurrentEncoderIvarOffset < 0) {
+        if (baseCb && gM161CurrentEncoderIvarOffset < 0) {
             Ivar iv = class_getInstanceVariable(baseCb, "_currentCommandEncoder");
-            if (iv) gCurrentEncoderIvarOffset = ivar_getOffset(iv);
+            if (iv) gM161CurrentEncoderIvarOffset = ivar_getOffset(iv);
         }
         Class amdDev = objc_getClass("GFX10_MtlDevice");
         if (amdDev) deviceHooks(amdDev);

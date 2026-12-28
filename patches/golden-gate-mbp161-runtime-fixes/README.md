@@ -27,6 +27,7 @@ NEEDS VALIDATION: Boot-tested on physical `MacBookPro16,1` (`Mac-E1008331FDC9686
 - `mbp161_amd_mtl_shim` (`/usr/lib/libm161_amd_mtl.dylib`): weak-linked onto Tahoe `25G342`'s `AMDRadeonX6000MTLDriver` (`edits/amd-mtl-driver.json`) to lower specialized Golden Gate `RenderBox` fragment framebuffer reads (`[[color(N)]]`) into explicit texture reads with `textureBarrier` and automatically synchronize dirty `MTLStorageModeManaged` targets before `encodeSignalEvent:value:` and `commit` on discrete AMD Navi 14.
 
 ## Revisions
+- r3 2026-12-28 `mbp161_amd_mtl_shim`: sanitize discrete `MTLLoadActionDontCare` color passes against recycled GDDR6 `RGBA16Float` `NaN`/`Inf` tiles, coerce discrete `MTLStorageModeManaged` `MTLBuffer`s to coherent `MTLStorageModeShared`, promote untracked automatic `MTLHeap`/buffer/texture allocations to `MTLHazardTrackingModeTracked`, unify discrete `IOSurface` textures on `MTLStorageModeManaged` without redundant `IOSurface` blit syncs, and emit `memoryBarrierWithScope:` at the end of active compute dispatches (eliminates Liquid Glass discrete-GPU corruption on Radeon Pro 5500M).
 - r2 2026-12-27 Add `mbp161_amd_mtl_shim` (`/usr/lib/libm161_amd_mtl.dylib`) and `edits/amd-mtl-driver.json` for discrete AMD Navi 14 `RenderBox` framebuffer-read lowering and `MTLStorageModeManaged` synchronization.
 
 - r1 2026-12-21 MacBookPro16,1 26B131 runtime fixes: WindowServer Force Touch actuator interposer, 3-slice RTLD_GLOBAL MTLCompilerService with x86_64 Intel IGC compiler plugin, and Tahoe 25G342 IO80211 compatibility wrapper for BCM4364 Wi-Fi.

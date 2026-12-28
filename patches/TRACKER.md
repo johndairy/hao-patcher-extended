@@ -31,7 +31,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-live-text-shared | r15 | oclp-hook | product |  | x |  |  |  | **needs** | r15 2026-11-22 Row `live_text_framework` (26B131) is built with the release's pinned LLVM 15.0.7 Metal tools i |
 | golden-gate-mbp161-desktop-defaults | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-26 Remove `WindowServer` `launchctl kickstart` and `_NSGlassEnabled` overrides from `local.hao.mbp1 |
 | golden-gate-mbp161-drivers | r1 | oclp-hook | product |  |  |  |  |  | **needs** | r1 2026-12-21 Staged Tahoe 25G342 Navi 14, Intel UHD 630, MultitouchHID, and BridgeAudio userspace bundles for |
-| golden-gate-mbp161-runtime-fixes | r2 | oclp-hook | product |  |  |  |  |  | **needs** | r2 2026-12-27 Add `mbp161_amd_mtl_shim` (`/usr/lib/libm161_amd_mtl.dylib`) and `edits/amd-mtl-driver.json` for |
+| golden-gate-mbp161-runtime-fixes | r3 | oclp-hook | product |  |  |  |  |  | **needs** | r3 2026-12-28 `mbp161_amd_mtl_shim`: sanitize discrete `MTLLoadActionDontCare` color passes against recycled G |
 | golden-gate-mbp82-gpuswitch | r2 | post | experiment |  |  |  |  |  | **needs** | r2 2026-12-12 Mark experiment (excluded from default mbp82-26B131 product set) so pmset gpuswitch does not rac |
 | golden-gate-metal-argbuf | r12 | oclp-hook | product |  | x |  |  |  | ok | r12 2026-11-20 Row metal_argbuf from f60029d7: the wrapper reads constant pointers through the inline constant |
 | golden-gate-metal-framebuffer | r14 | oclp-hook | product |  | x | x |  |  | ok (r13) | r14 2026-11-19 Validated r13 on hardware (Validation). Nothing it installs changes. |

@@ -272,7 +272,7 @@ Revision r1, status product. [Recipe](../patches/golden-gate-mbp161-drivers/READ
 
 ## golden-gate-mbp161-runtime-fixes
 
-Revision r2, status product. [Recipe](../patches/golden-gate-mbp161-runtime-fixes/README.md)
+Revision r3, status product. [Recipe](../patches/golden-gate-mbp161-runtime-fixes/README.md)
 
 - `usr/lib/m161_act.dylib`: whole file from hao (row mbp161_actuator_shim). Built from src/mbp161_actuator_stub.c by make (23-byte install path -> 48-byte LC_LOAD_DYLIB); interposes MTActuatorGetSystemActuationsEnabled inside WindowServer. Installed mode 0755, owner root:wheel, flags restricted.
 - `usr/lib/windowserver_filter.dylib`: from hao (row windowserver_filter_shim); 1 edit, applied by the installer, then signed: ad hoc, once, keeping the file's identifier, entitlements, flags, runtime. Installed mode 0755, owner root:wheel, flags restricted.

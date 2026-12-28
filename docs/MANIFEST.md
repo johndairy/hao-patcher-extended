@@ -36,7 +36,7 @@ Undeclared: opencore-generic, opencore-mbp161, opencore-mbp82, opencore-mbp92.
 | golden-gate-live-text-shared | r15 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131 | live_text_framework 626064cf framework (hao-patcher f479d6c7) |
 | golden-gate-mbp161-desktop-defaults | r4 | product | post | yes | mbp161-26B131 | - |
 | golden-gate-mbp161-drivers | r1 | product | oclp-hook | yes | mbp161-26B131 | tahoe_mbp161_drivers 530d7baa tahoe-mbp161-drivers-25G342 |
-| golden-gate-mbp161-runtime-fixes | r2 | product | oclp-hook | yes | mbp161-26B131 | mbp161_actuator_shim e60c32e5 m161_act.dylib; mbp161_mtlcompiler_service 058247d1 MTLCompilerService; mbp161_io80211_tahoe 52913b20 IO80211Tahoe.dylib; mbp161_io80211_compat 7bd80c4e IO80211; mbp161_igc_plugin 290620fb libMTLIGCCompilerPlugin.dylib; mbp161_amd_mtl_shim d2e51ac5 libm161_amd_mtl.dylib |
+| golden-gate-mbp161-runtime-fixes | r3 | product | oclp-hook | yes | mbp161-26B131 | mbp161_actuator_shim e60c32e5 m161_act.dylib; mbp161_mtlcompiler_service 058247d1 MTLCompilerService; mbp161_io80211_tahoe 52913b20 IO80211Tahoe.dylib; mbp161_io80211_compat 7bd80c4e IO80211; mbp161_igc_plugin 290620fb libMTLIGCCompilerPlugin.dylib; mbp161_amd_mtl_shim 7579f0cd libm161_amd_mtl.dylib |
 | golden-gate-mbp82-gpuswitch | r2 | experiment | post | yes | - | - |
 | golden-gate-metal-argbuf | r12 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131 | metal_argbuf 3b7d4032 metal-argbuf-26B131-20261120-f60029d7 (hao-patcher 29c79006) |
 | golden-gate-metal-framebuffer | r14 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131, golden-gate | metal_framebuffer 107a877d metal-framebuffer-26B131-20261117-be8c1574 (hao-patcher fe579412) |
@@ -188,7 +188,7 @@ Undeclared: opencore-generic, opencore-mbp161, opencore-mbp82, opencore-mbp92.
   - `Library/Preferences/com.apple.PowerManagement.plist`: from hao
 - **golden-gate-mbp161-drivers** r1
   - 143 files under `System/Library/`, from Tahoe donor (row tahoe_mbp161_drivers)
-- **golden-gate-mbp161-runtime-fixes** r2
+- **golden-gate-mbp161-runtime-fixes** r3
   - `usr/lib/m161_act.dylib`: from hao (row mbp161_actuator_shim)
   - `usr/lib/windowserver_filter.dylib`: edited (1 edit) from hao (row windowserver_filter_shim)
   - `System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService`: from hao (row mbp161_mtlcompiler_service)
