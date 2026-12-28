@@ -44,7 +44,7 @@ def main() -> None:
     cache_dir = args.donor_cache or (args.donor_system / "System/Cryptexes/OS/System/Library/dyld")
     cache_tool = TOP / "tools/cache-dylib/cache_dylib.py"
     pjson = json.loads((HERE / "patch.json").read_text())
-    payload = args.out_dir / "payload" if (args.out_dir / "payload").is_dir() else args.out_dir
+    payload = args.out_dir if args.out_dir.name == "payload" else (args.out_dir / "payload")
     payload.mkdir(parents=True, exist_ok=True)
 
     for entry in pjson.get("files", []):

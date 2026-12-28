@@ -34,7 +34,7 @@ class ProgramsMatchTheEditSpecs(unittest.TestCase):
         # an Apple or Tahoe program (a path whose last part has no extension, outside usr/lib) that a spec re-signs
         found = {spec['path'] for _, spec in specs()
                  if spec.get('sign') and spec.get('origin', {}).get('kind') in ('apple', 'tahoe')
-                 and '.' not in spec['path'].rsplit('/', 1)[-1] and not spec['path'].startswith('usr/lib/')}
+                 and '.' not in spec['path'].rsplit('/', 1)[-1] and '.bundle/' not in spec['path'] and not spec['path'].startswith('usr/lib/')}
         self.assertEqual(found, set(ni.load_programs()))
 
     def test_every_resigned_program_with_a_listed_path_is_known(self):

@@ -746,7 +746,7 @@
     "installer"
    ],
    "producer": "patches/golden-gate-mbp161-drivers/make",
-   "reason": "Tahoe 25G342 AMD Navi 14, Intel UHD 630, MultitouchHID, and BridgeAudio userspace bundles for MacBookPro16,1"
+   "reason": "Tahoe 25G342 AMD Navi 14, Intel UHD 630, MultitouchHID, and BridgeAudio userspace bundles and T2 speaker tunings for MacBookPro16,1"
   },
   "mbp161_actuator_shim": {
    "class": "ours",
@@ -783,6 +783,12 @@
    ],
    "producer": "patches/golden-gate-mbp161-runtime-fixes/make",
    "reason": "Tahoe 25G342 Intel UHD 630 libMTLIGCCompilerPlugin.dylib normalized from thin x86_64h to x86_64 for 26B131 dyld"
+  },
+  "mbp161_amd_mtl_shim": {
+   "class": "ours",
+   "producer": "patches/golden-gate-mbp161-runtime-fixes/make",
+   "reason": "x86_64 libm161_amd_mtl.dylib compiled from patches/golden-gate-mbp161-runtime-fixes/src (our source), ad-hoc signed: AIR 2.8/2.9 fragment framebuffer-read lowerer and discrete AMD Navi 14 VRAM synchronization adapter",
+   "publish": "file"
   }
  }
 }

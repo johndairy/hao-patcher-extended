@@ -265,10 +265,11 @@ Revision r4, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defa
 
 ## golden-gate-mbp161-drivers
 
-Revision r1, status product. [Recipe](../patches/golden-gate-mbp161-drivers/README.md)
+Revision r2, status product. [Recipe](../patches/golden-gate-mbp161-drivers/README.md)
 
 - 122 whole files from Tahoe donor (row tahoe_mbp161_drivers), under `System/Library/` (for example `Audio/Plug-Ins/HAL/AppleTimeSyncAudioClock.driver/Contents/Info.plist`). Tahoe 25G342 Navi 14 / UHD 630 / T2 userspace bundle file for MacBookPro16,1. Installed mode 0644, owner root:wheel. Listed by `patches.py explain golden-gate-mbp161-drivers`.
 - 21 whole files from Tahoe donor (row tahoe_mbp161_drivers), under `System/Library/` (for example `Audio/Plug-Ins/HAL/AppleTimeSyncAudioClock.driver/Contents/MacOS/AppleTimeSyncAudioClock`). Tahoe 25G342 Navi 14 / UHD 630 / T2 userspace bundle file for MacBookPro16,1. Installed mode 0755, owner root:wheel. Listed by `patches.py explain golden-gate-mbp161-drivers`.
+- 27 whole files from Tahoe donor (row tahoe_mbp161_drivers), under `System/Library/Audio/Tunings/` (for example `CFG19152/AU/cfg19152-aumx-3dem-appl.aupreset`). Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1. Installed mode 0644, owner root:wheel. Listed by `patches.py explain golden-gate-mbp161-drivers`.
 
 ## golden-gate-mbp161-runtime-fixes
 

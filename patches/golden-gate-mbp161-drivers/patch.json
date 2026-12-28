@@ -1,5 +1,5 @@
 {
- "revision": 1,
+ "revision": 2,
  "pack": "mbp161",
  "stage": "oclp-hook",
  "status": "product",
@@ -128,6 +128,330 @@
     "kind": "tahoe",
     "row": "tahoe_mbp161_drivers",
     "note": "Tahoe 25G342 Navi 14 / UHD 630 / T2 userspace bundle file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/CFG19152/AU/cfg19152-aumx-3dem-appl.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/DeviceDSPDatabase.plist",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/AirpodsNoiseSuppression_VoiceActivityDetection-noEC.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection-default.austrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection-default.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection-default.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection-noEC.austrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection-noEC.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection-noEC.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-default_arm.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-default_arm.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-default_intel.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-default_intel.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-noEC_arm.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-noEC_arm.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-noEC_intel.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_VoiceIsolation-noEC_intel.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceActivityDetection_nnvad.plist",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceIsolation-default_intel.dspg",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/ADM/VoiceIsolation-default_intel.propstrip",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/AU/aumx-3dem-appl-headphone-game-personalized-multichannel.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/AU/aumx-3dem-appl-headphone-game-personalized-stereo.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/AU/aumx-3dem-appl-headphone-general-personalized-multichannel.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/AU/aumx-3dem-appl-headphone-general-personalized-stereo.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/AU/aumx-3dem-appl-headphone-movie-personalized-multichannel.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Generic/AU/aumx-3dem-appl-headphone-movie-personalized-stereo.aupreset",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "System/Library/Audio/Tunings/Mac-E1008331FDC96864/ADM/config.plist",
+   "origin": {
+    "kind": "tahoe",
+    "row": "tahoe_mbp161_drivers",
+    "note": "Tahoe 25G342 T2 BridgeAudioSP DeviceDSPDatabase and speaker/spatializer tuning file for MacBookPro16,1"
    },
    "install": {
     "mode": "0644",
