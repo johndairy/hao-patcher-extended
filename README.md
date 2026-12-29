@@ -1,54 +1,82 @@
-# hao-patcher
+# hao-patcher-extended
 
-For owners of a 2012 13-inch MacBook Pro: run **macOS 27 (Golden Gate)** on it, installed from a USB installer you make on any Mac.
+Run **macOS 27.2.1 (Golden Gate, `26B131`)** on Intel MacBook Pros.
 
-macOS 27.2.1 (26B131). Developer preview, for a test Mac only.
+This fork extends [lythka/hao-patcher](https://github.com/lythka/hao-patcher) beyond the Mid 2012 13-inch `MacBookPro9,2`, adding full support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental non-Metal support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next up is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
 
-macOS 27 does not support Intel Macs, so the image is built in layers: Golden Gate's own System and Data, the Intel
-kernel extensions, drivers and boot files macOS 26 (Tahoe) still ships, legacy hardware support from OpenCore Legacy
-Patcher, a set of compatibility fixes, and [hao-runtime](https://github.com/lythka/hao-runtime), which runs Golden
-Gate's ARM-only programs on the Intel CPU.
+macOS 27 does not support Intel Macs natively. Each image combines Golden Gate's System and Data volumes with Intel kernel extensions and `x86_64` donor files from macOS 26 (Tahoe), OpenCore / OpenCore Legacy Patcher boot patches, model-specific runtime fixes, and [hao-runtime](https://github.com/lythka/hao-runtime) to run ARM-only binaries on Intel CPUs.
 
-![macOS 27.2.1 on a 2012 MacBook Pro: About This Mac, Control Center and widgets](docs/images/desktop-intel.jpg)
+![macOS 27.2.1 on an Intel MacBook Pro: About This Mac, Control Center and widgets](docs/images/desktop-intel.jpg)
 
-[Gallery](docs/gallery.md) · [Progress](docs/progress.md) · [Building](docs/building.md) ·
-[Buy me a coffee](https://buymeacoffee.com/lythka)
+[Patch Catalog](docs/PATCHES.md) · [Manifest](docs/MANIFEST.md) · [Building](docs/building.md) · [Security Model](docs/security.md) · [Upstream Project](https://github.com/lythka/hao-patcher)
 
-### Accelerated Metal on the Intel HD 4000
+## Supported Hardware
 
-Maps draws its satellite view and 3D buildings with Apple's shader libraries, repaired so the HD 4000's legacy Metal
-compiler accepts them ([cache/metallib](cache/metallib)). Weather's maps need argument buffers and ASTC textures,
-which that legacy stack lacks; hao-patcher adds both to the shader compiler and the driver
-([tools/metal-argbuf](tools/metal-argbuf)):
+| Mac Model | Assembly / Profile | Status | Graphics, Audio & Hardware Summary |
+|---|---|---|---|
+| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1` · `Mac-E1008331FDC96864`) | `mbp161-26B131` | **Proven** | Coffee Lake Core i7/i9 + Apple T2. Full Metal & Liquid Glass in exclusive dGPU (**AMD Radeon Pro 5300M/5500M/5600M**, external USB-C displays supported) or exclusive iGPU (**Intel UHD 630**) mode via `libm161_amd_mtl.dylib`; all **6 internal T2 speakers** with woofer/tweeter crossover & cabinet EQ (`BridgeAudioSP` + `DeviceDSPDatabase.plist`); Force Touch trackpad, Touch Bar, `BCM4364` Wi-Fi + menu bar status, Bluetooth, camera/mic, sleep/wake |
+| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2` · `Mac-6F01561E16C75D06`) | `mbp92-26B131` | **Proven** (upstream baseline) | Ivy Bridge + **Intel HD Graphics 4000**. Accelerated Metal via repaired shader libraries, `metal-argbuf` argument-buffer & ASTC support, Maps 3D, Weather maps, SceneKit, Wi-Fi, Ethernet, Bluetooth, audio, sleep/wake |
+| **MacBook Pro (15-inch, Early 2011)** (`MacBookPro8,2` · `Mac-94245A3940C91C80`) | `mbp82-26B131` | **Experimental** (boot-verified) | Sandy Bridge Core i7 + **Intel HD 3000 / AMD Radeon HD 6490M–6770M**. Non-Metal OpenGL desktop via `QuartzCor2`/`SkyLght2` re-export shims, CVM 32023 (`libGLVMPlugin32023.dylib`), and `NonMetalAccelFix.kext` v1.0.14 with exclusive `--gpu {dgpu,igpu}` selection (see known issues below) |
+| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | *In progress* | **Planned (Next)** | Haswell Core i5/i7 + **Intel Iris 5100** (legacy Metal 3802 + Broadcom `BCM4360` Wi-Fi bring-up next) |
+| **Generic x86_64 Baseline** | `generic-26B131` | **Experimental** | Software-graphics baseline for QEMU virtual machines and x86_64 test hosts (requires an Intel CPU with `SSE4.2` and `POPCNT`) |
 
-<p>
-<img src="docs/images/gallery/maps-3d-buildings.jpg" alt="Maps satellite view with 3D buildings on the HD 4000" width="49%">
-<img src="docs/images/gallery/weather-temperature-map.jpg" alt="Weather temperature map on the HD 4000" width="49%">
-</p>
+### Model Notes & Known Limitations
 
-More in the [gallery](docs/gallery.md): Safari and YouTube, the wind and air-quality maps, WebGPU and SceneKit.
+- **`MacBookPro16,1` GPU Mode Selection:** Dynamic runtime GMUX switching is disabled to avoid Darwin 27 compositor mux stalls. At build or install time, select either **Dedicated GPU (`dgpu`)** for Radeon Pro Metal acceleration and external displays on AC/battery, or **Integrated GPU (`igpu`)** for cooler battery operation on the internal Retina display (with the PCIe dGPU powered off via OpenCore).
+- **`MacBookPro8,2` Non-Metal Known Issues:**
+  - Interactive display brightness control is unavailable in `--gpu igpu` mode (the panel stays at the boot GMUX level; lid-close backlight sleep/wake works).
+  - Adjusting volume or brightness sliders in Control Center crashes Control Center or the menu bar in both GPU modes.
+  - Some pop-up click targets have a hit-testing offset, and Metal-only apps without an OpenGL or CoreGraphics fallback cannot render.
 
-## Status
+## No Apple Binary Redistribution
 
-Developer preview. Developed and tested on a 2012 13-inch MacBook Pro (MacBookPro9,2: Ivy Bridge, Intel HD 4000); other
-Intel Macs are untested. Tested with macOS 27.2.1 (26B131).
+This repository and its GitHub Releases do not host or redistribute Apple binaries, frameworks, kernel extensions, or property lists.
 
-| Area | What works |
-|---|---|
-| Startup | Apple logo only; screen on about 35 s after the kernel starts; Setup Assistant, account creation, automatic login. The first start-up after installing stays busy for several minutes |
-| Speed | The system's shared cache is rebuilt for this Mac during installation: Maps opens in about 15–22 s instead of 60–70 s, the Control Center panel in under 2 s |
-| Desktop | Menu bar, Dock, Finder, Liquid Glass, Control Center, Spotlight indexing, login window, lock screen |
-| Graphics | Accelerated Metal on the HD 4000, argument buffers, ASTC textures, hardware video decoding (YouTube 1080p) |
-| Connectivity | Wi-Fi (joins from Setup Assistant and System Settings, remembered networks at startup), Ethernet, Bluetooth, AirDrop, AirPlay display discovery, sound on AirPlay speakers |
-| Audio and input | Speakers, camera and microphone, brightness keys, keyboard backlight, built-in keyboard and trackpad; external USB keyboard and mouse |
-| Power and ports | Sleep and wake (including the lid), battery level and charging, USB 3 at USB 3 speed, SD card slot |
-| Apps | Safari (YouTube, WebGPU), Maps (3D globe, satellite, 3D buildings), Weather (forecasts; temperature, air-quality and wind maps), Photos, TV, Podcasts, Calendar, Preview, App Store, Chess, Books, News, Stocks, Terminal, System Settings |
-| 3D | SceneKit scenes with materials, shadows and reflections; Quick Look and Preview open SceneKit scenes |
-| Accounts | Apple Account sign-in in Setup Assistant |
-| ARM-only programs | macOS 27's ARM-only programs run on the Intel CPU through hao-runtime |
+Every input in [`pipeline/release-classes.json`](pipeline/release-classes.json) is separated by provenance:
+- **`ours` (Published in GitHub Releases):** Open-source tools, kexts, and Mach-O interposer shims compiled from this repository and [`hao-runtime`](https://github.com/lythka/hao-runtime) (MIT / BSD / Apache-2.0 / APSL 2.0).
+- **`download` (Fetched directly from upstream servers):** Apple's `26B131` macOS 27.2.1 Restore IPSW, Apple's `25G342` macOS 26 Tahoe `InstallAssistant.pkg`, Apple's `25G342` Kernel Debug Kit, CPython, OpenCore, and OCLP `PatcherSupportPkg`, fetched directly onto your Mac by `tools/acquire` and verified by SHA-256.
+- **`made-on-mac` (Built locally on your Mac, never uploaded):** Donor bundles, normalized `dyld_shared_cache` libraries, repaired shaders, and rebuilt cryptex caches produced locally on your build Mac via `pipeline/make-on-mac`.
 
-**Releases:** the current release is v0.0.1-beta.1; [Releases](https://github.com/lythka/hao-patcher/releases) (each links its known issues); planned versions are the
-[milestones](https://github.com/lythka/hao-patcher/milestones). [Progress](docs/progress.md) has the detailed lists and every fix.
+## Install
+
+### Option A: Create a Bootable USB Installer (`64 GB+` USB Drive)
+
+On an Intel or Apple Silicon Mac running **macOS 13 Ventura or newer** (not a Mac already running `hao`), with a **64 GB+ USB drive** and at least **60 GB of free disk space**:
+
+```sh
+curl -fsSL https://github.com/johndairy/hao-patcher-extended/releases/latest/download/hao -o hao && sh hao
+```
+
+1. Choose your target Mac (`MacBookPro16,1`, `MacBookPro9,2`, or `MacBookPro8,2`), exclusive GPU mode (on dual-GPU models), and target USB drive.
+2. `hao` downloads the pinned Apple installers and open-source release bundle (checking every file by size and SHA-256), builds the donor inputs locally, and writes OpenCore + Recovery and the installation kit to the USB drive.
+3. Boot the target MacBook Pro while holding **Option**, choose **EFI Boot**, open **Utilities -> Terminal** in Recovery, and run `/Volumes/HAO/install` (erases and installs onto the target Mac's internal SSD). See [`docs/install.md`](docs/install.md) for full details.
+
+### Option B: Build Directly Onto an External USB / Thunderbolt SSD From a Clone
+
+To test macOS 27.2.1 on an external SSD without touching your Mac's internal drive:
+
+```sh
+git clone https://github.com/johndairy/hao-patcher-extended.git
+cd hao-patcher-extended
+```
+
+Once `store/` is populated (via `tools/acquire/acquire`, `pipeline/place`, and `pipeline/make-on-mac` against a release manifest, or from an existing `--assets` store), stage a kit and assemble directly onto an external physical disk (`/dev/diskN`):
+
+```sh
+python3 -I pipeline/golden-run pipeline/assemblies/mbp161-26B131.json \
+  --stage-kit --work ~/hao-usb-work/stage --record ~/hao-usb-work/record
+
+sudo python3 -I tools/hao/hao build-disk /dev/diskN \
+  --model MacBookPro16,1 \
+  --kit ~/hao-usb-work/stage/share \
+  --work ~/hao-usb-work/assemble
+```
+
+Once booted into Golden Gate, check installed file hashes and patch state in Terminal:
+
+```sh
+hao status && hao verify
+```
 
 ## Risks
 
@@ -56,55 +84,35 @@ Intel Macs are untested. Tested with macOS 27.2.1 (26B131).
 
 Use hao-patcher only on a **dedicated test Mac** whose contents you can lose.
 
-- Installing an image overwrites the whole target disk.
+- Installing an image overwrites the whole target disk. Back up all personal files and keys before proceeding.
 - [docs/security.md](docs/security.md) lists each security change; report a vulnerability privately ([SECURITY.md](SECURITY.md)).
-- hao-runtime changes System files in place and has no uninstaller; see its
-  [Read first](https://github.com/lythka/hao-runtime#read-first). Its binary translation is experimental and can
-  crash programs or damage their data.
-- To recover: hold Option at startup and boot another disk or Internet Recovery (Command-Option-R), reset NVRAM
-  (Command-Option-P-R), then erase the disk and reinstall a supported macOS or restore a backup.
+- hao-runtime changes System files in place without ARM Pointer Authentication (PAC) enforcement and has no uninstaller; see its [Read first](https://github.com/lythka/hao-runtime#read-first). Its binary translation is experimental and can crash programs or damage their data.
+- To recover: hold **Option** at startup and boot another disk or Internet Recovery (**Command-Option-R**), reset NVRAM (**Command-Option-P-R**), then erase the disk and reinstall a supported macOS or restore a backup.
 
-## Install
+## Building & Tests
 
-On a Mac, Intel or Apple silicon, running macOS 13 or newer (not one already running hao), with a USB drive of at
-least 64 GB and about 26 GB free, run one command. No clone, Xcode or Python installation is needed: the release
-supplies its own tools.
-
-```sh
-curl -fsSL https://github.com/lythka/hao-assets/releases/download/27.2.1-26B131.1/hao -o hao && sh hao
-```
-
-Choose the target Mac and USB drive, confirm, and enter your password when asked.
-Making the installer takes about 25 minutes after the downloads (more than 20 GB). This first preview is not signed:
-`hao` says so and checks every file against the release's checksums.
-Boot the MacBook Pro from **EFI Boot**, then run `/Volumes/HAO/install` in Recovery's
-Terminal. For a problem, run `hao report` on the installed Mac or `sh hao report`
-on the build Mac. [Requirements and steps](docs/install.md).
-
-## Building
-
-For developers: [Building an image](docs/building.md) covers the inputs, what the build does and testing in QEMU;
-[architecture](docs/architecture.md) explains how the pieces fit, and [CONTRIBUTING.md](CONTRIBUTING.md) the tests
-and conventions. To change a fix, follow its
-[worked example](CONTRIBUTING.md#worked-example-one-recipe-change-clone-to-pull-request), which goes from a clean clone to a pull request.
+See [`docs/building.md`](docs/building.md) for inputs and QEMU workflows, [`docs/architecture.md`](docs/architecture.md) for system design, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for recipe conventions.
 
 | Path | Contents |
 |---|---|
-| `pipeline/` | Image assembly, input rows, targets and patch sets |
-| `patches/` | Installation recipes, one folder per fix ([catalog](docs/PATCHES.md)) |
-| `tools/` | Fix builders, input preparation, image and QEMU tools |
-| `cache/` | Metal library and shader generators |
-| `docs/` | Status, architecture, inputs and build guide |
+| `pipeline/` | Image assembly stages (`golden-run`, `golden-assemble.sh`), targets, assemblies, input pins, and `release-cut` |
+| `patches/` | Installation recipes (`golden-gate-mbp161-*`, `opencore-mbp161`, `golden-gate-nonmetal-*`, etc. — see [`docs/PATCHES.md`](docs/PATCHES.md)) |
+| `packs/` | Model and base recipe packs (`base.json`, `mbp161.json`, `mbp82.json`, `mbp92.json`) |
+| `tools/` | `hao` CLI (`tools/hao`), `acquire`, `cache-dylib`, `edit-engine`, `oclp-hardware`, and `hao-contract` |
+| `cache/` | Legacy Metal library and shader repair tooling |
+| `docs/` | Generated [`MANIFEST.md`](docs/MANIFEST.md), [`PATCHES.md`](docs/PATCHES.md), architecture, and build guides |
+
+Run the validation suites after modifying recipes or pins:
+
+```sh
+python3 -I -B -m unittest discover -s patches/golden-gate-mbp161-runtime-fixes/tests -v
+python3 -I -B -m unittest discover -s pipeline/tests -p test_patches.py -v
+python3 -I -B -m unittest discover -s pipeline/tests -p test_manifest.py -k test_manifest_is_current -v
+```
 
 ## Credits
 
-Built on [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher),
-[OpenCore](https://github.com/acidanthera/OpenCorePkg),
-[Lilu](https://github.com/acidanthera/Lilu),
-[MacKernelSDK](https://github.com/acidanthera/MacKernelSDK),
-[MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg),
-[Apple's XNU sources](https://github.com/apple-oss-distributions/xnu) and
-[QEMU](https://www.qemu.org/). Each tool's NOTICE.md lists the third-party source it carries.
+Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) and [lythka/hao-runtime](https://github.com/lythka/hao-runtime). Built on [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher), [OpenCore](https://github.com/acidanthera/OpenCorePkg), [Lilu](https://github.com/acidanthera/Lilu), [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK), [MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg), [Apple's XNU sources](https://github.com/apple-oss-distributions/xnu), [LLVM](https://llvm.org/), and [QEMU](https://www.qemu.org/).
 
 This product includes software developed by Dortania and the OpenCore Legacy
 Patcher contributors.
