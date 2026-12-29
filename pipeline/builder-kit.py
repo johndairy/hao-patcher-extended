@@ -174,3 +174,6 @@ def release_assets(top, release, stage):
                              .replace('@UNSIGNED@', 'true' if unsigned else 'false'))
         bootstrap.chmod(0o755)
         release['assets'].append(entry(bootstrap, 'hao_bootstrap', 'bootstrap'))
+        for prof in (release.get('profiles') or {}).values():
+            if isinstance(prof.get('rows'), list):
+                prof['rows'] = sorted(set(prof['rows']) | {'hao_builder_kit', 'hao_bootstrap'})
