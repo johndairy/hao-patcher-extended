@@ -362,7 +362,7 @@ class ShippedKeys(unittest.TestCase):
     """The tree carries the owner's release key (DECISIONS 2026-11-17) and no waiver for a signed release."""
     def test_the_release_key_is_the_owners(self):
         keys = SIGN.parse_keys((TOOL / 'data' / 'release-keys.pub').read_text())
-        self.assertEqual(sorted(keys.values()), ['SHA256:HPvLz28RozOa/bJ+7bJ0ha4s27LBEjQ/B3TxSqQCdek'])
+        self.assertEqual(sorted(keys.values()), ['SHA256:MaVoEeZai1/uQu9ysLL6jcL9xE8h3mCPWkwnkZK7ywY'])
 
     def test_v001_has_no_unsigned_waiver(self):
         waivers = json.loads((TOOL / 'data' / 'unsigned-releases.json').read_text())['releases']

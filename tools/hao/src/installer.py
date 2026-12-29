@@ -574,8 +574,13 @@ def make_rows(a, c, release_path, cache, userspace_on, run=subprocess.call):
 def preflight(c, release, cache, kit=False):
     """hao doctor --for create-installer, before any question: a failed check stops with doctor's own exit code."""
     checks = DOCTOR_CHECKS('create-installer', FD.where(), release, cache, offline=False)
-    if kit:
-        checks = [dict(r, state='warn', detail=r['detail'] + ' (skipped: pre-staged --kit)')
+    clt_ok = (isinstance(release, dict) and 'made_on_mac' in release
+              and not any(m.get('row') in ('hello_metallib_golden_gate', 'metallib_repairs_golden_gate')
+                          for m in (release.get('made_on_mac') or []))
+              and Path('/usr/bin/codesign').is_file())
+    if kit or clt_ok:
+        why_skip = ' (skipped: pre-staged --kit)' if kit else ' (skipped: Command Line Tools sufficient for this release)'
+        checks = [dict(r, state='warn', detail=r['detail'] + why_skip)
                   if r['name'] == 'xcode' and r['state'] == 'fail' else r for r in checks]
     failed = DOCTOR.show(c, checks, 'create-installer')
     if failed:

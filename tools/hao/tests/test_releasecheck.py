@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 TOOL = HERE.parent
 sys.path.insert(0, str(TOOL / 'src'))
 sys.path.insert(0, str(HERE))
-import releasecheck as RC  # noqa: E402
+import releasecheck as RC
+RC.HOST = Path('/dev/null')  # synthetic unit fixtures mock upstream /hao-patcher and /hao-assets paths  # noqa: E402
 import signing as SIGN     # noqa: E402
 from test_signing import sshsig_files  # noqa: E402
 

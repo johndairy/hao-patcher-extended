@@ -517,19 +517,23 @@ def steps(r, fs, a):
 
     hw_row = (a.get('inputs') or {}).get('hardware') or 'oclp_hardware'
 
-    def oclp_hardware():
+    def build_oclp_hardware(row_name, profile_path=None):
         tools = r.work / 'oclp'
         tools.mkdir(exist_ok=True)
         if not r.dry:
             with tarfile.open(I('oclp_source')) as t:
                 t.extract(t.getmember('payloads/Tools/RSRRepair'), tools, filter='data')
-        # PatcherSupportPkg's image is encrypted with the passphrase OCLP itself mounts it with (its public source)
-        psp = r.mount(I('psp_2.0.5'), 'psp', passphrase='password')
+        mnt_name = 'psp' if row_name == 'oclp_hardware' else ('psp-' + row_name)
+        psp = r.mount(I('psp_2.0.5'), mnt_name, passphrase='password')
+        extra = ['--profile', profile_path] if profile_path else []
+        r.sh(*PY, 'tools/oclp-hardware/make', 'build', '--psp-root', psp, '--psp-archive', I('psp_2.0.5'),
+             '--rsr-repair', tools / 'payloads/Tools/RSRRepair', '--out', P(row_name), *extra)
+
+    def oclp_hardware():
         target = a.get('target')
         profile = TOP / 'tools/oclp-hardware/profiles' / (target + '.json') if target else None
-        extra = ['--profile', profile] if (profile and profile.is_file() and target != 'mbp92') else []
-        r.sh(*PY, 'tools/oclp-hardware/make', 'build', '--psp-root', psp, '--psp-archive', I('psp_2.0.5'),
-             '--rsr-repair', tools / 'payloads/Tools/RSRRepair', '--out', P(hw_row), *extra)
+        prof_arg = profile if (profile and profile.is_file() and target != 'mbp92') else None
+        build_oclp_hardware(hw_row, prof_arg)
 
     def qemu_reference():
         out = P('qemu_reference_efi')
@@ -676,8 +680,81 @@ def steps(r, fs, a):
                    for row in ('hao_runtime', 'hao_runtime_fold', 'hao_runtime_fold_catalog')]
     if (TOP / 'tools/live-text/on-mac').is_file():      # a checkout before metal's producers lists those rows as waiting
         completions += [(['live_text_framework'], live_text), (['metal_compiler_compat'], compiler_service)]
+    def mbp161_mtlcompiler():
+        out_file = P('mbp161_mtlcompiler_service')
+        tmp = r.work / 'mbp161-mtl'
+        if tmp.exists() and not r.dry:
+            shutil.rmtree(tmp)
+        xpc = root() / 'System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService'
+        r.sh(*PY, 'patches/golden-gate-mbp161-runtime-fixes/make', tmp, '--only', 'mtlcompiler', '--xpc', xpc)
+        if not r.dry:
+            built = next(tmp.glob('mbp161-mtlcompiler-*/MTLCompilerService'))
+            if out_file.parent.exists():
+                shutil.rmtree(out_file.parent)
+            shutil.copytree(built.parent, out_file.parent)
+
+    def mbp161_io80211_tahoe():
+        out_file = P('mbp161_io80211_tahoe')
+        if out_file.parent.exists() and not r.dry:
+            shutil.rmtree(out_file.parent)
+        r.sh('mkdir', '-p', out_file.parent)
+        io_fw = '/System/Library/PrivateFrameworks/IO80211.framework/Versions/A'
+        r.sh(*PY, 'tools/cache-dylib/cache_dylib.py', 'extract',
+             '--install-name', io_fw + '/IO80211Tahoe.dylib',
+             P('tahoe_os_cache_x86_64h').parent, 'x86_64h', io_fw + '/IO80211', out_file)
+        r.sh('/usr/bin/codesign', '-f', '-s', '-', '-i', 'com.apple.iokit.IO80211', out_file)
+
+    def mbp161_igc_plugin():
+        out_file = P('mbp161_igc_plugin')
+        tmp = r.work / 'mbp161-igc'
+        if tmp.exists() and not r.dry:
+            shutil.rmtree(tmp)
+        r.sh(*PY, 'patches/golden-gate-mbp161-runtime-fixes/make', tmp, '--only', 'igc',
+             '--donor-system', P('tahoe_extensions_donors') / 'payload',
+             '--donor-cache', P('tahoe_os_cache_x86_64h').parent)
+        if not r.dry:
+            built = next(tmp.glob('mbp161-igc-plugin-*/libMTLIGCCompilerPlugin.dylib'))
+            if out_file.parent.exists():
+                shutil.rmtree(out_file.parent)
+            shutil.copytree(built.parent, out_file.parent)
+
+    def mbp161_drivers():
+        out_dir = P('tahoe_mbp161_drivers')
+        d161 = r.work / 'mbp161-donor-unpack'
+        req_p = r.work / 'mbp161-donors-req.json'
+        if not r.dry:
+            if d161.exists():
+                shutil.rmtree(d161)
+            base_req = json.loads((TOP / 'tools/tahoe-donors/recipes/intel-donors.json').read_text())
+            drv_pj = json.loads((TOP / 'patches/golden-gate-mbp161-drivers/patch.json').read_text())
+            extra_roots = sorted({'/'.join(e['path'].split('/')[:4]) for e in drv_pj.get('files', [])
+                                  if not e['path'].startswith('System/Library/Extensions/')})
+            base_req['system_roots'] = sorted(set(base_req.get('system_roots', [])) | set(extra_roots))
+            req_p.write_text(json.dumps(base_req, indent=2) + '\n')
+        installer, extra = r.stream('installer')
+        if extra:
+            entry = next(x for x in r.release['downloads'] if x['row'] == 'installer')
+            extra = extra + ['--installer-sha256', entry['sha256']]
+        r.sh(*PY, 'pipeline/unpack/donor-inputs', installer, d161, '--requirements', req_p,
+             '--kdk', I('kdk'), '--ripatch', I('ripatch'), '--target-system', root(), *extra)
+        if out_dir.exists() and not r.dry:
+            shutil.rmtree(out_dir)
+        r.sh(*PY, 'patches/golden-gate-mbp161-drivers/make', out_dir,
+             '--donor-system', d161 / 'tree', '--donor-cache', P('tahoe_os_cache_x86_64h').parent)
+        r.discard(d161)
+
+    extra_hw = [
+        ([f'oclp_hardware_{hp.stem}'], (lambda rn=f'oclp_hardware_{hp.stem}', pp=hp: lambda: build_oclp_hardware(rn, pp))())
+        for hp in sorted((TOP / 'tools/oclp-hardware/profiles').glob('*.json'))
+        if hp.stem not in ('mbp92', 'generic') and f'oclp_hardware_{hp.stem}' != hw_row
+    ]
     return [(['golden_gate_userspace'], gg_userspace), (['darwin27_kernel'], kernel), (['python_site'], python_site),
-            ([hw_row], oclp_hardware), (['qemu_reference_efi'], qemu_reference), (DONOR_ROWS, donors), (['tahoe_kc_builder'], kc_builder),
+            ([hw_row], oclp_hardware), *extra_hw, (['qemu_reference_efi'], qemu_reference), (DONOR_ROWS, donors),
+            (['tahoe_kc_builder'], kc_builder),
+            (['mbp161_mtlcompiler_service'], mbp161_mtlcompiler),
+            (['mbp161_io80211_tahoe'], mbp161_io80211_tahoe),
+            (['mbp161_igc_plugin'], mbp161_igc_plugin),
+            (['tahoe_mbp161_drivers'], mbp161_drivers),
             (['hello_metallib_golden_gate', 'metallib_repairs_golden_gate'], metallibs),
             (['metal_quad_runtime_golden_gate'], quad)] + completions
 
