@@ -143,6 +143,24 @@
    "commit": "9327e059",
    "result": "harvested",
    "note": "not a rebuild: cut from a first-login harvest by cache/mobile-assets/make at this commit (INFO)"
+  },
+  "hao_runtime": {
+   "artifact": "hao-runtime-26B131-20261120-497f126-stock",
+   "repo": "hao-patcher",
+   "commit": "5f70ea80",
+   "result": "identical"
+  },
+  "nonmetal_skylight": {
+   "artifact": "nonmetal-skylight-26B131",
+   "repo": "hao-patcher",
+   "commit": "84068a30",
+   "result": "identical"
+  },
+  "nonmetal_accel_fix": {
+   "artifact": "nonmetal-accel-fix-26B131",
+   "repo": "hao-patcher",
+   "commit": "c1cf20b1",
+   "result": "identical"
   }
  }
 }

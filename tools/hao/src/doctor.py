@@ -314,7 +314,7 @@ def check_urls(release, p, offline, opener=None):
         # Rehosted inputs are checked by hash from the staged cut or mirror.
         # Their eventual public release URLs must not be contacted pre-release.
         rows = [r for r in rows if not r['url'].startswith(
-            'https://github.com/lythka/hao-assets/releases/download/')]
+            ('https://github.com/johndairy/hao-patcher-extended/releases/download/', 'https://github.com/lythka/hao-assets/releases/download/'))]
     if not rows:
         return [check('urls', 'warn', 'no release.json downloads to check')]
     if offline:

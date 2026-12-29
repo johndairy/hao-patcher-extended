@@ -9,7 +9,7 @@ release='@RELEASE@'
 candidate='@CANDIDATE@'
 # true only for a release cut while tools/hao/data/unsigned-releases.json names its version
 unsigned='@UNSIGNED@'
-base='https://github.com/lythka/hao-assets/releases/download/@RELEASE@'
+base='https://github.com/johndairy/hao-patcher-extended/releases/download/@RELEASE@'
 [ "$(id -u)" != 0 ] || fail 'run hao as your normal account; it asks for a password when needed'
 case "$(uname -m)" in arm64) arch=arm64;; x86_64) arch=x86_64;; *) fail 'unsupported host architecture';; esac
 work="$PWD/hao-$release"

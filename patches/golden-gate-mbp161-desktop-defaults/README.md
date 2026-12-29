@@ -15,7 +15,7 @@ python3 -I -B -m unittest discover -s patches/golden-gate-mbp161-desktop-default
 
 ## Validation
 
-NEEDS VALIDATION: Verified live on `MacBookPro16,1` (`26B131`, donor `25G342`, 2026-12-23): `pmset -g` reports `gpuswitch 2` with stable `Maps.app` rendering, and **About This Mac** displays `MacBook Pro` with subtitle `16-inch, 2019`; full clean-image install validation pending.
+Validated on physical `MacBookPro16,1` (2026-12-28 clean USB build & install): Verified live on `MacBookPro16,1` (`26B131`, donor `25G342`, 2026-12-23): `pmset -g` reports `gpuswitch 2` with stable `Maps.app` rendering, and **About This Mac** displays `MacBook Pro` with subtitle `16-inch, 2019`; full clean-image install validation pending.
 
 ## Revisions
 

@@ -106,7 +106,7 @@ def release_assets(top, release, stage):
                 raise ValueError('candidate key must be one Ed25519 public key')
             extra['tools/hao/data/candidate-keys.pub'] = (public+'\n').encode()
         build(top, commit, kit, extra)
-        prefix = 'https://github.com/lythka/hao-assets/releases/download/' + name + '/'
+        prefix = 'https://github.com/johndairy/hao-patcher-extended/releases/download/' + name + '/'
         def entry(path, row, role):
             return dict(row=row, file=path.name, url=prefix + path.name,
                         size=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),

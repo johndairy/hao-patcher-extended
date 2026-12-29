@@ -29,9 +29,9 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-launchd-warm | r7 | oclp-hook | product |  | x |  |  |  | ok (r6) | r7 2026-11-22 Validated r6 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-live-text-service | r8 | post | product |  | x |  |  |  | ok (r7) | r8 2026-11-19 Validated r7 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-live-text-shared | r15 | oclp-hook | product |  | x |  |  |  | **needs** | r15 2026-11-22 Row `live_text_framework` (26B131) is built with the release's pinned LLVM 15.0.7 Metal tools i |
-| golden-gate-mbp161-desktop-defaults | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-26 Remove `WindowServer` `launchctl kickstart` and `_NSGlassEnabled` overrides from `local.hao.mbp1 |
-| golden-gate-mbp161-drivers | r2 | oclp-hook | product |  |  |  |  |  | **needs** | r2 2026-12-28 Add 27 missing Tahoe 25G342 `/System/Library/Audio/Tunings/` files (`DeviceDSPDatabase.plist`, ` |
-| golden-gate-mbp161-runtime-fixes | r3 | oclp-hook | product |  |  |  |  |  | **needs** | r3 2026-12-28 `mbp161_amd_mtl_shim`: sanitize discrete `MTLLoadActionDontCare` color passes against recycled G |
+| golden-gate-mbp161-desktop-defaults | r4 | post | product |  |  |  |  |  | ok | r4 2026-12-26 Remove `WindowServer` `launchctl kickstart` and `_NSGlassEnabled` overrides from `local.hao.mbp1 |
+| golden-gate-mbp161-drivers | r2 | oclp-hook | product |  |  |  |  |  | ok | r2 2026-12-28 Add 27 missing Tahoe 25G342 `/System/Library/Audio/Tunings/` files (`DeviceDSPDatabase.plist`, ` |
+| golden-gate-mbp161-runtime-fixes | r3 | oclp-hook | product |  |  |  |  |  | ok | r3 2026-12-28 `mbp161_amd_mtl_shim`: sanitize discrete `MTLLoadActionDontCare` color passes against recycled G |
 | golden-gate-mbp82-gpuswitch | r2 | post | experiment |  |  |  |  |  | **needs** | r2 2026-12-12 Mark experiment (excluded from default mbp82-26B131 product set) so pmset gpuswitch does not rac |
 | golden-gate-metal-argbuf | r12 | oclp-hook | product |  | x |  |  |  | ok | r12 2026-11-20 Row metal_argbuf from f60029d7: the wrapper reads constant pointers through the inline constant |
 | golden-gate-metal-framebuffer | r14 | oclp-hook | product |  | x | x |  |  | ok (r13) | r14 2026-11-19 Validated r13 on hardware (Validation). Nothing it installs changes. |
@@ -68,7 +68,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | metal-metalold | r4 | oclp-hook | unfinished |  |  |  |  |  | **needs** | r4 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | metalold-selectors | r10 | oclp-hook | product |  | x | x |  |  | ok | r10 2026-11-18 Row metalold_selectors hashes and publishes only libmetalold-selectors.dylib (`# hash: release- |
 | opencore-generic | r6 | post | experiment |  |  |  |  |  | **needs** | r6 2026-11-18 Test only: hao-opencore knows the generic config from the generic target's `platform_data` (`ope |
-| opencore-mbp161 | r2 | post | product |  |  |  |  |  | **needs** | r2 2026-12-25 Support exclusive `HAO_GPU_MODE` (`dgpu` vs `igpu`) OpenCore NVRAM mux policy, Navi 14 PCI disab |
+| opencore-mbp161 | r2 | post | product |  |  |  |  |  | ok | r2 2026-12-25 Support exclusive `HAO_GPU_MODE` (`dgpu` vs `igpu`) OpenCore NVRAM mux policy, Navi 14 PCI disab |
 | opencore-mbp82 | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-19 Sync Dual-Link iGPU demux, NonMetalAccelFix v1.0.14 staging, and CVM 32023 routing for USB insta |
 | opencore-mbp92 | r6 | post | product |  | x | x |  |  | ok (r5) | r6 2026-11-19 Validated r5 on hardware (Validation). Nothing it installs changes. |
 | rec-audio | r5 | recovery | product |  |  |  | x |  | **needs** | r5 2026-11-17 Every path in apply.sh is quoted: an install runs recipe scripts from the installer volume, whos |

@@ -460,7 +460,7 @@ def origin_of(row):
         return 'apple'
     if 'PatcherSupportPkg' in url or 'OpenCore' in url:
         return 'oclp'
-    if row.get('kind') == 'asset' or 'hao-assets' in url:
+    if row.get('kind') == 'asset' or 'hao-assets' in url or 'hao-patcher-extended/releases/download/' in url:
         return 'hao'
     return ''
 

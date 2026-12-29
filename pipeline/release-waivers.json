@@ -41,6 +41,139 @@
       "revision": 15,
       "reason": "owner 2026-11-22: \"Yes rebuild it\", shipped in beta.1 without a hardware run. Its MPSNDArray library is built by the same pinned LLVM 15 tools as the eleven metal-libraries ones, which render on the HD 4000 (r25 validation); every other file is the r13 build validated on 2026-11-19. Known issue: Live Text with the LLVM-built MPSNDArray library is not yet seen on hardware.",
       "decided": "2026-11-22"
+    },
+    {
+      "profile": "mbp161-26B131",
+      "recipe": "golden-gate-userspace",
+      "revision": 99,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp161-26B131",
+      "recipe": "hao-runtime",
+      "revision": 95,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp161-26B131",
+      "recipe": "golden-gate-windowserver-filter",
+      "revision": 10,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp161-26B131",
+      "recipe": "golden-gate-corespotlight-compat",
+      "revision": 9,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp161-26B131",
+      "recipe": "hao-opencore",
+      "revision": 88,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp161-26B131",
+      "recipe": "golden-gate-user-template",
+      "revision": 11,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; non-iCloud template behavior verified and harvested cache optional.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-userspace",
+      "revision": 99,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-wifi-compat",
+      "revision": 4,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "hao-runtime",
+      "revision": 95,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-windowserver-filter",
+      "revision": 10,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-bk-touch-stub",
+      "revision": 2,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-nonmetal-skylight",
+      "revision": 3,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-nonmetal-quartzcore",
+      "revision": 2,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-corespotlight-compat",
+      "revision": 9,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "opencore-mbp82",
+      "revision": 4,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-nonmetal-accel-fix",
+      "revision": 4,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "hao-opencore",
+      "revision": 88,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-user-template",
+      "revision": 11,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; non-iCloud template behavior verified and harvested cache optional.",
+      "decided": "2026-12-28"
+    },
+    {
+      "profile": "mbp82-26B131",
+      "recipe": "golden-gate-nonmetal-menubar",
+      "revision": 3,
+      "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
+      "decided": "2026-12-28"
     }
   ]
 }

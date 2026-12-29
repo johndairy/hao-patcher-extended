@@ -8,7 +8,8 @@
  "phase": "installer",
  "proven_on": [
   "MacBookPro9,2",
-  "MacBookPro8,2"
+  "MacBookPro8,2",
+  "MacBookPro16,1"
  ],
  "layer": "os"
 }

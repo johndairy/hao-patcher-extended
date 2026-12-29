@@ -444,7 +444,7 @@ def make_asset(row, hit, entry, stage=None):
     return name, (Path(stage) / name).stat().st_size, sha256_file(Path(stage) / name), problems
 
 
-ASSET_URL = 'https://github.com/lythka/hao-assets/releases/download/%s/%s'
+ASSET_URL = 'https://github.com/johndairy/hao-patcher-extended/releases/download/%s/%s'
 RELEASE_NAME = __import__('re').compile(r'^\d+(\.\d+){1,2}-\d{2}[A-Z]\d{2,4}[a-z]?\.\d+$')
 
 

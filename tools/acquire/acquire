@@ -160,7 +160,7 @@ def load(manifest, assets_from=None):
             if row.get('bundle'):
                 continue
             if row['kind'] == 'asset' or str(row.get('url', '')).startswith(
-                    'https://github.com/lythka/hao-assets/releases/download/'):
+                    ('https://github.com/johndairy/hao-patcher-extended/releases/download/', 'https://github.com/lythka/hao-assets/releases/download/')):
                 row['url'] = prefix + urllib.parse.quote(row['name'])
                 row['mirrors'] = []
     if not rows:

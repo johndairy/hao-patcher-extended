@@ -227,9 +227,9 @@ ASSET_FORMATS = ('file', 'tar')
 # "harvested": true. Owner, 2026-11-14: "Ship the caches for 9,2." Every other target still refuses one; release-cut
 # publishes them only while pipeline/release-classes.json's harvested_assets turns it on for the target.
 HARVESTED_ASSET_TARGETS = ('mbp92',)
-URL_PREFIX = 'https://github.com/lythka/hao-assets/releases/download'
+URL_PREFIX = 'https://github.com/johndairy/hao-patcher-extended/releases/download'
 # Other public release hosts an asset may name (published there, fetched from there; not staged for hao-assets).
-OTHER_HOSTS = ('https://github.com/lythka/hao-runtime/releases/download/',)
+OTHER_HOSTS = ('https://github.com/lythka/hao-runtime/releases/download/', 'https://github.com/lythka/hao-assets/releases/download/')
 RELEASE_NAME = re.compile(r'^\d+(\.\d+){1,2}-\d{2}[A-Z]\d{2,4}[a-z]?\.\d+$')
 # release.json's own format version (2: version and channel, 2026-11-14); contract.json keeps CONTRACT_VERSION
 RELEASE_FORMAT = 2

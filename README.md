@@ -1,66 +1,42 @@
 # hao-patcher-extended
 
-Run **macOS 27.2.1 (Golden Gate, `26B131`)** on Intel MacBook Pros.
+Run **macOS 27.2.1 (Golden Gate, `26B131`)** on unsupported Intel MacBook Pros.
 
-This fork extends [lythka/hao-patcher](https://github.com/lythka/hao-patcher) beyond the Mid 2012 13-inch `MacBookPro9,2`, adding full support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental non-Metal support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next up is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
+Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental non-Metal support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next on the roadmap is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
 
-macOS 27 does not support Intel Macs natively. Each image combines Golden Gate's System and Data volumes with Intel kernel extensions and `x86_64` donor files from macOS 26 (Tahoe), OpenCore / OpenCore Legacy Patcher boot patches, model-specific runtime fixes, and [hao-runtime](https://github.com/lythka/hao-runtime) to run ARM-only binaries on Intel CPUs.
+macOS 27 drops official Intel support. Images are assembled locally from Golden Gate's System and Data volumes, Intel drivers and `x86_64` donor files from macOS 26 (Tahoe), OpenCore Legacy Patcher boot support, and [hao-runtime](https://github.com/lythka/hao-runtime) for running ARM-only programs on Intel CPUs.
 
 ![macOS 27.2.1 on an Intel MacBook Pro: About This Mac, Control Center and widgets](docs/images/desktop-intel.jpg)
 
-[Patch Catalog](docs/PATCHES.md) · [Manifest](docs/MANIFEST.md) · [Building](docs/building.md) · [Security Model](docs/security.md) · [Upstream Project](https://github.com/lythka/hao-patcher)
+[Patch Catalog](docs/PATCHES.md) · [Manifest](docs/MANIFEST.md) · [Building](docs/building.md) · [Security](docs/security.md) · [Upstream](https://github.com/lythka/hao-patcher)
 
-## Supported Hardware
+## Supported Models
 
-| Mac Model | Assembly / Profile | Status | Graphics, Audio & Hardware Summary |
-|---|---|---|---|
-| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1` · `Mac-E1008331FDC96864`) | `mbp161-26B131` | **Proven** | Coffee Lake Core i7/i9 + Apple T2. Full Metal & Liquid Glass in exclusive dGPU (**AMD Radeon Pro 5300M/5500M/5600M**, external USB-C displays supported) or exclusive iGPU (**Intel UHD 630**) mode via `libm161_amd_mtl.dylib`; all **6 internal T2 speakers** with woofer/tweeter crossover & cabinet EQ (`BridgeAudioSP` + `DeviceDSPDatabase.plist`); Force Touch trackpad, Touch Bar, `BCM4364` Wi-Fi + menu bar status, Bluetooth, camera/mic, sleep/wake |
-| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2` · `Mac-6F01561E16C75D06`) | `mbp92-26B131` | **Proven** (upstream baseline) | Ivy Bridge + **Intel HD Graphics 4000**. Accelerated Metal via repaired shader libraries, `metal-argbuf` argument-buffer & ASTC support, Maps 3D, Weather maps, SceneKit, Wi-Fi, Ethernet, Bluetooth, audio, sleep/wake |
-| **MacBook Pro (15-inch, Early 2011)** (`MacBookPro8,2` · `Mac-94245A3940C91C80`) | `mbp82-26B131` | **Experimental** (boot-verified) | Sandy Bridge Core i7 + **Intel HD 3000 / AMD Radeon HD 6490M–6770M**. Non-Metal OpenGL desktop via `QuartzCor2`/`SkyLght2` re-export shims, CVM 32023 (`libGLVMPlugin32023.dylib`), and `NonMetalAccelFix.kext` v1.0.14 with exclusive `--gpu {dgpu,igpu}` selection (see known issues below) |
-| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | *In progress* | **Planned (Next)** | Haswell Core i5/i7 + **Intel Iris 5100** (legacy Metal 3802 + Broadcom `BCM4360` Wi-Fi bring-up next) |
-| **Generic x86_64 Baseline** | `generic-26B131` | **Experimental** | Software-graphics baseline for QEMU virtual machines and x86_64 test hosts (requires an Intel CPU with `SSE4.2` and `POPCNT`) |
-
-### Model Notes & Known Limitations
-
-- **`MacBookPro16,1` GPU Mode Selection:** Dynamic runtime GMUX switching is disabled to avoid Darwin 27 compositor mux stalls. At build or install time, select either **Dedicated GPU (`dgpu`)** for Radeon Pro Metal acceleration and external displays on AC/battery, or **Integrated GPU (`igpu`)** for cooler battery operation on the internal Retina display (with the PCIe dGPU powered off via OpenCore).
-- **`MacBookPro8,2` Non-Metal Known Issues:**
-  - Interactive display brightness control is unavailable in `--gpu igpu` mode (the panel stays at the boot GMUX level; lid-close backlight sleep/wake works).
-  - Adjusting volume or brightness sliders in Control Center crashes Control Center or the menu bar in both GPU modes.
-  - Some pop-up click targets have a hit-testing offset, and Metal-only apps without an OpenGL or CoreGraphics fallback cannot render.
-
-## No Apple Binary Redistribution
-
-This repository and its GitHub Releases do not host or redistribute Apple binaries, frameworks, kernel extensions, or property lists.
-
-Every input in [`pipeline/release-classes.json`](pipeline/release-classes.json) is separated by provenance:
-- **`ours` (Published in GitHub Releases):** Open-source tools, kexts, and Mach-O interposer shims compiled from this repository and [`hao-runtime`](https://github.com/lythka/hao-runtime) (MIT / BSD / Apache-2.0 / APSL 2.0).
-- **`download` (Fetched directly from upstream servers):** Apple's `26B131` macOS 27.2.1 Restore IPSW, Apple's `25G342` macOS 26 Tahoe `InstallAssistant.pkg`, Apple's `25G342` Kernel Debug Kit, CPython, OpenCore, and OCLP `PatcherSupportPkg`, fetched directly onto your Mac by `tools/acquire` and verified by SHA-256.
-- **`made-on-mac` (Built locally on your Mac, never uploaded):** Donor bundles, normalized `dyld_shared_cache` libraries, repaired shaders, and rebuilt cryptex caches produced locally on your build Mac via `pipeline/make-on-mac`.
+| Model | Profile | Status | Working Hardware | Notes & Known Limits |
+|---|---|---|---|---|
+| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1`) | `mbp161-26B131` | **Supported** | Metal & Liquid Glass (Radeon Pro 5300M/5500M/5600M or UHD 630), 6-speaker audio, Wi-Fi, Bluetooth, Touch Bar, Force Touch trackpad, camera/mic, USB-C displays (`dgpu`), sleep/wake | Dynamic GPU switching is disabled; choose `dgpu` or `igpu` at install (`igpu` disables external displays) |
+| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2`) | `mbp92-26B131` | **Supported** | Metal & Liquid Glass (Intel HD 4000), Maps 3D & Weather maps, Wi-Fi, Ethernet, Bluetooth, audio, camera/mic, USB 3, SD slot, sleep/wake | Upstream baseline target |
+| **MacBook Pro (15-inch, Early 2011)** (`MacBookPro8,2`) | `mbp82-26B131` | **Experimental** | Non-Metal OpenGL desktop (HD 3000 or Radeon HD 6490M–6770M), Wi-Fi, Ethernet, Bluetooth, audio, keyboard/trackpad, sleep/wake | Choose `dgpu` or `igpu` at install; Metal-only apps unsupported; Control Center sliders crash menu bar; fixed brightness on `igpu`; minor pop-up click offsets |
+| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | — | **Planned** | Next target in development (Haswell + Intel Iris 5100) | Not yet available |
+| **Generic Intel (`x86_64`)** | `generic-26B131` | **Experimental** | Software graphics baseline for QEMU and test VMs | Requires `SSE4.2` + `POPCNT`; not for Mac hardware |
 
 ## Install
 
-### Option A: Create a Bootable USB Installer (`64 GB+` USB Drive)
+### USB Installer (`64 GB+` USB Drive)
 
-On an Intel or Apple Silicon Mac running **macOS 13 Ventura or newer** (not a Mac already running `hao`), with a **64 GB+ USB drive** and at least **60 GB of free disk space**:
+On an Intel or Apple Silicon Mac running **macOS 13 or newer** (not one already running `hao`), with a **64 GB+ USB drive** and about **60 GB of free disk space**:
 
 ```sh
 curl -fsSL https://github.com/johndairy/hao-patcher-extended/releases/latest/download/hao -o hao && sh hao
 ```
 
-1. Choose your target Mac (`MacBookPro16,1`, `MacBookPro9,2`, or `MacBookPro8,2`), exclusive GPU mode (on dual-GPU models), and target USB drive.
-2. `hao` downloads the pinned Apple installers and open-source release bundle (checking every file by size and SHA-256), builds the donor inputs locally, and writes OpenCore + Recovery and the installation kit to the USB drive.
-3. Boot the target MacBook Pro while holding **Option**, choose **EFI Boot**, open **Utilities -> Terminal** in Recovery, and run `/Volumes/HAO/install` (erases and installs onto the target Mac's internal SSD). See [`docs/install.md`](docs/install.md) for full details.
+1. Select your target Mac, GPU mode (on dual-GPU models), and USB drive.
+2. `hao` downloads the pinned Apple installers and open-source release archive, checks every file by SHA-256, builds donor inputs locally, and writes the bootable USB drive. (No Apple binaries are hosted in this repository or its releases.)
+3. Hold **Option** at startup on the target Mac, boot **EFI Boot**, open **Utilities -> Terminal** in Recovery, and run `/Volumes/HAO/install` (erases the target Mac's internal drive). See [docs/install.md](docs/install.md) for details.
 
-### Option B: Build Directly Onto an External USB / Thunderbolt SSD From a Clone
+### External SSD Build (From a Clone)
 
-To test macOS 27.2.1 on an external SSD without touching your Mac's internal drive:
-
-```sh
-git clone https://github.com/johndairy/hao-patcher-extended.git
-cd hao-patcher-extended
-```
-
-Once `store/` is populated (via `tools/acquire/acquire`, `pipeline/place`, and `pipeline/make-on-mac` against a release manifest, or from an existing `--assets` store), stage a kit and assemble directly onto an external physical disk (`/dev/diskN`):
+To assemble macOS 27.2.1 directly onto an external USB or Thunderbolt SSD (`/dev/diskN`) from a prepared checkout without modifying your internal drive:
 
 ```sh
 python3 -I pipeline/golden-run pipeline/assemblies/mbp161-26B131.json \
@@ -72,11 +48,7 @@ sudo python3 -I tools/hao/hao build-disk /dev/diskN \
   --work ~/hao-usb-work/assemble
 ```
 
-Once booted into Golden Gate, check installed file hashes and patch state in Terminal:
-
-```sh
-hao status && hao verify
-```
+On an installed system, check patch status and file hashes with `hao status && hao verify`.
 
 ## Risks
 
@@ -84,31 +56,22 @@ hao status && hao verify
 
 Use hao-patcher only on a **dedicated test Mac** whose contents you can lose.
 
-- Installing an image overwrites the whole target disk. Back up all personal files and keys before proceeding.
+- Installing an image overwrites the whole target disk.
 - [docs/security.md](docs/security.md) lists each security change; report a vulnerability privately ([SECURITY.md](SECURITY.md)).
-- hao-runtime changes System files in place without ARM Pointer Authentication (PAC) enforcement and has no uninstaller; see its [Read first](https://github.com/lythka/hao-runtime#read-first). Its binary translation is experimental and can crash programs or damage their data.
+- hao-runtime changes System files in place and has no uninstaller; see its [Read first](https://github.com/lythka/hao-runtime#read-first). Its binary translation is experimental and can crash programs or damage their data.
 - To recover: hold **Option** at startup and boot another disk or Internet Recovery (**Command-Option-R**), reset NVRAM (**Command-Option-P-R**), then erase the disk and reinstall a supported macOS or restore a backup.
 
-## Building & Tests
+## Building
 
-See [`docs/building.md`](docs/building.md) for inputs and QEMU workflows, [`docs/architecture.md`](docs/architecture.md) for system design, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for recipe conventions.
+See [docs/building.md](docs/building.md) for build inputs and QEMU testing, [docs/architecture.md](docs/architecture.md) for how layers fit together, and [CONTRIBUTING.md](CONTRIBUTING.md) for recipe conventions and tests.
 
 | Path | Contents |
 |---|---|
-| `pipeline/` | Image assembly stages (`golden-run`, `golden-assemble.sh`), targets, assemblies, input pins, and `release-cut` |
-| `patches/` | Installation recipes (`golden-gate-mbp161-*`, `opencore-mbp161`, `golden-gate-nonmetal-*`, etc. — see [`docs/PATCHES.md`](docs/PATCHES.md)) |
-| `packs/` | Model and base recipe packs (`base.json`, `mbp161.json`, `mbp82.json`, `mbp92.json`) |
-| `tools/` | `hao` CLI (`tools/hao`), `acquire`, `cache-dylib`, `edit-engine`, `oclp-hardware`, and `hao-contract` |
-| `cache/` | Legacy Metal library and shader repair tooling |
-| `docs/` | Generated [`MANIFEST.md`](docs/MANIFEST.md), [`PATCHES.md`](docs/PATCHES.md), architecture, and build guides |
-
-Run the validation suites after modifying recipes or pins:
-
-```sh
-python3 -I -B -m unittest discover -s patches/golden-gate-mbp161-runtime-fixes/tests -v
-python3 -I -B -m unittest discover -s pipeline/tests -p test_patches.py -v
-python3 -I -B -m unittest discover -s pipeline/tests -p test_manifest.py -k test_manifest_is_current -v
-```
+| `pipeline/` | Image assembly, input pins, targets, profiles, and `release-cut` |
+| `patches/` | Installation recipes, one folder per fix ([catalog](docs/PATCHES.md)) |
+| `packs/` | Hardware and OS recipe packs (`base`, `mbp161`, `mbp82`, `mbp92`) |
+| `tools/` | `hao` CLI, `acquire`, `cache-dylib`, `edit-engine`, and contract checks |
+| `docs/` | [Manifest](docs/MANIFEST.md), [patch catalog](docs/PATCHES.md), architecture, and build guides |
 
 ## Credits
 

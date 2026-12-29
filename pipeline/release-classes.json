@@ -720,7 +720,10 @@
    "class": "ours",
    "producer": "patches/golden-gate-nonmetal-skylight/build/make",
    "reason": "x86_64 SkyLight compatibility wrapper compiled from patches/golden-gate-nonmetal-skylight/build",
-   "publish": "file"
+   "publish": "tar",
+   "include": [
+    "SkyLight"
+   ]
   },
   "nonmetal_quartzcore": {
    "class": "ours",

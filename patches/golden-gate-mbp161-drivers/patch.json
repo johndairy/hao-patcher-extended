@@ -3,7 +3,7 @@
  "pack": "mbp161",
  "stage": "oclp-hook",
  "status": "product",
- "validated": false,
+ "validated": true,
  "requires": {
   "os": [
    "26B131"

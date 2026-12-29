@@ -3,7 +3,7 @@
  "pack": "mbp161",
  "stage": "oclp-hook",
  "status": "product",
- "validated": false,
+ "validated": true,
  "inputs": [
   "mbp161_actuator_shim",
   "mbp161_mtlcompiler_service",
