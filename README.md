@@ -4,11 +4,11 @@ Run **macOS 27.2.1 (Golden Gate, `26B131`)** on unsupported Intel MacBook Pros.
 
 Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next on the roadmap is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
 
-macOS 27 drops official Intel support. Images are built locally by combining Golden Gate's System and Data volumes, Intel drivers from macOS 26 (Tahoe), OpenCore Legacy Patcher boot support, and [hao-runtime](https://github.com/lythka/hao-runtime) for running ARM-only programs on Intel CPUs.
+macOS 27 drops official Intel support. Images are built locally on your Mac by combining Golden Gate's System and Data volumes, Intel drivers from macOS 26 (Tahoe), OpenCore Legacy Patcher boot support, and [hao-runtime](https://github.com/lythka/hao-runtime) for running ARM-only programs on Intel CPUs. No Apple binaries are hosted in this repository or its releases.
 
 ![macOS 27.2.1 on an Intel MacBook Pro: About This Mac, Control Center and widgets](docs/images/desktop-intel.jpg)
 
-[Patch Catalog](docs/PATCHES.md) · [Manifest](docs/MANIFEST.md) · [Building](docs/building.md) · [Security](docs/security.md) · [Upstream](https://github.com/lythka/hao-patcher)
+[Patch Catalog](docs/PATCHES.md) · [Manifest](docs/MANIFEST.md) · [Install Guide](docs/install.md) · [Building](docs/building.md) · [Security](docs/security.md) · [Upstream](https://github.com/lythka/hao-patcher)
 
 ## Supported Models
 
@@ -20,35 +20,116 @@ macOS 27 drops official Intel support. Images are built locally by combining Gol
 | **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | **Planned** | Next target in progress | Not supported yet |
 | **Generic Intel (`x86_64`)** | **Experimental** | Basic software display for QEMU and test VMs | No Mac hardware drivers or GPU acceleration |
 
-## Install
+## Quick Start: Create a Bootable USB Installer
 
-### USB Installer (`64 GB+` USB Drive)
+You will need:
+- Any Intel or Apple Silicon Mac running **macOS 13 (Ventura) or newer** (running normal macOS, not already booted into `hao`)
+- A **64 GB or larger USB drive** (everything on this USB drive will be erased)
+- About **60 GB of free disk space** on the Mac creating the USB drive
 
-On an Intel or Apple Silicon Mac running **macOS 13 or newer** (not one already running `hao`), with a **64 GB+ USB drive** and about **60 GB of free disk space**:
+### 1. Set Up Command Line Tools & Find Your USB Drive
+
+Open **Terminal** on the Mac where you are creating the USB stick and run:
 
 ```sh
-curl -fsSL https://github.com/johndairy/hao-patcher-extended/releases/latest/download/hao -o hao && sh hao
+# Install Apple Command Line Tools if not already present (needed for codesign)
+xcode-select -p >/dev/null 2>&1 || xcode-select --install
+
+# Plug in your 64 GB+ USB drive and note its whole-disk name (e.g. disk2 or disk4)
+diskutil list external physical
 ```
 
-1. Select your target Mac, GPU mode (on dual-GPU models), and USB drive.
-2. `hao` downloads the pinned Apple installers and open-source release archive, checks every file by SHA-256, builds donor inputs locally, and writes the bootable USB drive. (No Apple binaries are hosted in this repository or its releases.)
-3. Hold **Option** at startup on the target Mac, boot **EFI Boot**, open **Utilities -> Terminal** in Recovery, and run `/Volumes/HAO/install` (erases the target Mac's internal drive). See [docs/install.md](docs/install.md) for details.
+*(If the Command Line Tools installer window opens, let it finish before continuing.)*
 
-### External SSD Build (From a Clone)
+### 2. Download `hao` and Build the USB Stick
 
-To assemble macOS 27.2.1 directly onto an external USB or Thunderbolt SSD (`/dev/diskN`) from a prepared checkout without modifying your internal drive:
+Create a working folder (so downloads can resume if interrupted), fetch the standalone `hao` bootstrap script, and run it:
 
 ```sh
-python3 -I pipeline/golden-run pipeline/assemblies/mbp161-26B131.json \
+mkdir -p ~/hao-usb && cd ~/hao-usb
+curl -fsSL https://github.com/johndairy/hao-patcher-extended/releases/latest/download/hao -o hao
+chmod +x hao
+./hao
+```
+
+`hao` verifies the release's Ed25519 signatures (`release.json.sig` and `SHA256SUMS.sig`), downloads its own pinned Python runtime, and asks up to three numbered questions:
+1. **Target Mac:** Choose your MacBook Pro model (`MacBookPro16,1` or `MacBookPro8,2`).
+2. **USB Drive:** Choose your external `64 GB+` USB drive (`diskN`) and confirm erasing it (asks for your macOS administrator password once).
+3. **GPU Mode (dual-GPU Macs):** Choose **`dgpu`** (AMD Radeon GPU; required for external USB-C monitors on `MacBookPro16,1`) or **`igpu`** (Intel integrated graphics; internal display only).
+
+`hao` then downloads the pinned Apple installers and open-source release archive, checks every file by SHA-256, builds donor components locally, writes the bootable USB stick, and ejects it when finished. If a download is interrupted, run `./hao` again in `~/hao-usb` to resume.
+
+### 3. Allow External Boot on T2 Macs (`MacBookPro16,1` Only)
+
+Before booting the USB installer on a **2019 16-inch MacBook Pro (`MacBookPro16,1`)**, allow external media in T2 Startup Security Utility once:
+1. Shut down, then power on while holding **Command (⌘) + R** to enter built-in macOS Recovery.
+2. In the top menu bar, open **Utilities → Startup Security Utility** and authenticate.
+3. Set **Secure Boot** to **No Security** and **Allowed Boot Media** to **Allow booting from external or removable media**.
+
+*(Non-T2 Macs such as `MacBookPro8,2` and `MacBookPro9,2` can skip this step.)*
+
+### 4. Boot the USB Installer & Install macOS 27.2.1
+
+1. Plug the USB installer into the target MacBook Pro and hold **Option (⌥)** immediately while powering on.
+2. Select **EFI Boot** (OpenCore), then pick the **Recovery** entry.
+3. Once Recovery opens, click **Utilities → Terminal** in the top menu bar and run:
+
+```sh
+/Volumes/HAO/install
+```
+
+4. Confirm your internal drive when prompted. Note that **this erases the entire internal drive** and installs macOS 27.2.1; see [docs/install.md](docs/install.md) for details.
+
+After first boot into macOS 27.2.1, you can verify every patched file against its manifest or check AOT binary-translation status in Terminal:
+
+```sh
+hao verify
+hao aot --status
+```
+
+## Developer Setup (From a Git Clone)
+
+To run `hao` directly from a source checkout, inspect recipes, or test changes locally, install **Xcode Command Line Tools** and **Python 3.14** (from [python.org](https://www.python.org/downloads/macos/) or Homebrew):
+
+```sh
+# 1. Install Xcode Command Line Tools and Python 3.14
+xcode-select -p >/dev/null 2>&1 || xcode-select --install
+brew install python@3.14
+
+# 2. Clone the repository
+git clone https://github.com/johndairy/hao-patcher-extended.git ~/hao-patcher-extended
+cd ~/hao-patcher-extended
+
+# 3. Pull the latest signed release manifest beside tools/hao/hao
+REL="https://github.com/johndairy/hao-patcher-extended/releases/latest/download"
+for f in release.json release.json.sig SHA256SUMS SHA256SUMS.sig; do
+  curl -fsSL "$REL/$f" -o "tools/hao/$f"
+done
+
+# 4. Verify release signatures, check host readiness, and build a USB installer
+export SSL_CERT_FILE=/etc/ssl/cert.pem
+PY="$(command -v python3.14 || command -v python3)"
+"$PY" -I tools/hao/hao verify-release tools/hao
+"$PY" -I tools/hao/hao doctor
+"$PY" -I tools/hao/hao create-installer
+```
+
+*(Note: Rebuilding legacy Metal 3802 `.metallib` shaders from source for `MacBookPro9,2` requires Xcode 27.2 with its Metal Toolchain component; `MacBookPro16,1` and `MacBookPro8,2` require only Command Line Tools.)*
+
+### Direct External SSD Build (Advanced)
+
+On a developer host with a populated `store/` (and SIP filesystem protection disabled / AMFI relaxed), you can stage a kit and assemble macOS 27.2.1 directly onto an external USB-C or Thunderbolt SSD (`/dev/diskN`) without a separate installer stick:
+
+```sh
+PY="$(command -v python3.14 || command -v python3)"
+"$PY" -I pipeline/golden-run pipeline/assemblies/mbp161-26B131.json \
   --stage-kit --work ~/hao-usb-work/stage --record ~/hao-usb-work/record
 
-sudo python3 -I tools/hao/hao build-disk /dev/diskN \
+sudo "$PY" -I tools/hao/hao build-disk /dev/diskN \
   --model MacBookPro16,1 \
   --kit ~/hao-usb-work/stage/share \
   --work ~/hao-usb-work/assemble
 ```
-
-On an installed system, check patch status and file hashes with `hao status && hao verify`.
 
 ## Risks
 
