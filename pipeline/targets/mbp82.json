@@ -347,11 +347,6 @@
    "boot_efi": false
   }
  },
- "esp": {
-  "path": "-",
-  "sha256": "-",
-  "note": "No pristine ESP tarball cached yet; OpenCore EFI is built from pinned OCLP during assembly."
- },
  "platform_data": {
   "opencore_reasons": {
    "device:PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)": "opencore-mbp82 (exclusive igpu mode): masks discrete AMD Radeon HD 6490M (GFX0) PCI class-code and device-id so dynamic muxing cannot occur",

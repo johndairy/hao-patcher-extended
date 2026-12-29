@@ -52,7 +52,7 @@
     {
       "profile": "mbp161-26B131",
       "recipe": "hao-runtime",
-      "revision": 95,
+      "revision": 96,
       "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
       "decided": "2026-12-28"
     },
@@ -101,7 +101,7 @@
     {
       "profile": "mbp82-26B131",
       "recipe": "hao-runtime",
-      "revision": 95,
+      "revision": 96,
       "reason": "owner 2026-12-28: approved for v0.1.0-beta.1 extended preview; experimental MacBookPro8,2 non-Metal support with known issues documented in README.md.",
       "decided": "2026-12-28"
     },

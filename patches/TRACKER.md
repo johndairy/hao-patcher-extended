@@ -61,7 +61,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-windowserver-filter | r10 | oclp-hook | product |  | x | x |  |  | **needs** | r10 2026-11-17 Status product (was experiment): it ships in the release profiles. Declaration only; `validated |
 | hao-command | r16 | post | product |  | x |  |  |  | ok (r15) | r16 2026-11-22 Validated r15 on hardware (Validation). Nothing it installs changes. |
 | hao-opencore | r88 | post | product |  | x | x |  |  | **needs** | r88 2026-11-22 Validated r87 on hardware (Validation). Nothing it installs changes. |
-| hao-runtime | r95 | oclp-hook | product |  | x | x |  |  | **needs** | r95 2026-11-21 Input row `hao_runtime` (26B131) now names the payload built with hao-runtime 497f126 (hao-runt |
+| hao-runtime | r96 | oclp-hook | product |  | x | x |  |  | **needs** | r96 2026-12-06 Add `src/run-hao-install.py` wrapper so optional (`mode != translate`) native x86_64 bundle rep |
 | hao-runtime-fold | r10 | oclp-hook | product |  |  |  |  |  | **needs** | r10 2026-11-18 Row `hao_runtime_fold` -> hao-runtime cabc1d5 payload for fold family B 31C0215A (manifest 8e45 |
 | hao-runtime-fold-catalog | r7 | oclp-hook | product |  |  |  |  |  | ok (r6) | r7 2026-11-22 Validated r6 on hardware (Validation). Status product: it ships in the beta release. Nothing it  |
 | metal-compiler-compat | r13 | oclp-hook | product |  | x |  |  |  | ok (r12) | r13 2026-11-19 Validated r12 on hardware (Validation). Nothing it installs changes. |
