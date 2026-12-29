@@ -2,9 +2,9 @@
 
 Run **macOS 27.2.1 (Golden Gate, `26B131`)** on unsupported Intel MacBook Pros.
 
-Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental non-Metal support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next on the roadmap is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
+Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next on the roadmap is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
 
-macOS 27 drops official Intel support. Images are assembled locally from Golden Gate's System and Data volumes, Intel drivers and `x86_64` donor files from macOS 26 (Tahoe), OpenCore Legacy Patcher boot support, and [hao-runtime](https://github.com/lythka/hao-runtime) for running ARM-only programs on Intel CPUs.
+macOS 27 drops official Intel support. Images are built locally by combining Golden Gate's System and Data volumes, Intel drivers from macOS 26 (Tahoe), OpenCore Legacy Patcher boot support, and [hao-runtime](https://github.com/lythka/hao-runtime) for running ARM-only programs on Intel CPUs.
 
 ![macOS 27.2.1 on an Intel MacBook Pro: About This Mac, Control Center and widgets](docs/images/desktop-intel.jpg)
 
@@ -12,13 +12,13 @@ macOS 27 drops official Intel support. Images are assembled locally from Golden 
 
 ## Supported Models
 
-| Model | Profile | Status | Working Hardware | Notes & Known Limits |
-|---|---|---|---|---|
-| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1`) | `mbp161-26B131` | **Supported** | Metal & Liquid Glass (Radeon Pro 5300M/5500M/5600M or UHD 630), 6-speaker audio, Wi-Fi, Bluetooth, Touch Bar, Force Touch trackpad, camera/mic, USB-C displays (`dgpu`), sleep/wake | Dynamic GPU switching is disabled; choose `dgpu` or `igpu` at install (`igpu` disables external displays) |
-| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2`) | `mbp92-26B131` | **Supported** | Metal & Liquid Glass (Intel HD 4000), Maps 3D & Weather maps, Wi-Fi, Ethernet, Bluetooth, audio, camera/mic, USB 3, SD slot, sleep/wake | Upstream baseline target |
-| **MacBook Pro (15-inch, Early 2011)** (`MacBookPro8,2`) | `mbp82-26B131` | **Experimental** | Non-Metal OpenGL desktop (HD 3000 or Radeon HD 6490M–6770M), Wi-Fi, Ethernet, Bluetooth, audio, keyboard/trackpad, sleep/wake | Choose `dgpu` or `igpu` at install; Metal-only apps unsupported; Control Center sliders crash menu bar; fixed brightness on `igpu`; minor pop-up click offsets |
-| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | — | **Planned** | Next target in development (Haswell + Intel Iris 5100) | Not yet available |
-| **Generic Intel (`x86_64`)** | `generic-26B131` | **Experimental** | Software graphics baseline for QEMU and test VMs | Requires `SSE4.2` + `POPCNT`; not for Mac hardware |
+| Model | Status | Working Drivers | Not Working / Limitations |
+|---|---|---|---|
+| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1`) | **Supported** | Graphics (AMD & Intel Metal), Wi-Fi, Bluetooth, speakers & mic, camera, Touch Bar, keyboard & trackpad, USB-C displays (AMD GPU), sleep/wake | Automatic GPU switching (pick AMD or Intel GPU at install; external displays require AMD GPU) |
+| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2`) | **Supported** | Graphics (Intel Metal), Wi-Fi, Ethernet, Bluetooth, speakers & mic, camera, keyboard & trackpad, USB 3, SD card slot, sleep/wake | None on core hardware (upstream baseline) |
+| **MacBook Pro (15-inch, Early 2011)** (`MacBookPro8,2`) | **Experimental** | Graphics (AMD & Intel OpenGL), Wi-Fi, Ethernet, Bluetooth, speakers & mic, keyboard & trackpad, sleep/wake | Metal-only apps, automatic GPU switching, brightness keys on Intel GPU, Control Center sliders |
+| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | **Planned** | Next target in progress | Not supported yet |
+| **Generic Intel (`x86_64`)** | **Experimental** | Basic software display for QEMU and test VMs | No Mac hardware drivers or GPU acceleration |
 
 ## Install
 
