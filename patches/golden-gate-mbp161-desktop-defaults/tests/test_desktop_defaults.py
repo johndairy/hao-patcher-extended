@@ -31,7 +31,7 @@ class DesktopDefaultsTest(unittest.TestCase):
         self.assertEqual(ns["resolve_name"]("MacBookPro16,1", "Intel(R) Core(TM) i9-9980HK"), "MacBook Pro (16-inch, 2019)")
 
     def test_apply_sh_stages_dgpu_and_igpu_modes(self):
-        for mode, want_sw in (("dgpu", 1), ("igpu", 0)):
+        for mode, want_sw in (("auto", 2), ("", 2), ("dgpu", 1), ("igpu", 0)):
             with tempfile.TemporaryDirectory(prefix=f"mbp161-dd-{mode}-") as td:
                 dat_d = Path(td) / "data"
                 dat_d.mkdir()

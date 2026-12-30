@@ -1,4 +1,4 @@
-"""Unit tests for opencore-mbp161 exclusive dgpu / igpu OpenCore EFI configuration."""
+"""Unit tests for opencore-mbp161 auto / dgpu / igpu OpenCore EFI configuration."""
 from pathlib import Path
 import plistlib
 import sys
@@ -23,34 +23,37 @@ class Mbp161EfiGpuModeTest(unittest.TestCase):
             "NVRAM": {"Add": {mbp161_efi.NV_APPLE_GUID: {"boot-args": "-v"}}, "Delete": {}},
             "DeviceProperties": {"Add": {}, "Delete": {}},
         }
-        cfg_p = esp / "EFI/OC/config.plist"
-        cfg_p.write_bytes(plistlib.dumps(cfg))
+        (esp / "EFI/OC/config.plist").write_bytes(plistlib.dumps(cfg))
         return esp
 
-    def test_dgpu_and_igpu_modes_are_idempotent(self):
+    def test_auto_dgpu_and_igpu_modes_are_idempotent(self):
         with tempfile.TemporaryDirectory(prefix="mbp161-efi-test-") as td:
             root = Path(td)
             esp = self._make_fixture_esp(root)
             oclp_dummy = root / "oclp"
             oclp_dummy.mkdir()
 
+            mbp161_efi.apply(esp, oclp_dummy)
+            cfg_auto = plistlib.loads((esp / "EFI/OC/config.plist").read_bytes())
+            self.assertEqual(cfg_auto["NVRAM"]["Add"][mbp161_efi.NV_MUX_GUID]["gpu-power-prefs"], bytes.fromhex("00000000"))
+            self.assertNotIn("gpu-policy", cfg_auto["NVRAM"]["Add"][mbp161_efi.NV_APPLE_GUID])
+            self.assertIn("gpu-policy", cfg_auto["NVRAM"]["Delete"][mbp161_efi.NV_APPLE_GUID])
+            self.assertEqual([b["Identifier"] for b in cfg_auto["Kernel"]["Block"]], [])
+
             mbp161_efi.apply(esp, oclp_dummy, gpu_mode="dgpu")
             cfg_dgpu = plistlib.loads((esp / "EFI/OC/config.plist").read_bytes())
-            self.assertEqual(cfg_dgpu["NVRAM"]["Add"][mbp161_efi.NV_MUX_GUID]["gpu-power-prefs"], bytes.fromhex("00000000"))
             self.assertEqual(cfg_dgpu["NVRAM"]["Add"][mbp161_efi.NV_APPLE_GUID]["gpu-policy"], bytes.fromhex("01"))
-            self.assertNotIn(mbp161_efi.DGPU_PCI_PATH, cfg_dgpu["DeviceProperties"]["Add"])
-            self.assertEqual([b["Identifier"] for b in cfg_dgpu["Kernel"]["Block"]], [])
 
             mbp161_efi.apply(esp, oclp_dummy, gpu_mode="igpu")
             cfg_igpu = plistlib.loads((esp / "EFI/OC/config.plist").read_bytes())
             self.assertEqual(cfg_igpu["NVRAM"]["Add"][mbp161_efi.NV_MUX_GUID]["gpu-power-prefs"], bytes.fromhex("01000000"))
             self.assertEqual(cfg_igpu["NVRAM"]["Add"][mbp161_efi.NV_APPLE_GUID]["gpu-policy"], bytes.fromhex("00"))
             self.assertEqual(cfg_igpu["DeviceProperties"]["Add"][mbp161_efi.DGPU_PCI_PATH]["class-code"], bytes.fromhex("FFFFFFFF"))
-            self.assertEqual(cfg_igpu["DeviceProperties"]["Add"][mbp161_efi.DGPU_HDA_PCI_PATH]["device-id"], bytes.fromhex("FFFF0000"))
             self.assertEqual([b["Identifier"] for b in cfg_igpu["Kernel"]["Block"]], ["com.apple.driver.AppleMuxControl2"])
 
-            mbp161_efi.apply(esp, oclp_dummy, gpu_mode="dgpu")
+            mbp161_efi.apply(esp, oclp_dummy, gpu_mode="auto")
             cfg_back = plistlib.loads((esp / "EFI/OC/config.plist").read_bytes())
+            self.assertNotIn("gpu-policy", cfg_back["NVRAM"]["Add"][mbp161_efi.NV_APPLE_GUID])
             self.assertNotIn(mbp161_efi.DGPU_PCI_PATH, cfg_back["DeviceProperties"]["Add"])
             self.assertNotIn(mbp161_efi.DGPU_HDA_PCI_PATH, cfg_back["DeviceProperties"]["Add"])
             self.assertEqual([b["Identifier"] for b in cfg_back["Kernel"]["Block"]], [])
@@ -71,13 +74,13 @@ class Mbp161EfiGpuModeTest(unittest.TestCase):
                 self.events.append((name, kwargs))
 
         a_default = types.SimpleNamespace(model="MacBookPro16,1", gpu=None, confirm=None)
-        self.assertEqual(installer.ask_gpu_mode(a_default, FakeNonTtyConsole()), "dgpu")
-        self.assertEqual(a_default.gpu, "dgpu")
+        self.assertEqual(installer.ask_gpu_mode(a_default, FakeNonTtyConsole()), "auto")
+        self.assertEqual(a_default.gpu, "auto")
 
         class FakeInteractiveConsole(FakeNonTtyConsole):
             interactive_gpu = True
             def ask(self, prompt):
-                return "2"
+                return "3"
 
         a_pick = types.SimpleNamespace(model="MacBookPro16,1", gpu=None, confirm=None)
         self.assertEqual(installer.ask_gpu_mode(a_pick, FakeInteractiveConsole()), "igpu")

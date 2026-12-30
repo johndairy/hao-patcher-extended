@@ -5,9 +5,10 @@ if [ -z "$D" ] || [ "$D" = "/" ]; then
     echo "ERROR: refusing invalid Data mount: $D" >&2
     exit 1
 fi
-case "${HAO_GPU_MODE:-dgpu}" in
+case "${HAO_GPU_MODE:-auto}" in
+    auto|"") GPUSW="2" ;;
+    dgpu) GPUSW="1" ;;
     igpu) GPUSW="0" ;;
-    dgpu|"") GPUSW="1" ;;
     *) echo "ERROR: unsupported HAO_GPU_MODE=${HAO_GPU_MODE:-}" >&2; exit 1 ;;
 esac
 H="${P:-$(cd "$(dirname "$0")" && pwd)}"

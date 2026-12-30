@@ -13,5 +13,6 @@ Validated on physical `MacBookPro16,1` (2026-12-28 clean USB build & install): B
 
 ## Revisions
 
+- r3 2026-12-29 Default `HAO_GPU_MODE` to `auto` (dynamic Automatic Graphics Switching with `AppleMuxControl2` active and stale boot `gpu-policy` cleared) while retaining optional exclusive `dgpu` and `igpu` modes.
 - r2 2026-12-25 Support exclusive `HAO_GPU_MODE` (`dgpu` vs `igpu`) OpenCore NVRAM mux policy, Navi 14 PCI disablement, and `AppleMuxControl2` BootKC exclusion.
 - r1 2026-12-21 OpenCore T2 AVX2 cryptex configuration for MacBookPro16,1 verified statically; full desktop boot validation pending.

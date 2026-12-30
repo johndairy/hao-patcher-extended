@@ -19,6 +19,7 @@ Validated on physical `MacBookPro16,1` (2026-12-28 clean USB build & install): V
 
 ## Revisions
 
+- r5 2026-12-29 Default `HAO_GPU_MODE` to `auto` (`GPUSwitch = 2` Automatic Graphics Switching) while supporting `dgpu` (`1`) and `igpu` (`0`), and check `/private/var/db/.hao-mbp161-gpuswitch` so user changes persist across reboots.
 - r4 2026-12-26 Remove `WindowServer` `launchctl kickstart` and `_NSGlassEnabled` overrides from `local.hao.mbp161-gpuswitch.plist` and `apply.sh`.
 - r3 2026-12-26 Fix `PowerManagement.plist` path, restart `WindowServer` once on first-boot `dgpu` `IGAccelSurface` race, and seed `_NSSolariumEnabled` across `loginwindow` and `SecurityAgent`.
 - r2 2026-12-25 Seed exclusive `GPUSwitch` (`HAO_GPU_MODE` `dgpu`/`igpu`) in `PowerManagement.plist`, add `LoginUIKit` Solarium opt-out defaults, and repair 0-byte wallpaper `EncodedOptionValues`.

@@ -82,8 +82,8 @@ def extract_kext_from_oclp_source(oclp_src: Path, bundle_name: str, dst_kexts: P
 
 
 def apply_exclusive_gpu_mode(cfg: dict, mode: str) -> None:
-    if mode not in ("igpu", "dgpu"):
-        raise ValueError(f"Unsupported HAO_GPU_MODE={mode!r}; expected 'igpu' or 'dgpu'")
+    if mode not in ("auto", "igpu", "dgpu"):
+        raise ValueError(f"Unsupported HAO_GPU_MODE={mode!r}; expected 'auto', 'igpu', or 'dgpu'")
 
     nv_add_all = cfg.setdefault("NVRAM", {}).setdefault("Add", {})
     nv_del_all = cfg.setdefault("NVRAM", {}).setdefault("Delete", {})
@@ -114,9 +114,18 @@ def apply_exclusive_gpu_mode(cfg: dict, mode: str) -> None:
         dp_add[DGPU_HDA_PCI_PATH] = dict(DISABLED_GPU_PROPS)
         dp_del[DGPU_HDA_PCI_PATH] = list(DISABLED_GPU_DEL)
         want_blocks = list(IGPU_BOOTKC_BLOCKS)
-    else:
+    elif mode == "dgpu":
         nv_mux_add["gpu-power-prefs"] = bytes.fromhex("00000000")
         nv_app_add["gpu-policy"] = bytes.fromhex("01")
+        dp_add.pop(DGPU_PCI_PATH, None)
+        dp_del.pop(DGPU_PCI_PATH, None)
+        dp_add.pop(DGPU_HDA_PCI_PATH, None)
+        dp_del.pop(DGPU_HDA_PCI_PATH, None)
+        want_blocks = []
+    else:
+        # auto: power both GPUs on GMUX, clear any boot/Recovery gpu-policy lock, and keep AppleMuxControl2 active
+        nv_mux_add["gpu-power-prefs"] = bytes.fromhex("00000000")
+        nv_app_add.pop("gpu-policy", None)
         dp_add.pop(DGPU_PCI_PATH, None)
         dp_del.pop(DGPU_PCI_PATH, None)
         dp_add.pop(DGPU_HDA_PCI_PATH, None)
@@ -137,7 +146,7 @@ def apply_exclusive_gpu_mode(cfg: dict, mode: str) -> None:
 
 
 def apply(esp: Path, oclp_src: Path, gpu_mode: str | None = None) -> None:
-    mode = (gpu_mode or os.environ.get("HAO_GPU_MODE") or "dgpu").strip().lower()
+    mode = (gpu_mode or os.environ.get("HAO_GPU_MODE") or "auto").strip().lower()
     kexts_dir = esp / "EFI/OC/Kexts"
     kexts_dir.mkdir(parents=True, exist_ok=True)
     for dsym in list(kexts_dir.glob("*.dSYM")):

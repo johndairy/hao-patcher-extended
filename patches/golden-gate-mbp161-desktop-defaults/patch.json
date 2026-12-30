@@ -1,5 +1,5 @@
 {
- "revision": 4,
+ "revision": 5,
  "pack": "mbp161",
  "stage": "post",
  "inputs": [],
@@ -67,7 +67,7 @@
    "path": "Library/Preferences/com.apple.PowerManagement.plist",
    "origin": {
     "kind": "hao",
-    "note": "Data volume; apply.sh seeds exclusive GPUSwitch (1 for dgpu, 0 for igpu) across AC and Battery profiles matching HAO_GPU_MODE"
+    "note": "Data volume; apply.sh seeds GPUSwitch (2 for auto, 1 for dgpu, 0 for igpu) across AC and Battery profiles matching HAO_GPU_MODE"
    },
    "content": "seed",
    "reason": "powerd and pmset update power management preferences at boot and runtime"
