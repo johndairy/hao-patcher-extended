@@ -25,7 +25,7 @@ macOS 27 drops official Intel support. Images are built locally on your Mac by c
 ## Quick Start: Create a Bootable USB Installer
 
 You will need:
-- Any Intel or Apple Silicon Mac running **macOS 13 (Ventura) or newer** (running normal macOS, not already booted into `hao`)
+- Any Intel or Apple Silicon Mac running **macOS 13 (Ventura) or newer** (including an Intel Mac already running macOS 27 with `hao`)
 - A **64 GB or larger USB drive** (everything on this USB drive will be erased)
 - About **60 GB of free disk space** on the Mac creating the USB drive
 

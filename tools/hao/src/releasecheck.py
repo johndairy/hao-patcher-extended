@@ -203,7 +203,8 @@ def checkout_commit(top=TOP, run=subprocess.run):
     if not (Path(top) / '.git').exists():
         return None
     try:
-        r = run(['/usr/bin/git', '-C', str(top), 'rev-parse', 'HEAD'], capture_output=True, text=True, timeout=30)
+        git_exe = __import__('safety').git_bin() if run is __import__('subprocess').run else '/usr/bin/git'
+        r = run([git_exe, '-C', str(top), 'rev-parse', 'HEAD'], capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout.strip() if r.returncode == 0 and re.fullmatch('[0-9a-f]{40}', r.stdout.strip()) else None

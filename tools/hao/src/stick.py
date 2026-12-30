@@ -115,6 +115,20 @@ def opencore_config(c):
     rev = c['NVRAM']['Add'].get('4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102', {})
     if 'revpatch' in rev:
         rev['revpatch'] = ','.join(x for x in rev['revpatch'].split(',') if x != 'sbvmm')
+    if rev.get('OCLP-Model') == 'MacBookPro16,1':
+        # T2 starts EFI GOP on AMD Navi 14 (dGPU); stale igpu NVRAM (gpu-policy 00) switches GMUX in BaseSystem
+        # Recovery (BootKC only) and hangs on a white screen. Lock Recovery to dGPU with AppleVTD on.
+        nv['gpu-policy'] = b'\x01'
+        nv_del = c['NVRAM'].setdefault('Delete', {}).setdefault('7C436110-AB2A-4BBB-A880-FE41995C9F82', [])
+        if 'gpu-policy' not in nv_del:
+            nv_del.append('gpu-policy')
+        mux = 'FA4CE28D-B62F-4C99-9CC3-6815686E30F9'
+        c['NVRAM']['Add'].setdefault(mux, {})['gpu-power-prefs'] = b'\x00\x00\x00\x00'
+        mux_del = c['NVRAM'].setdefault('Delete', {}).setdefault(mux, [])
+        if 'gpu-power-prefs' not in mux_del:
+            mux_del.append('gpu-power-prefs')
+        c.setdefault('Kernel', {}).setdefault('Quirks', {})['DisableIoMapper'] = False
+        c.setdefault('Misc', {}).setdefault('Debug', {})['DisableWatchDog'] = True
     ias = '4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14'
     for k in ('IASInstallPhaseList', 'IASCurrentInstallPhase', 'DefaultBackgroundColor'):
         c['NVRAM']['Add'].get(ias, {}).pop(k, None)

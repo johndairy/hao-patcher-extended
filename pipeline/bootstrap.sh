@@ -2,6 +2,9 @@
 # Generated for one immutable release. No branch or latest lookup is performed.
 set -eu
 PATH=/usr/bin:/bin:/usr/sbin:/sbin
+if [ -d /Library/Developer/CommandLineTools/usr/bin ] && ! /usr/bin/git --version >/dev/null 2>&1; then
+    PATH="/Library/Developer/CommandLineTools/usr/bin:$PATH"
+fi
 export PATH
 umask 077
 fail() { echo "hao: $*" >&2; exit 4; }

@@ -95,6 +95,72 @@
    "patchsets": [
     "Modern Audio"
    ]
+  },
+  {
+   "role": "gpu",
+   "class": "0300",
+   "vendor": "8086",
+   "devices": [
+    "3e9b"
+   ],
+   "family": "Intel Coffee Lake (UHD Graphics 630)",
+   "patchsets": []
+  },
+  {
+   "role": "gpu",
+   "class": "0300",
+   "vendor": "1002",
+   "devices": [
+    "7340",
+    "7341",
+    "7360"
+   ],
+   "family": "AMD Navi 14/12 (Radeon Pro 5300M/5500M/5600M)",
+   "patchsets": []
+  },
+  {
+   "role": "gpu",
+   "class": "0380",
+   "vendor": "1002",
+   "devices": [
+    "7340",
+    "7341",
+    "7360"
+   ],
+   "family": "AMD Navi 14/12 (Radeon Pro 5300M/5500M/5600M)",
+   "patchsets": []
+  },
+  {
+   "role": "wifi",
+   "class": "0280",
+   "vendor": "14e4",
+   "devices": [
+    "4464"
+   ],
+   "family": "Broadcom BCM4364",
+   "patchsets": []
+  },
+  {
+   "role": "audio",
+   "class": "0403",
+   "vendor": "1002",
+   "devices": [
+    "ab38",
+    "aa90",
+    "aa98"
+   ],
+   "family": "AMD Radeon HDMI/DP Audio",
+   "patchsets": []
+  },
+  {
+   "role": "audio",
+   "class": "0403",
+   "vendor": "8086",
+   "devices": [
+    "a348"
+   ],
+   "family": "Intel 300 Series HDA",
+   "patchsets": []
   }
  ]
 }

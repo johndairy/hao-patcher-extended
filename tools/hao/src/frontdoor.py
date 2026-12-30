@@ -61,6 +61,8 @@ def where(env=None, top=None, record=Path('/private/var/db/hao/install-record.js
     top = Path(top) if top else Path(__file__).resolve().parents[3]
     if env.get('HAO_STICK') or (str(top).startswith('/Volumes/') and (top.parent / 'kit' / 'kit.json').is_file()):
         return 'installer'
+    if (top / 'pipeline' / 'golden-run').is_file():
+        return 'build'
     mac = platform.mac_ver()[0] if mac is None else mac
     machine = platform.machine() if machine is None else machine
     if record.is_file() or (mac.split('.')[0] == '27' and machine == 'x86_64' and not translated()):

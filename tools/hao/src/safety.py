@@ -484,3 +484,21 @@ def text(s):
     if not isinstance(s, str):
         s = str(s)
     return CONTROL.sub(lambda m: ('\\x%02x' % ord(m.group())) if ord(m.group()) < 0x100 else '\\u%04x' % ord(m.group()), s)
+
+_GIT_BIN = None
+
+
+def git_bin():
+    """Root-owned system git: /usr/bin/git when functional, else CommandLineTools git on macOS 27 Intel
+    where /usr/bin/git is an x86_64 xcselect stub and libxcrun.dylib is arm64-only."""
+    global _GIT_BIN
+    if _GIT_BIN is None:
+        from pathlib import Path as _P
+        import subprocess as _sp
+        clt = _P('/Library/Developer/CommandLineTools/usr/bin/git')
+        if clt.is_file():
+            r = _sp.run(['/usr/bin/git', '--version'], capture_output=True)
+            _GIT_BIN = '/usr/bin/git' if r.returncode == 0 else str(clt)
+        else:
+            _GIT_BIN = '/usr/bin/git'
+    return _GIT_BIN

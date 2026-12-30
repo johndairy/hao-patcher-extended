@@ -37,6 +37,19 @@ class Where(unittest.TestCase):
             self.assertEqual(FD.where({}, top='/x', record=Path(record.name),
                                       mac='27.2', machine='x86_64'), 'installed')
 
+    @patch.object(FD, 'translated', return_value=False)
+    def test_builder_tree_on_installed_hao_mac_is_build_host(self, _translated):
+        with tempfile.TemporaryDirectory() as d, tempfile.NamedTemporaryFile() as record:
+            top = Path(d)
+            self.assertEqual(FD.where({}, top=top, record=Path(record.name), mac='27.2.1', machine='x86_64'),
+                             'installed')
+            (top / 'pipeline').mkdir()
+            (top / 'pipeline' / 'golden-run').write_text('#!/usr/bin/env python3.14\n')
+            self.assertEqual(FD.where({}, top=top, record=Path(record.name), mac='27.2.1', machine='x86_64'),
+                             'build')
+            self.assertEqual(FD.where({'HAO_STICK': '/Volumes/HAO'}, top=top, record=Path(record.name),
+                                      mac='27.2.1', machine='x86_64'), 'installer')
+
     def test_wrong_place(self):
         self.assertIsNone(FD.wrong_place('create-installer', 'build'))
         self.assertIsNone(FD.wrong_place('fetch', 'installer'))                  # developer commands run anywhere

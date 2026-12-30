@@ -179,7 +179,7 @@ class Hardware(unittest.TestCase):
             subprocess.run(['/usr/bin/codesign', '-f', '-s', '-', '-i', 'com.apple.iokit.IOAcceleratorFamily2', str(bundle)], check=True)
             status1 = INSTALL['rebind_kext_symbol'](bundle, 'Contents/MacOS/IOAcceleratorFamily2', old_sym, new_sym, owner=OWNER)
             self.assertEqual('rebound', status1)
-            nm_out = subprocess.check_output(['/usr/bin/nm', '-u', str(exe)], text=True)
+            nm_out = subprocess.check_output([__import__('shutil').which('nm') or '/usr/bin/nm', '-u', str(exe)], text=True)
             self.assertIn(new_sym, nm_out)
             self.assertNotIn(old_sym, nm_out)
             subprocess.run(['/usr/bin/codesign', '--verify', '--strict', str(bundle)], check=True)

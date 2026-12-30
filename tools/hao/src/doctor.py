@@ -119,7 +119,8 @@ def check_shebangs(p, top=TOP, run=subprocess.run):
     """Python scripts in the checkout whose shebang names another interpreter than the pinned build one."""
     want = 'python%s' % p['python']['build']
     try:
-        files = run(['/usr/bin/git', '-C', str(top), 'ls-files'], capture_output=True, text=True, check=True).stdout.split()
+        git_exe = __import__('safety').git_bin() if run is __import__('subprocess').run else '/usr/bin/git'
+        files = run([git_exe, '-C', str(top), 'ls-files'], capture_output=True, text=True, check=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):
         return [check('shebangs', 'warn', 'not a checkout: not checked')]
     other = {}
@@ -361,7 +362,7 @@ def checks(purpose='create-installer', where='build', release=None, cache=None, 
         out += check_interpreter()      # only a root run starts Python as root (as a user, sudo runs diskutil alone)
     if purpose in ('ci', 'release'):
         out += check_shebangs(p, run=run)
-    if frozen and purpose == 'create-installer':
+    if (frozen or os.environ.get('HAO_METAL_LLVM')) and purpose == 'create-installer':
         folder = Path(os.environ.get('HAO_METAL_LLVM', ''))
         need = bool(release and any(x.get('row') == 'metal_llvm' for x in release.get('assets', [])))
         if need:

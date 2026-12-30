@@ -201,8 +201,13 @@ class Run:
         if self.dry:
             return
         who = dict(user=user[0], group=user[1], extra_groups=user[2]) if user else {}
+        run_env = dict(os.environ, **(env or {}))
+        clt_bin = '/Library/Developer/CommandLineTools/usr/bin'
+        if os.path.isdir(clt_bin) and clt_bin not in run_env.get('PATH', '').split(':'):
+            if subprocess.run(['/usr/bin/git', '--version'], capture_output=True).returncode != 0:
+                run_env['PATH'] = clt_bin + ':' + run_env.get('PATH', '/usr/bin:/bin:/usr/sbin:/sbin')
         r = subprocess.run([str(c) for c in cmd], stdout=self.log, stderr=subprocess.STDOUT,
-                           env=dict(os.environ, **(env or {})), cwd=TOP, **who)
+                           env=run_env, cwd=TOP, **who)
         if r.returncode:
             raise Failed('%s exited %d (see the log)' % (Path(str(cmd[0])).name if cmd[0] not in PY else cmd[2],
                                                          r.returncode))

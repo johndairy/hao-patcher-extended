@@ -305,12 +305,13 @@ class Candidate(unittest.TestCase):
 
     def test_a_checkouts_drive_gets_the_candidate_key(self):
         import subprocess
+        import safety as SAFE
         import stick as STICK
         with tempfile.TemporaryDirectory() as d:
             top = Path(d)
             (top / 'tools/hao/data').mkdir(parents=True)
             (top / 'tools/hao/hao').write_text('x')
-            run = lambda *a: subprocess.run(['/usr/bin/git', '-C', d] + list(a), capture_output=True, check=True)  # noqa
+            run = lambda *a: subprocess.run([SAFE.git_bin(), '-C', d] + list(a), capture_output=True, check=True)  # noqa
             run('init', '-q')
             run('add', 'tools/hao/hao')
             self.assertNotIn('tools/hao/data/candidate-keys.pub', STICK.hao_files(top))
@@ -319,7 +320,7 @@ class Candidate(unittest.TestCase):
 
     @unittest.skipUnless((TOOL.parents[1] / '.git').exists(), 'not a checkout')
     def test_the_repository_never_carries_candidate_keys(self):
-        r = __import__('subprocess').run(['/usr/bin/git', '-C', str(TOOL.parents[1]), 'ls-files',
+        r = __import__('subprocess').run([__import__('safety').git_bin(), '-C', str(TOOL.parents[1]), 'ls-files',
                                           'tools/hao/data/candidate-keys.pub'], capture_output=True, text=True)
         self.assertEqual(r.stdout.strip(), '')
 

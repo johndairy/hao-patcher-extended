@@ -127,6 +127,22 @@ class StickTest(unittest.TestCase):
         STICK.DEDUPE_BYTES = self.dedupe
         self.tmp.cleanup()
 
+    def test_mbp161_recovery_locks_gmux_to_dgpu_and_clears_stale_nvram(self):
+        mux = 'FA4CE28D-B62F-4C99-9CC3-6815686E30F9'
+        base = STICK.opencore_config(oclp_config())
+        self.assertNotIn('gpu-policy', base['NVRAM']['Add'][NV])
+        cfg = oclp_config()
+        cfg['NVRAM']['Add']['4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102']['OCLP-Model'] = 'MacBookPro16,1'
+        cfg['Kernel']['Quirks'] = {'DisableIoMapper': True}
+        cfg['Misc']['Debug'] = {'DisableWatchDog': False}
+        out = STICK.opencore_config(cfg)
+        self.assertEqual(out['NVRAM']['Add'][NV]['gpu-policy'], b'\x01')
+        self.assertIn('gpu-policy', out['NVRAM']['Delete'][NV])
+        self.assertEqual(out['NVRAM']['Add'][mux]['gpu-power-prefs'], b'\x00\x00\x00\x00')
+        self.assertIn('gpu-power-prefs', out['NVRAM']['Delete'][mux])
+        self.assertFalse(out['Kernel']['Quirks']['DisableIoMapper'])
+        self.assertTrue(out['Misc']['Debug']['DisableWatchDog'])
+
     def test_a_user_erases_through_sudo_and_gets_the_volumes(self):
         with tempfile.TemporaryDirectory() as d:
             host = FakeHost(d)
