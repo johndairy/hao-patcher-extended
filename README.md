@@ -4,6 +4,9 @@ Run **macOS 27.2.1 (Golden Gate, `26B131`)** on unsupported Intel MacBook Pros.
 
 Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next on the roadmap is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
 
+<img width="1792" height="1120" alt="image" src="https://github.com/user-attachments/assets/3b7f9096-be48-4479-abd3-dca4722b38b7" />
+
+
 macOS 27 drops official Intel support. Images are built locally on your Mac by combining Golden Gate's System and Data volumes, Intel drivers from macOS 26 (Tahoe), OpenCore Legacy Patcher boot support, and [hao-runtime](https://github.com/lythka/hao-runtime) for running ARM-only programs on Intel CPUs. No Apple binaries are hosted in this repository or its releases.
 
 ![macOS 27.2.1 on an Intel MacBook Pro: About This Mac, Control Center and widgets](docs/images/desktop-intel.jpg)
