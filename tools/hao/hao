@@ -747,6 +747,11 @@ def cmd_verify(a, c):
     for pack, n in r['packs'].items():
         c.print('  %-22s %d files' % (pack, n), 'files')
     if r['problems']:
+        if all(p.get('problem') == 'permission' for p in r['problems']):
+            raise CON.Stopped('%d of %d files need administrator privileges to verify (%d readable files matched)'
+                              % (len(r['problems']), len(r['problems']) + r['ok'], r['ok']),
+                              why='those files live inside a root-only folder (0700) and cannot be read without root',
+                              options=['verify every installed file as root: sudo hao verify'], code=5)
         raise CON.Stopped('%d of %d files differ from their manifests' % (len(r['problems']),
                                                                           len(r['problems']) + r['ok']),
                           why='these files are not the ones the packs installed',

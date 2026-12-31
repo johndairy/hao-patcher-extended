@@ -52,6 +52,7 @@ golden-gate-wallpaper-export       # WallpaperAgent's export of this build's def
 golden-gate-mobile-assets          # Apple's MobileAssets harvested after a first login of this build, so the first login does not download them
 golden-gate-root-launchservices    # root's LaunchServices seed (in no current set): with the other posts that seed caches
 golden-gate-update-policy          # Background Security Improvements (splats) and macOS updates never install on their own: SoftwareUpdate prefs on Data, any post before hao-command
+golden-gate-vfs-fat-mounts         # route FAT32 and ExFAT mounts through msdosfs.kext and exfat.kext instead of fskitd LIFSv2 on Data, any post before hao-command
 golden-gate-deep-sleep-off         # deep sleep (standby, autopoweroff, hibernation) off by default, diag#79: a one-time pmset daemon on Data, any post before hao-command
 golden-gate-mbp161-desktop-defaults # MacBookPro16,1: one-time gpuswitch 2 + About This Mac 16-inch, 2019 model subtitle
 golden-gate-nonmetal-menubar       # non-Metal: disable MenuBarQFA feature flag on Data volume for Tahoe 26 WindowServer menu bar stability

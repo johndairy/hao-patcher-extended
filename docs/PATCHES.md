@@ -9,7 +9,7 @@ A file made on the target lists what it is made *after* there. A *seed* file is 
 changes after install (`"content": "seed"` with a `"reason"`): `hao verify` checks it is there with its
 attributes, not its bytes.
 
-71 of 75 patches declare their files so far.
+72 of 76 patches declare their files so far.
 
 ## darwin27-kernel
 
@@ -252,7 +252,7 @@ Revision r15, status product. [Recipe](../patches/golden-gate-live-text-shared/R
 
 ## golden-gate-mbp161-desktop-defaults
 
-Revision r4, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defaults/README.md)
+Revision r5, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defaults/README.md)
 
 - `Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist`: whole file from hao. Launchd daemon (root 644, Data volume): reads /Library/Preferences/com.apple.PowerManagement.plist GPUSwitch, enforces pmset -a gpuswitch without restarting WindowServer, and reinforces loginwindow/SecurityAgent _NSSolariumEnabled opt-outs.
 - `Library/LaunchAgents/local.hao.about-mac-model.plist`: whole file from hao. Launchd agent (root 644, Data volume): populates com.apple.SystemProfiler model subtitle (16-inch, 2019), seeds user loginwindow _NSSolariumEnabled=false, and repairs 0-byte EncodedOptionValues in com.apple.wallpaper/Store/Index.plist.
@@ -261,7 +261,7 @@ Revision r4, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defa
 - `Library/Preferences/com.apple.SecurityAgent.plist`: whole file from hao. Data volume; apply.sh seeds AppKit _NSSolariumEnabled=false and NSSolariumEnabled=false for SecurityAgent (UID 92) so LUI2BigTimeTextField is selected on the Lock Screen. Seed (macOS changes it after install): SecurityAgent and defaults update pre-login preference state at boot.
 - `private/var/root/Library/Preferences/com.apple.loginwindow.plist`: whole file from hao. Data volume; apply.sh seeds AppKit _NSSolariumEnabled=false and NSSolariumEnabled=false for root loginwindow domain. Seed (macOS changes it after install): Loginwindow updates root preferences at boot and login.
 - `private/var/root/Library/Preferences/com.apple.SecurityAgent.plist`: whole file from hao. Data volume; apply.sh seeds AppKit _NSSolariumEnabled=false and NSSolariumEnabled=false for root SecurityAgent domain. Seed (macOS changes it after install): SecurityAgent updates root preferences at boot.
-- `Library/Preferences/com.apple.PowerManagement.plist`: whole file from hao. Data volume; apply.sh seeds exclusive GPUSwitch (1 for dgpu, 0 for igpu) across AC and Battery profiles matching HAO_GPU_MODE. Seed (macOS changes it after install): Powerd and pmset update power management preferences at boot and runtime.
+- `Library/Preferences/com.apple.PowerManagement.plist`: whole file from hao. Data volume; apply.sh seeds GPUSwitch (2 for auto, 1 for dgpu, 0 for igpu) across AC and Battery profiles matching HAO_GPU_MODE. Seed (macOS changes it after install): Powerd and pmset update power management preferences at boot and runtime.
 
 ## golden-gate-mbp161-drivers
 
@@ -649,6 +649,14 @@ Revision r99, status product. [Recipe](../patches/golden-gate-userspace/README.m
 - `System/Volumes/Preboot/Cryptexes/OS/System/iOSSupport/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent`: from Apple · SystemOS program, arm64 only (row golden_gate_userspace); 1 edit, applied by the installer.
   1. `hao-stub`: hao.embed-stub (applied by the hao-runtime installer).
      This arm64-only program gets an x86_64 launcher slice that runs it through hao with its own identity (without it, launchd starts it through /usr/libexec/hao with hao's identity and its container and entitlement lookups fail).
+
+## golden-gate-vfs-fat-mounts
+
+Revision r1, status product. [Recipe](../patches/golden-gate-vfs-fat-mounts/README.md)
+
+- `Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist`: whole file from hao. Data volume feature-flag override (root:wheel 0644): disables FSKitModulesProbe and enableFSKitModules so diskarbitrationd keeps msdos.fs and exfat.fs active. Installed mode 0644, owner root:wheel.
+- `Library/Preferences/FeatureFlags/Domain/FSKit.plist`: whole file from hao. Data volume feature-flag override (root:wheel 0644): disables msdosUseFSKitModule and apfsUseFSKitModule so FAT and ExFAT probes stay off fskitd. Installed mode 0644, owner root:wheel.
+- `Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist`: whole file from hao. Data volume DiskArbitration preferences (root:wheel 0644): sets DAMountMethod=kext and DAEnableUserFSMount*=false so FAT32 and ExFAT mount via msdosfs.kext and exfat.kext instead of LiveFS LIFSv2. Installed mode 0644, owner root:wheel.
 
 ## golden-gate-wallpaper-export
 

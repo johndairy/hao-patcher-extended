@@ -361,6 +361,20 @@ class VerifyTest(unittest.TestCase):
         with self.assertRaises(LP.PatchError):
             VERIFY.manifests([], self.root)
 
+    @unittest.skipIf(os.geteuid() == 0, 'root bypasses 0000 read permissions')
+    def test_unreadable_file_reports_permission_and_exits_5(self):
+        os.chmod(self.root / 'usr/lib/b.dylib', 0)
+        try:
+            r = VERIFY.verify(self.root, VERIFY.manifests([self.ovl], self.root))
+            self.assertEqual((r['ok'], [p['problem'] for p in r['problems']]), (2, ['permission']))
+            cli = subprocess.run([sys.executable, '-I', '-B', str(TOOL / 'hao'), 'verify', str(self.root),
+                                  '--manifests', str(self.ovl)], capture_output=True, text=True,
+                                 env=dict(os.environ, HAO_LOGS=self.tmp.name, HAO_ANYWHERE='1'))
+            self.assertEqual(cli.returncode, 5, cli.stdout + cli.stderr)
+            self.assertIn('sudo hao verify', cli.stdout + cli.stderr)
+        finally:
+            os.chmod(self.root / 'usr/lib/b.dylib', 0o755)
+
     def test_unbooted_install_reads_its_data_volume(self):
         # the Recovery mounts the System volume at ROOT and its Data volume at "ROOT - Data": the manifests and the
         # firmlinked files (here usr/lib/c.dylib stands for one) are there

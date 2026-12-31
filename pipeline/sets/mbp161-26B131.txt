@@ -15,6 +15,7 @@ golden-gate-user-template
 golden-gate-font-registry
 golden-gate-icon-caches
 golden-gate-update-policy
+golden-gate-vfs-fat-mounts
 golden-gate-deep-sleep-off
 golden-gate-mbp161-desktop-defaults
 golden-gate-unsupported-daemons

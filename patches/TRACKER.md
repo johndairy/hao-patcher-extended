@@ -56,6 +56,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-user-seed | r16 | post | product | caches | x |  |  |  | ok (r15) | r16 2026-11-19 Validated r15 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-user-template | r11 | post | product | caches | x |  |  |  | **needs** | r11 2026-11-17 Leaves out Mail's containers (8 of 336), fixes #47: a schema-0 Mail container was migrated unde |
 | golden-gate-userspace | r99 | oclp-hook | product |  | x | x |  |  | **needs** | r99 2026-12-06 Optional `platform_data.prespecialization_extra` support (`nonmetal` adds SkyLight descriptor-s |
+| golden-gate-vfs-fat-mounts | r1 | post | product |  | x |  |  |  | ok | r1 2026-12-30 Initial base-pack Data-volume FeatureFlags and DiskArbitration `DAMountMethod=kext` configuratio |
 | golden-gate-wallpaper-export | r2 | post | product | caches |  |  |  |  | **needs** | r2 2026-11-19 Pack os-extras: dev profiles name it, release profiles leave it out (Apple-derived; returns when |
 | golden-gate-wifi-compat | r4 | oclp-hook | product |  | x | x |  |  | **needs** | r4 2026-11-19 Validated r3 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-windowserver-filter | r10 | oclp-hook | product |  | x | x |  |  | **needs** | r10 2026-11-17 Status product (was experiment): it ships in the release profiles. Declaration only; `validated |

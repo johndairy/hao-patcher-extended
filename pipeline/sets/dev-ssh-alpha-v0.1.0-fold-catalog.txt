@@ -1,4 +1,3 @@
-# dev-ssh-alpha-v0.1.0-fold-catalog: alpha-v0.1.0 on the 66k rebuilt cache plus dev-access, for observed test boots
 darwin27-kernel
 golden-gate-userspace
 golden-gate-wifi-compat
@@ -28,6 +27,7 @@ golden-gate-font-registry
 golden-gate-shader-caches
 golden-gate-icon-caches
 golden-gate-update-policy
+golden-gate-vfs-fat-mounts
 golden-gate-deep-sleep-off
 golden-gate-unsupported-daemons
 dev-access

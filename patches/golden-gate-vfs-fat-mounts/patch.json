@@ -1,0 +1,62 @@
+{
+ "revision": 1,
+ "pack": "base",
+ "stage": "post",
+ "inputs": [],
+ "status": "product",
+ "validated": true,
+ "files": [
+  {
+   "path": "Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist",
+   "origin": {
+    "kind": "hao",
+    "note": "Data volume feature-flag override (root:wheel 0644): disables FSKitModulesProbe and enableFSKitModules so diskarbitrationd keeps msdos.fs and exfat.fs active"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "Library/Preferences/FeatureFlags/Domain/FSKit.plist",
+   "origin": {
+    "kind": "hao",
+    "note": "Data volume feature-flag override (root:wheel 0644): disables msdosUseFSKitModule and apfsUseFSKitModule so FAT and ExFAT probes stay off fskitd"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  },
+  {
+   "path": "Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist",
+   "origin": {
+    "kind": "hao",
+    "note": "Data volume DiskArbitration preferences (root:wheel 0644): sets DAMountMethod=kext and DAEnableUserFSMount*=false so FAT32 and ExFAT mount via msdosfs.kext and exfat.kext instead of LiveFS LIFSv2"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  }
+ ],
+ "requires": {
+  "os": [
+   "26A428",
+   "26B131"
+  ],
+  "donor": "any",
+  "cpu": "any",
+  "gpu": "any",
+  "firmware": "any"
+ },
+ "proven_on": [
+  {
+   "model": "MacBookPro16,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2026-12-30 MacBookPro16,1 boot on 26B131/25G342: USB FAT32 HAOBOOT auto-mounts at boot and internal disk0s1 EFI mounts in 0.48s via com.apple.filesystems.msdosfs without fskitd LIFSv2 deadlock"
+  }
+ ]
+}

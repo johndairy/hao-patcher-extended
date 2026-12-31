@@ -62,8 +62,11 @@ def inside(root, data, path):
         return None
     target = root / path
     base = root
-    if data is not None and not os.path.lexists(target) and os.path.lexists(data / path):
-        target, base = data / path, data
+    try:
+        if data is not None and not os.path.lexists(target) and os.path.lexists(data / path):
+            target, base = data / path, data
+    except PermissionError:
+        pass
     real_base = os.path.realpath(str(base))
     real_parent = os.path.realpath(str(target.parent))
     if real_parent != real_base and not real_parent.startswith(real_base.rstrip('/') + '/'):
@@ -90,6 +93,8 @@ def hash_inside(target, base, pinned=None):
     import safety as SAFE
     try:
         fd = os.open(str(target), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except PermissionError:
+        return 'permission'
     except OSError:
         return None
     try:
@@ -143,6 +148,8 @@ def verify(root, found, attributes=None, on_file=None):
             have = hash_inside(target, base, pins[base])
             if have == 'outside':
                 row['problem'] = 'outside'
+            elif have == 'permission':
+                row['problem'] = 'permission'
             elif have is None:
                 row['problem'] = 'missing'
             else:
