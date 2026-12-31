@@ -29,7 +29,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-ids | r3 | oclp-hook | product |  |  |  |  |  | **needs** | r3 2026-11-17 Declares its scope (`requires`, docs/requires.md): its row is for 26B131. Nothing it installs ch |
 | golden-gate-launchd-warm | r7 | oclp-hook | product |  | x |  |  |  | ok (r6) | r7 2026-11-22 Validated r6 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-live-text-service | r8 | post | product |  | x |  |  |  | ok (r7) | r8 2026-11-19 Validated r7 on hardware (Validation). Nothing it installs changes. |
-| golden-gate-live-text-shared | r15 | oclp-hook | product |  | x |  |  |  | **needs** | r15 2026-11-22 Row `live_text_framework` (26B131) is built with the release's pinned LLVM 15.0.7 Metal tools i |
+| golden-gate-live-text-shared | r16 | oclp-hook | product |  | x |  |  |  | **needs** | r16 2026-12-31 Rebuild `live_text_framework` with Haswell Iris / HD 4xxx-5000 device matching in `libLiveTextL |
 | golden-gate-mbp161-desktop-defaults | r5 | post | product |  |  |  |  |  | ok | r5 2026-12-29 Default `HAO_GPU_MODE` to `auto` (`GPUSwitch = 2` Automatic Graphics Switching) while supporting |
 | golden-gate-mbp161-drivers | r2 | oclp-hook | product |  |  |  |  |  | ok | r2 2026-12-28 Add 27 missing Tahoe 25G342 `/System/Library/Audio/Tunings/` files (`DeviceDSPDatabase.plist`, ` |
 | golden-gate-mbp161-runtime-fixes | r3 | oclp-hook | product |  |  |  |  |  | ok | r3 2026-12-28 `mbp161_amd_mtl_shim`: sanitize discrete `MTLLoadActionDontCare` color passes against recycled G |
@@ -68,7 +68,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | hao-runtime | r96 | oclp-hook | product |  | x | x |  |  | **needs** | r96 2026-12-06 Add `src/run-hao-install.py` wrapper so optional (`mode != translate`) native x86_64 bundle rep |
 | hao-runtime-fold | r10 | oclp-hook | product |  |  |  |  |  | **needs** | r10 2026-11-18 Row `hao_runtime_fold` -> hao-runtime cabc1d5 payload for fold family B 31C0215A (manifest 8e45 |
 | hao-runtime-fold-catalog | r7 | oclp-hook | product |  |  |  |  |  | ok (r6) | r7 2026-11-22 Validated r6 on hardware (Validation). Status product: it ships in the beta release. Nothing it  |
-| metal-compiler-compat | r13 | oclp-hook | product |  | x |  |  |  | ok (r12) | r13 2026-11-19 Validated r12 on hardware (Validation). Nothing it installs changes. |
+| metal-compiler-compat | r14 | oclp-hook | product |  | x |  |  |  | **needs** | r14 2026-12-31 Rebuild `metal_compiler_compat` with Haswell 12.5 `libMTLIntelCompilerPlugin.dylib` UUID (`F28B |
 | metal-metalold | r4 | oclp-hook | unfinished |  |  |  |  |  | **needs** | r4 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | metalold-selectors | r10 | oclp-hook | product |  | x | x |  |  | ok | r10 2026-11-18 Row metalold_selectors hashes and publishes only libmetalold-selectors.dylib (`# hash: release- |
 | opencore-generic | r6 | post | experiment |  |  |  |  |  | **needs** | r6 2026-11-18 Test only: hao-opencore knows the generic config from the generic target's `platform_data` (`ope |
