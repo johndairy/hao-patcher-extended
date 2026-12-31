@@ -36,7 +36,7 @@ def build_assembler(path, run):
     return path
 
 
-def build(source, llvm, output, revision, compiler=None, assembler=None):
+def build(source, llvm, output, revision, compiler=None, assembler=None, compiler_relative=None):
     source, llvm, output = (Path(p).resolve() for p in (source, llvm, output))
     output.mkdir(parents=True)
     work = output / 'build'
@@ -83,7 +83,7 @@ def build(source, llvm, output, revision, compiler=None, assembler=None):
     if compiler:
         compiler = Path(compiler).resolve()
         repaired, compiler_report = compiler_mask.repair(compiler.read_bytes())
-        binary = output / compiler_mask.RELATIVE
+        binary = output / (compiler_relative or compiler_mask.RELATIVE)
         binary.parent.mkdir(parents=True)
         binary.write_bytes(repaired)
         binary.chmod(0o755)

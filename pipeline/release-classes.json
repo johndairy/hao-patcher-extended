@@ -791,6 +791,32 @@
    "producer": "patches/golden-gate-mbp161-runtime-fixes/make",
    "reason": "x86_64 libm161_amd_mtl.dylib compiled from patches/golden-gate-mbp161-runtime-fixes/src (our source), ad-hoc signed: AIR 2.8/2.9 fragment framebuffer-read lowerer and discrete AMD Navi 14 VRAM synchronization adapter",
    "publish": "file"
+  },
+  "oclp_hardware_mbp111": {
+   "class": "made-on-mac",
+   "producer": "tools/oclp-hardware (--profile profiles/mbp111.json)",
+   "inputs": [
+    "psp_2.0.5",
+    "oclp_source"
+   ],
+   "reason": "OCLP's legacy hardware overlay for MacBookPro11,1: Haswell 12.5 Metal 3802 GPU, Broadcom wireless, audio and PCIe camera binaries from PatcherSupportPkg"
+  },
+  "metal_quad_runtime_haswell": {
+   "class": "made-on-mac",
+   "producer": "cache/metallib make runtime-build (--compiler-relative AppleIntelHD5000GraphicsGLDriver)",
+   "inputs": [
+    "oclp_hardware_mbp111",
+    "metal_llvm"
+   ],
+   "reason": "Apple's Haswell 12.5 runtime.igil64.split extended with SIMD/quad helpers and Haswell 12.5 iCBE.dylib repaired"
+  },
+  "metal_framebuffer_3802": {
+   "class": "ours",
+   "publish": "tar",
+   "include": [
+    "libmetal-framebuffer.dylib"
+   ],
+   "reason": "libmetal-framebuffer.dylib compiled from patches/golden-gate-metal-framebuffer/build/src by tools/metal-framebuffer-dylib/make; build.json is left out"
   }
  }
 }

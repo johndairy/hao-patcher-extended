@@ -1,0 +1,20 @@
+{
+ "format": 1,
+ "description": "Intel Haswell (HD 4400/4600/5000, Iris 5100, Iris Pro 5200): OCLP Haswell kexts and Metal 3802 driver shims.",
+ "detect": {
+  "oclp_patchsets": [
+   "Intel Haswell"
+  ]
+ },
+ "oclp_patchsets": [
+  "Intel Haswell",
+  "Monterey GVA",
+  "Tahoe Camera",
+  "PCIe FaceTime Camera"
+ ],
+ "phase": "installer",
+ "proven_on": [],
+ "layer": "platform",
+ "kind": "gpu",
+ "platform": "apple-intel"
+}

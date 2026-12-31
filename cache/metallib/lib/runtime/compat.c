@@ -15,6 +15,7 @@
 #include <mach-o/loader.h>
 #include <uuid/uuid.h>
 #define COMPAT_PLUGIN_UUID "0B3DEEEA-66E2-3957-97D2-411C76FA5CB1"
+#define COMPAT_PLUGIN_HSW_UUID "F28B138A-8357-348E-A2FD-A3131B515A06"
 #define COMPAT_LLVM_UUID "D5CE0007-CBC1-3B4E-97B0-9E75C1A2EC13"
 typedef void *Ref;
 #define APIS(X) \
@@ -266,7 +267,7 @@ static int initialize(void *handle){
 void *compat_dlsym(void *handle,const char *name){
  void *real=lookup(handle,name);
  if(!real || strcmp(name,"MTLCompilerBuildRequestWithOptions"))return real;
- if(!supported_image(real,COMPAT_PLUGIN_UUID)){fprintf(stderr,"[compat] refused untested compiler entry ABI\n");return real;}
+ if(!supported_image(real,COMPAT_PLUGIN_UUID) && !supported_image(real,COMPAT_PLUGIN_HSW_UUID)){fprintf(stderr,"[compat] refused untested compiler entry ABI\n");return real;}
  pthread_mutex_lock(&init_lock);
  if(!initialized){
   uint64_t start=now_ns();initialized=1;compat_real_entry=real;enabled=initialize(handle) && !getenv("COMPAT_DISABLE");

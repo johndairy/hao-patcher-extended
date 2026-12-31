@@ -27,6 +27,10 @@ int main(void){@autoreleasepool{
     [intel newLibraryWithFile:original error:nil];NSCAssert([intel.lastPath isEqual:@"/Library/hao-live-text/test/MPSNDArray.metallib"],@"candidate not selected");
     [intel newLibraryWithFile:@"/other/default.metallib" error:nil];NSCAssert([intel.lastPath isEqual:@"/other/default.metallib"],@"unrelated library changed");
     [other newLibraryWithFile:original error:nil];NSCAssert([other.lastPath isEqual:original],@"base class changed");
+    IntelDevice *hsw=[IntelDevice new];hsw.name=@"Intel Iris Graphics";
+    [hsw newLibraryWithFile:original error:nil];NSCAssert([hsw.lastPath isEqual:@"/Library/hao-live-text/test/MPSNDArray.metallib"],@"Haswell Iris not selected");
+    IntelDevice *kbl=[IntelDevice new];kbl.name=@"Intel Iris Plus Graphics 640";
+    [kbl newLibraryWithFile:original error:nil];NSCAssert([kbl.lastPath isEqual:original],@"Iris Plus should not redirect");
     IntelDevice *sameClassOther=[IntelDevice new];sameClassOther.name=@"Other GPU";
     [sameClassOther newLibraryWithFile:original error:nil];NSCAssert([sameClassOther.lastPath isEqual:original],@"same-class other device changed");
     setenv("VISION_MPSNDARRAY_LIBRARY","/missing/MPSNDArray.metallib",1);NSError *error=nil;

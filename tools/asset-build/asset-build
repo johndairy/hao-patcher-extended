@@ -102,6 +102,13 @@ def selectors(tmp, out, args):
     return out
 
 
+def framebuffer_3802(tmp, out, args):
+    run(*PY, 'tools/metal-framebuffer-dylib/make', tmp)
+    out.mkdir()
+    shutil.copy(one(Path(tmp)/'metal-framebuffer-3802-*/libmetal-framebuffer.dylib'), out/'libmetal-framebuffer.dylib')
+    return out
+
+
 def framebuffer(tmp, out, args):
     run(*PY, 'patches/golden-gate-metal-framebuffer/build/metal-framebuffer', 'build', Path(tmp)/'fb')
     out.mkdir()
@@ -169,6 +176,7 @@ ASSETS = {
     'libhelloblur': helloblur,
     'metalold_selectors': selectors,
     'metal_framebuffer': framebuffer,
+    'metal_framebuffer_3802': framebuffer_3802,
     'metal_argbuf': argbuf,
     'metal_compiler_compat': live_text('compiler-service'),
     'live_text_framework': live_text('framework'),

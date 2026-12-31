@@ -169,9 +169,11 @@ def main():
                             help='include collective helpers and repair this Intel iCBE active-mask emitter')
         parser.add_argument('--assembler', type=Path,
                             help='prebuilt assembler from `make assembler` (no Xcode needed); default: build it with xcrun clang')
+        parser.add_argument('--compiler-relative',
+                            help='System-relative destination path for repaired iCBE.dylib (default: HD 4000 GL bundle)')
         args = parser.parse_args(sys.argv[2:])
         print(json.dumps(quad_runtime.build(args.input, args.llvm, args.output, revision(), args.compiler,
-                                            args.assembler), indent=2))
+                                            args.assembler, args.compiler_relative), indent=2))
         return
     if len(sys.argv)>1 and sys.argv[1]=='assembler':
         sys.path.insert(0, str(HERE/'lib'))

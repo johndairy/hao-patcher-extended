@@ -1,0 +1,71 @@
+{
+ "revision": 1,
+ "pack": "intel-haswell",
+ "stage": "oclp-hook",
+ "inputs": [
+  "metalold_selectors",
+  "metal_framebuffer_3802"
+ ],
+ "status": "product",
+ "validated": false,
+ "files": [
+  {
+   "path": "System/Library/Extensions/AppleIntelHD5000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD5000GraphicsMTLDriver",
+   "edits": "edits/driver.json",
+   "install": {
+    "mode": "0755",
+    "owner": "root:wheel",
+    "flags": [
+     "restricted"
+    ]
+   }
+  },
+  {
+   "path": "usr/lib/libmetalold-selectors.dylib",
+   "origin": {
+    "kind": "hao",
+    "row": "metalold_selectors",
+    "note": "Metal selector shim for MetalOld 306 + Metal 3802 drivers, ad hoc signed"
+   },
+   "source": "libmetalold-selectors.dylib",
+   "install": {
+    "mode": "0755",
+    "owner": "root:wheel",
+    "flags": [
+     "restricted"
+    ]
+   }
+  },
+  {
+   "path": "usr/lib/libmetal-framebuffer.dylib",
+   "origin": {
+    "kind": "hao",
+    "row": "metal_framebuffer_3802",
+    "note": "framebuffer-read adapter built by tools/metal-framebuffer-dylib/make, ad hoc signed"
+   },
+   "source": "libmetal-framebuffer.dylib",
+   "install": {
+    "mode": "0755",
+    "owner": "root:wheel",
+    "flags": [
+     "restricted"
+    ]
+   }
+  }
+ ],
+ "requires": {
+  "os": [
+   "26B131"
+  ],
+  "donor": [
+   "25G342"
+  ],
+  "cpu": [
+   "avx2"
+  ],
+  "gpu": [
+   "intel-hsw"
+  ],
+  "firmware": "any"
+ }
+}

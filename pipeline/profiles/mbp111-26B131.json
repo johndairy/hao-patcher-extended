@@ -1,0 +1,9 @@
+{
+ "comment": "mbp111-26B131: macOS 27.2.1 (26B131) Metal 3802 image for MacBookPro11,1 (Haswell Intel Iris 5100).",
+ "target": "mbp111",
+ "recipes": [],
+ "variants": [
+  "intel-hsw"
+ ],
+ "release": true
+}

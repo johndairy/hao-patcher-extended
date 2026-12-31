@@ -18,7 +18,18 @@ static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 static BOOL eligible(id device) {
     if(!device||![device respondsToSelector:@selector(name)])return NO;
     NSString *name=[(id<HAOLegacyDeviceName>)device name];
-    return [name isKindOfClass:[NSString class]]&&[name containsString:@"Intel HD Graphics 4000"];
+    if(![name isKindOfClass:[NSString class]])return NO;
+    if([name containsString:@"Iris Plus"]||[name containsString:@"Iris Xe"])return NO;
+    return [name containsString:@"Intel HD Graphics 4000"]||
+           [name containsString:@"Intel HD Graphics 4200"]||
+           [name containsString:@"Intel HD Graphics 4400"]||
+           [name containsString:@"Intel HD Graphics 4600"]||
+           [name containsString:@"Intel HD Graphics 5000"]||
+           [name containsString:@"Intel(R) HD Graphics 4"]||
+           [name containsString:@"Intel(R) HD Graphics 5000"]||
+           [name containsString:@"Intel Iris Graphics"]||
+           [name containsString:@"Intel Iris Pro"]||
+           [name isEqualToString:@"Intel Iris"];
 }
 
 static IMP original_for(Class cls) {

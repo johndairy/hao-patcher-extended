@@ -161,6 +161,62 @@
    ],
    "family": "Intel 300 Series HDA",
    "patchsets": []
+  },
+  {
+   "role": "gpu",
+   "class": "0300",
+   "vendor": "8086",
+   "devices": [
+    "0402",
+    "0406",
+    "040a",
+    "0412",
+    "0416",
+    "041a",
+    "041e",
+    "0a06",
+    "0a16",
+    "0a1e",
+    "0a26",
+    "0a2e",
+    "0d16",
+    "0d22",
+    "0d26"
+   ],
+   "family": "Intel Haswell (HD 4200-5000 / Iris 5100 / Iris Pro 5200)",
+   "patchsets": [
+    "Metal 3802 Common",
+    "Metal 3802 .metallibs Tahoe",
+    "Monterey GVA",
+    "Monterey OpenCL",
+    "Tahoe Graphics",
+    "Intel Haswell"
+   ]
+  },
+  {
+   "role": "wifi",
+   "class": "0280",
+   "vendor": "14e4",
+   "devices": [
+    "43a0"
+   ],
+   "family": "Broadcom BCM4360",
+   "patchsets": [
+    "Modern Wireless Common"
+   ]
+  },
+  {
+   "role": "audio",
+   "class": "0403",
+   "vendor": "8086",
+   "devices": [
+    "8c20",
+    "9c20"
+   ],
+   "family": "Intel 8 Series / Lynx Point-LP HDA",
+   "patchsets": [
+    "Modern Audio"
+   ]
   }
  ]
 }

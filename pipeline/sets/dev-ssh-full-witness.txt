@@ -1,3 +1,4 @@
+# dev-ssh-full-witness: alpha-v0.1.0 on the witness rebuilt cache plus every opt-in dev recipe and dev-access, for the ground-truth boot
 darwin27-kernel
 golden-gate-userspace
 golden-gate-wifi-compat
@@ -30,7 +31,7 @@ golden-gate-icon-caches
 golden-gate-wallpaper-export
 golden-gate-mobile-assets
 golden-gate-update-policy
-golden-gate-vfs-fat-mounts
+golden-gate-vfs-fat-mounts        # route FAT32 and ExFAT mounts through msdosfs.kext and exfat.kext instead of fskitd LIFSv2 on Data, any post before hao-command
 golden-gate-deep-sleep-off
 golden-gate-unsupported-daemons
 dev-access

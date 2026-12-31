@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "description": "MacBookPro11,1 model files: model gates and OpenCore EFI configuration.",
+ "detect": {
+  "board_ids": [
+   "Mac-189A3D4F975D5FFC"
+  ]
+ },
+ "oclp_patchsets": [],
+ "phase": "installer",
+ "proven_on": [],
+ "layer": "platform",
+ "kind": "model",
+ "platform": "apple-intel"
+}

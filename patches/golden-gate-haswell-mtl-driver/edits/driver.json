@@ -1,0 +1,46 @@
+{
+ "format": 1,
+ "path": "System/Library/Extensions/AppleIntelHD5000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD5000GraphicsMTLDriver",
+ "arch": "x86_64",
+ "origin": {
+  "kind": "oclp",
+  "name": "AppleIntelHD5000GraphicsMTLDriver",
+  "note": "OCLP's Haswell 12.5 Metal driver (PatcherSupportPkg 2.0.5, hardware overlay)"
+ },
+ "applied_by": "installer",
+ "edits": [
+  {
+   "id": "weak-load-metalold-selectors",
+   "kind": "op",
+   "op": "macho.add-dylib",
+   "args": {
+    "path": "/usr/lib/libmetalold-selectors.dylib",
+    "weak": true,
+    "timestamp": 2,
+    "current_version": 0,
+    "compat_version": 0
+   },
+   "reason": "the Haswell Metal 3802 driver loads the Metal selector shim so newer frameworks sending macOS 26/27 Metal selectors receive valid capability answers"
+  },
+  {
+   "id": "weak-load-metal-framebuffer",
+   "kind": "op",
+   "op": "macho.add-dylib",
+   "args": {
+    "path": "/usr/lib/libmetal-framebuffer.dylib",
+    "weak": true,
+    "timestamp": 2,
+    "current_version": 0,
+    "compat_version": 0
+   },
+   "reason": "the Haswell Metal 3802 driver loads the framebuffer-read adapter so RenderBox symbols (Control Center, Wi-Fi) render cleanly"
+  }
+ ],
+ "sign": {
+  "mode": "adhoc",
+  "identifier": "AppleIntelHD5000GraphicsMTLDriver"
+ },
+ "expect": {
+  "357c4de2e4af7d16c6cb4a20e673e248f7fc7fc2a3e7ec8214b915ece67f54ba": "2e9f9b888e1dd88a387a701fb1d79b2debcb70c1fc2f6ec9fe018f183e1be8ba"
+ }
+}

@@ -9,7 +9,7 @@ A file made on the target lists what it is made *after* there. A *seed* file is 
 changes after install (`"content": "seed"` with a `"reason"`): `hao verify` checks it is there with its
 attributes, not its bytes.
 
-72 of 76 patches declare their files so far.
+75 of 80 patches declare their files so far.
 
 ## darwin27-kernel
 
@@ -156,6 +156,18 @@ Revision r11, status product. [Recipe](../patches/golden-gate-font-registry/READ
 
 - `private/var/folders/zz/zyxvpxvq6csfxvn_n00000z000007r/C/com.apple.FontRegistry/fontregistry.user`: whole file from hao (row font_registry_golden_gate). Setup account's fontd registry, from setup.tar (owner 248). Seed (macOS changes it after install): Fontd rewrites this registry at runtime as fonts are activated and caches are checked, so its bytes after first boot are not the shipped ones.
 - `Library/Application Support/PerUserSeed/fonts/fontregistry.user`: whole file from hao (row font_registry_golden_gate). Account-neutral user registry from user/; golden-gate-user-seed's seed.zsh places it into each new account.
+
+## golden-gate-haswell-mtl-driver
+
+Revision r1, status product. [Recipe](../patches/golden-gate-haswell-mtl-driver/README.md)
+
+- `System/Library/Extensions/AppleIntelHD5000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD5000GraphicsMTLDriver`: from OCLP · AppleIntelHD5000GraphicsMTLDriver; 2 edits, applied by the installer, then signed: ad hoc, once, identifier AppleIntelHD5000GraphicsMTLDriver. Installed mode 0755, owner root:wheel, flags restricted.
+  1. `weak-load-metalold-selectors`: macho.add-dylib LC_LOAD_WEAK_DYLIB /usr/lib/libmetalold-selectors.dylib.
+     The Haswell Metal 3802 driver loads the Metal selector shim so newer frameworks sending macOS 26/27 Metal selectors receive valid capability answers.
+  2. `weak-load-metal-framebuffer`: macho.add-dylib LC_LOAD_WEAK_DYLIB /usr/lib/libmetal-framebuffer.dylib.
+     The Haswell Metal 3802 driver loads the framebuffer-read adapter so RenderBox symbols (Control Center, Wi-Fi) render cleanly.
+- `usr/lib/libmetalold-selectors.dylib`: whole file from hao (row metalold_selectors). Metal selector shim for MetalOld 306 + Metal 3802 drivers, ad hoc signed. Installed mode 0755, owner root:wheel, flags restricted.
+- `usr/lib/libmetal-framebuffer.dylib`: whole file from hao (row metal_framebuffer_3802). Framebuffer-read adapter built by tools/metal-framebuffer-dylib/make, ad hoc signed. Installed mode 0755, owner root:wheel, flags restricted.
 
 ## golden-gate-hd4000-planes
 
@@ -330,6 +342,14 @@ Revision r25, status product. [Recipe](../patches/golden-gate-metal-libraries/RE
 - `System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/Resources/runtime.igil64.split`: whole file from hao (row metal_quad_runtime_golden_gate). OCLP's Intel shader runtime extended with the SIMD and quad helpers MPS and MetalFX kernels call (cache/metallib make runtime-build); installed whole.
 - `System/Library/Extensions/AppleIntelHD4000GraphicsGLDriver.bundle/Contents/MacOS/iCBE.dylib`: whole file from hao (row metal_quad_runtime_golden_gate). OCLP's compiler with two 1-byte edits in Convert_ACTIVE_CHANNEL_MASK (cache/metallib/lib/compiler_mask.py), then ad-hoc signed; installed whole.
 
+## golden-gate-metal-libraries-hsw
+
+Revision r1, status product. [Recipe](../patches/golden-gate-metal-libraries-hsw/README.md)
+
+- 11 whole files from hao (row metallib_repairs_golden_gate), under `System/` (for example `Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/Resources/default.metallib`). The build's own library, already rewritten by cache/metallib (profiles/metallib-repairs-golden-gate.txt) so the HD 4000 compiler accepts it; installed whole, and only over the System library its SOURCES line names (or OCLP's copy on the same build). Listed by `patches.py explain golden-gate-metal-libraries-hsw`.
+- `System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/Resources/runtime.igil64.split`: whole file from hao (row metal_quad_runtime_haswell). OCLP Haswell 12.5 Intel shader runtime extended with SIMD and quad helpers (cache/metallib make runtime-build); installed whole. Installed mode 0644, owner root:wheel.
+- `System/Library/Extensions/AppleIntelHD5000GraphicsGLDriver.bundle/Contents/MacOS/iCBE.dylib`: whole file from hao (row metal_quad_runtime_haswell). OCLP Haswell 12.5 iCBE compiler with Convert_ACTIVE_CHANNEL_MASK active-mask emitter repaired and ad-hoc signed; installed whole. Installed mode 0755, owner root:wheel.
+
 ## golden-gate-metal27
 
 Revision r6, status dev. [Recipe](../patches/golden-gate-metal27/README.md)
@@ -344,6 +364,14 @@ Revision r6, status dev. [Recipe](../patches/golden-gate-metal27/README.md)
 Revision r3, status product. [Recipe](../patches/golden-gate-mobile-assets/README.md)
 
 - `System/Library/AssetsV2`: whole file from every file under it from hao (row mobile_assets). Data volume; mobile-assets.tar cut by cache/mobile-assets/make from a harvest of this build after an online first login; extracted with its owners, modes and xattrs, then chflags -R restricted as on a stock Mac.
+
+## golden-gate-model-gates-mbp111
+
+Revision r1, status product. [Recipe](../patches/golden-gate-model-gates-mbp111/README.md)
+
+- `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64.01`: from Apple · RosettaOS x86_64 shared cache (26B131) (row golden_gate_userspace); 1 edit, applied by the installer on targets whose platform_data has `model_gates`.
+  1. `model-gates`: matcher (resolved sites only), resolved for 1 input.
+     Sidecar, AirPlay to Mac and Continuity Camera no longer find MacBookPro11,1 on their unsupported-model lists: its entry is renamed in place by golden-gate-userspace src/model_gates.py from pipeline/targets/mbp111.json platform_data model_gates.
 
 ## golden-gate-model-gates-mbp92
 
@@ -905,4 +933,4 @@ Revision r5, status product. [Recipe](../patches/rec-wifi-autojoin/README.md)
 
 ## Not declared yet
 
-opencore-generic, opencore-mbp161, opencore-mbp82, opencore-mbp92
+opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp82, opencore-mbp92

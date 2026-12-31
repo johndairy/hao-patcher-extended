@@ -1,0 +1,222 @@
+{
+ "model": "MacBookPro11,1",
+ "board_id": "Mac-189A3D4F975D5FFC",
+ "gpu": "Intel Iris 5100 (Haswell)",
+ "facts": {
+  "gpu": [
+   "intel-hsw"
+  ],
+  "firmware": "none",
+  "note": "Checked against recipe requires (docs/requires.md) along with oclp_hardware_profile CPU flags."
+ },
+ "esp": {
+  "path": "store/cache/esp/mbp111-oclp-base.tar",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "note": "base ESP built from pinned OCLP source by pipeline/stages/build-efi.py (see efi_build)"
+ },
+ "oclp_hardware_profile": {
+  "format": 1,
+  "sources": {
+   "model, board_id, pci, cpu.flags": "OCLP datasets/example_data.py MacBookPro111_Stock and MacBookPro11,1 IODeviceTree",
+   "cpu.leafs": "Intel Haswell Core i5-4258U / i5-4278U leaf7 features (AVX2, BMI1, BMI2, ERMS, INVPCID, SMEP)",
+   "third_party_sata_ssd": "Stock Apple PCIe blade SSD (AHCI or Apple S1X/S3X NVMe)",
+   "pcie_webcam": "Broadcom BCM1570 PCIe FaceTime HD Camera (14e4:1570)",
+   "t1_chip": "No 2013-2014 Mac has a T1 or T2 security chip",
+   "selected patch sets": "The ten patch sets OCLP selects for MacBookPro11,1 on Darwin 25, in the order of oclp_patch_sets_record."
+  },
+  "model": "MacBookPro11,1",
+  "board_id": "Mac-189A3D4F975D5FFC",
+  "firmware_vendor": "Apple",
+  "cpu": {
+   "name": "Intel(R) Core(TM) i5-4278U CPU @ 2.60GHz",
+   "flags": [
+    "FPU",
+    "VME",
+    "DE",
+    "PSE",
+    "TSC",
+    "MSR",
+    "PAE",
+    "MCE",
+    "CX8",
+    "APIC",
+    "SEP",
+    "MTRR",
+    "PGE",
+    "MCA",
+    "CMOV",
+    "PAT",
+    "PSE36",
+    "CLFSH",
+    "DS",
+    "ACPI",
+    "MMX",
+    "FXSR",
+    "SSE",
+    "SSE2",
+    "SS",
+    "HTT",
+    "TM",
+    "PBE",
+    "SSE3",
+    "PCLMULQDQ",
+    "DTES64",
+    "MON",
+    "DSCPL",
+    "VMX",
+    "EST",
+    "TM2",
+    "SSSE3",
+    "FMA",
+    "CX16",
+    "TPR",
+    "PDCM",
+    "SSE4.1",
+    "SSE4.2",
+    "x2APIC",
+    "MOVBE",
+    "POPCNT",
+    "AES",
+    "PCID",
+    "XSAVE",
+    "OSXSAVE",
+    "SEGLIM64",
+    "TSCTMR",
+    "AVX1.0",
+    "RDRAND",
+    "F16C"
+   ],
+   "leafs": [
+    "AVX2",
+    "BMI1",
+    "BMI2",
+    "ERMS",
+    "INVPCID",
+    "RDWRFSGS",
+    "SMEP"
+   ]
+  },
+  "ambient_light_sensor": true,
+  "pcie_webcam": true,
+  "t1_chip": false,
+  "third_party_sata_ssd": false,
+  "oclp_patch_sets_record": [
+   "Metal 3802 Common",
+   "Metal 3802 .metallibs Tahoe",
+   "Monterey GVA",
+   "Monterey OpenCL",
+   "Tahoe Graphics",
+   "Tahoe Camera",
+   "Intel Haswell",
+   "Modern Wireless Common",
+   "Modern Audio",
+   "PCIe FaceTime Camera"
+  ],
+  "pci": [
+   {
+    "name": "MCHC",
+    "vendor_id": "0x8086",
+    "device_id": "0x0a04",
+    "class_code": "0x060000",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/MCHC@0",
+    "pci_path": "PciRoot(0x0)/Pci(0x0,0x0)"
+   },
+   {
+    "name": "IGPU",
+    "vendor_id": "0x8086",
+    "device_id": "0x0a2e",
+    "class_code": "0x030000",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/IGPU@20000",
+    "pci_path": "PciRoot(0x0)/Pci(0x2,0x0)",
+    "model": "Intel Iris"
+   },
+   {
+    "name": "XHC1",
+    "vendor_id": "0x8086",
+    "device_id": "0x9c31",
+    "class_code": "0x0c0330",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/XHC1@140000",
+    "pci_path": "PciRoot(0x0)/Pci(0x14,0x0)"
+   },
+   {
+    "name": "HDEF",
+    "vendor_id": "0x8086",
+    "device_id": "0x9c20",
+    "class_code": "0x040300",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/HDEF@1b0000",
+    "pci_path": "PciRoot(0x0)/Pci(0x1b,0x0)"
+   },
+   {
+    "name": "CMRA",
+    "vendor_id": "0x14e4",
+    "device_id": "0x1570",
+    "class_code": "0x048000",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/RP02@1c0001/CMRA@0",
+    "pci_path": "PciRoot(0x0)/Pci(0x1c,0x1)/Pci(0x0,0x0)"
+   },
+   {
+    "name": "ARPT",
+    "vendor_id": "0x14e4",
+    "device_id": "0x43a0",
+    "class_code": "0x028000",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/RP03@1c0002/ARPT@0",
+    "pci_path": "PciRoot(0x0)/Pci(0x1c,0x2)/Pci(0x0,0x0)"
+   },
+   {
+    "name": "SSD0",
+    "vendor_id": "0x1b4b",
+    "device_id": "0x9183",
+    "class_code": "0x010601",
+    "acpi_path": "IOACPIPlane:/_SB/PCI0@0/RP06@1c0005/SSD0@0",
+    "pci_path": "PciRoot(0x0)/Pci(0x1c,0x5)/Pci(0x0,0x0)"
+   }
+  ]
+ },
+ "efi_build": {
+  "source": "pinned OCLP source and payloads; no installed OCLP application",
+  "settings": {
+   "sip_status": false,
+   "secure_status": false,
+   "serial_settings": "None",
+   "opencore_debug": false,
+   "showpicker": true,
+   "oc_timeout": 5,
+   "disable_mediaanalysisd": true,
+   "boot_efi": false
+  }
+ },
+ "platform_data": {
+  "model_gates": {
+   "renamed": "NacBookPro11,1",
+   "note": "its entry in the unsupported-model lists of Sidecar, AirPlay to Mac and Continuity Camera, renamed by golden-gate-userspace's cryptex build (golden-gate-model-gates-mbp111 declares the edits)"
+  },
+  "opencore_reasons": {
+   "kext:ECM-Override.kext": "OCLP (codeless): ECM (USB Ethernet) matching override, no executable",
+   "kext:USB-Map-Tahoe.kext": "OCLP usb_map.py (codeless): this Mac's USB port map for macOS 26+",
+   "kext:USB-Map.kext": "OCLP usb_map.py (codeless): this Mac's USB port map"
+  },
+  "kext_provenance": {
+   "ECM-Override.kext": {
+    "files": {
+     "Contents/Info.plist": "000c9df9b439fa2f66d5d1e76b5f375ecd0ee675f4bd59c9224f4a1688fc8b3c"
+    },
+    "kind": "oclp-generated",
+    "source": "generated by OCLP efi_builder (usb_map.py / misc.py) for MacBookPro11,1; codeless (no executable)"
+   },
+   "USB-Map-Tahoe.kext": {
+    "files": {
+     "Contents/Info.plist": "398677006906359596f0e8b00b91f599d1deb37be0fc1ade3b18d16287cee7e1"
+    },
+    "kind": "oclp-generated",
+    "source": "generated by OCLP efi_builder (usb_map.py / misc.py) for MacBookPro11,1; codeless (no executable)"
+   },
+   "USB-Map.kext": {
+    "files": {
+     "Contents/Info.plist": "9bf01d070541dd79a052858d921df654b07144e737d898d0d865ff71b76b659d"
+    },
+    "kind": "oclp-generated",
+    "source": "generated by OCLP efi_builder (usb_map.py / misc.py) for MacBookPro11,1; codeless (no executable)"
+   }
+  }
+ }
+}

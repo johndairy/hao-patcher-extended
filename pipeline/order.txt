@@ -6,6 +6,7 @@ golden-gate-userspace              # combined OS cryptex (x86_64 dyld cache, Tah
 golden-gate-mbp161-drivers         # MacBookPro16,1: Tahoe 25G342 Navi 14, UHD 630, and MultitouchHID standalone x86_64h bundles
 golden-gate-wifi-compat            # IO80211/WiFiPeerToPeer compat in front of OCLP's Modern Wireless wrappers; split out of golden-gate-userspace, right after it (its old place in that recipe's steps)
 golden-gate-model-gates-mbp92      # MacBookPro9,2 off the unsupported-model lists: declares the edit golden-gate-userspace's cryptex build makes from the target's platform_data; after golden-gate-userspace (and wifi-compat, which stays right after userspace)
+golden-gate-model-gates-mbp111     # MacBookPro11,1 off the unsupported-model lists: declares the edit golden-gate-userspace makes from mbp111 platform_data
 hao-runtime-fold                   # fold-in only, in hao-runtime's place: the same installation with the payload built for the rebuilt family (row hao_runtime_fold, its cache UUID)
 hao-runtime-fold-catalog           # B+catalog image only, in hao-runtime-fold's place: the payload built for the B+catalog family (row hao_runtime_fold_catalog, its cache UUID)
 darwin27-sandbox-disk-space        # 26A428's system.sb lacks the vfs.disk-space rule (27.2 has it): one Sandbox report per statfs without it
@@ -14,6 +15,7 @@ golden-gate-dyld-internal          # dyld alone counts as an internal install (i
 golden-gate-launchd-warm           # launchd starts kernelmanager_helper (RunAtLoad) for the OpenCore kexts' load reports and, until Setup is done, mbsystemadministration for loginwindow, both Interactive; after golden-gate-userspace (same launchd job cache)
 golden-gate-av1-encoder-x86        # AV1 encoding for arm64-only callers on the x86_64 Mac (diag#0053): after golden-gate-launchd-warm, its position in the sets
 golden-gate-metal-libraries        # the build's own RenderBox/Tungsten/MPS/MetalFX/CoreRE metallibs repaired for the HD 4000 compiler; deliberately supersedes OCLP's Tahoe RenderBox/Tungsten copies
+golden-gate-metal-libraries-hsw    # Haswell variant of golden-gate-metal-libraries: repaired metallibs plus Haswell 12.5 runtime.igil64.split and iCBE.dylib
 golden-gate-hello                  # first-boot hello and Welcome to Mac: repaired hello shader, un-skip in OCLP's Metal wrapper
 golden-gate-windowserver-filter    # two WindowServer rendering paths (Siri bubble filter, backdrop clipping); loads through golden-gate-userspace's display shim
 golden-gate-bk-touch-stub          # non-Metal: BackBoard touch-delivery IPC stub chained onto dss_shim.dylib after golden-gate-windowserver-filter
@@ -26,6 +28,7 @@ metalold-selectors                 # Metal selectors OCLP's MetalOld does not an
 golden-gate-metal-framebuffer      # framebuffer reads for RenderBox symbols, a second weak dylib in the same driver; built for 26A428, not yet checked on 26B131
 golden-gate-metal-argbuf           # Metal argument buffers + ASTC textures (tools/metal-argbuf): iCBE wrapper and a third weak dylib in the HD 4000 Metal driver; after metal-libraries (its iCBE) and metal-framebuffer; 26B131 only
 golden-gate-hd4000-planes          # HD 4000 plane textures (diag#0025 Photos zoom, diag#0024 bands): a fourth weak dylib in the HD 4000 Metal driver gives planes whose pitch differs from plane 0's a shadow texture; after golden-gate-metal-argbuf (previous weak dylib); 25G342 donor (26B131) only
+golden-gate-haswell-mtl-driver     # Haswell Metal 3802 driver shims: attaches libmetalold-selectors and libmetal-framebuffer to AppleIntelHD5000GraphicsMTLDriver
 golden-gate-metal-gva              # opt-in (metal-3802-extras), unfolded images only: OCLP's AppleGVA reports Intel hardware JPEG decode unavailable (diag#0025 strip); after the OCLP overlay, before golden-gate-shared-cache (which refuses a changed provider)
 metal-compiler-compat              # Live Text 1/3: OCLP's legacy MTLCompilerService loads cache/metallib's compat.dylib (runtime-generated shaders); OS-independent service, row in golden/26B131
 golden-gate-live-text-shared       # Live Text 2/3: Vision text recognition runtime in /usr/lib/hao-live-text via libhelloblur; after golden-gate-hello and metal-compiler-compat; 26B131 only (refuses another MPSNDArray library)
@@ -41,6 +44,7 @@ opencore-mbp82                     # MacBookPro8,2 early display/network kexts p
 golden-gate-nonmetal-accel-fix     # non-Metal: NonMetalAccelFix.kext (Lilu plugin) for Darwin 27 IOSurface/IOAcceleratorFamily2 ABI; right before hao-opencore
 opencore-generic                   # generic model (VMs, non-Apple PCs): SMBIOS iMac20,1, VirtualSMC, the QEMU reference's firmware quirks; right before hao-opencore
 opencore-mbp161                    # MacBookPro16,1: CryptexFixup + AMFIPass + -crypt_force_avx with T2 AppleVTD kept on; right before hao-opencore
+opencore-mbp111                    # MacBookPro11,1 early Haswell Azul/HD5000 display kext check; right before hao-opencore
 hao-opencore                       # OpenCore: kernel repairs bound to this image's BootKC, IntelCommpage, HaoExec, boot-args
 golden-gate-live-text-service      # Live Text 3/3: drop RestrictEvents' revblock=media so mediaanalysisd (Photos' Live Text service) starts; after hao-opencore; needs the runtime
 golden-gate-user-seed              # seed.zsh daemon: copies PerUserSeed (is/, metal/, fonts/) into each new account before its apps start. Before the three seeds below, which fill PerUserSeed

@@ -1,0 +1,3 @@
+# Haswell MacBookPro11,1 early display roots (injected into EFI/OC/Kexts only if absent from Boot/System KC).
+com.apple.driver.AppleIntelFramebufferAzul
+com.apple.driver.AppleIntelHD5000Graphics

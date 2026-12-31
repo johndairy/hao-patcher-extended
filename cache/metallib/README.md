@@ -170,6 +170,7 @@ Tests that need Apple binaries are skipped unless `METALLIB_RUNTIME` (a prepared
 
 ## Revisions
 
+- r61 2026-12-31 Allow Haswell 12.5 libMTLIntelCompilerPlugin.dylib (UUID F28B138A) in compat.c and add --compiler-relative to runtime-build for AppleIntelHD5000GraphicsGLDriver iCBE.dylib.
 - r60 2026-11-22 The portable hello path assembles AIR and runs instruction combining with reassociation withheld, replacing the Metal frontend/linker. Portable inlining preserves the AIR triple around target-independent LLVM passes.
 
 - r59 2026-11-16 runtime-build signs the repaired iCBE.dylib through `lib/adhoc_sign.py`: codesign, then the signature's reserved space trimmed to macOS 27 codesign's size and the page hashes refreshed. macOS 26's codesign reserved about 18 KB more, so the row differed on a Tahoe Mac. Output on a macOS 27 Mac unchanged (row d0f0f4e3).
