@@ -2,7 +2,7 @@
 
 Run **macOS 27.2.1 (Golden Gate, `26B131`)** on unsupported Intel MacBook Pros.
 
-Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)** and experimental support for the **Early 2011 15-inch MacBook Pro (`MacBookPro8,2`)**. Next on the roadmap is the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**.
+Extended from [lythka/hao-patcher](https://github.com/lythka/hao-patcher) (built for the Mid 2012 13-inch `MacBookPro9,2`), this fork adds support for the **2019 16-inch MacBook Pro (`MacBookPro16,1`)**, **Beta** support for the **13-inch Retina MacBook Pro (`MacBookPro11,1`, Late 2013 / Mid 2014)**, and **Experimental** non-Metal support for the **2011 13-inch and 15-inch MacBook Pros (`MacBookPro8,1` and `MacBookPro8,2`)**.
 
 <img width="3584" height="2240" alt="file" src="https://github.com/user-attachments/assets/115dcca5-4b3e-461f-b3cb-8c685bf2e62e" />
 
@@ -16,11 +16,12 @@ macOS 27 drops official Intel support. Images are built locally on your Mac by c
 
 | Model | Status | Working Drivers | Not Working / Limitations |
 |---|---|---|---|
-| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1`) | **Supported** | Graphics (AMD & Intel Metal), Wi-Fi, Bluetooth, speakers & mic, camera, Touch Bar, keyboard & trackpad, USB-C displays (AMD GPU), sleep/wake | Automatic GPU switching (pick AMD or Intel GPU at install; external displays require AMD GPU) |
-| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2`) | **Supported** | Graphics (Intel Metal), Wi-Fi, Ethernet, Bluetooth, speakers & mic, camera, keyboard & trackpad, USB 3, SD card slot, sleep/wake | None on core hardware (upstream baseline) |
-| **MacBook Pro (15-inch, Early 2011)** (`MacBookPro8,2`) | **Experimental** | Graphics (AMD & Intel OpenGL), Wi-Fi, Ethernet, Bluetooth, speakers & mic, keyboard & trackpad, sleep/wake | Metal-only apps, automatic GPU switching, brightness keys on Intel GPU, Control Center sliders |
-| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | **Planned** | Next target in progress | Not supported yet |
-| **Generic Intel (`x86_64`)** | **Experimental** | Basic software display for QEMU and test VMs | No Mac hardware drivers or GPU acceleration |
+| **MacBook Pro (16-inch, 2019)** (`MacBookPro16,1`) | **Supported** | Graphics (AMD & Intel Metal with automatic GPU switching), Wi-Fi, Bluetooth, speakers & mic, camera, Touch Bar, keyboard & trackpad, USB-C displays (auto/AMD GPU), About This Mac model/year, sleep/wake | External USB-C displays require automatic or AMD GPU mode (disabled in Intel-only mode) |
+| **MacBook Pro (13-inch, Mid 2012)** (`MacBookPro9,2`) | **Supported** | Graphics (Intel HD 4000 Metal), Wi-Fi, Ethernet, Bluetooth, speakers & mic, camera, keyboard & trackpad, USB 3, SD card slot, About This Mac model/year, sleep/wake | None on core hardware (upstream baseline) |
+| **MacBook Pro (Retina, 13-inch, Late 2013 / Mid 2014)** (`MacBookPro11,1`) | **Beta** | Graphics (Intel Iris 5100 Metal), Wi-Fi, Bluetooth, speakers & mic, FaceTime HD camera, keyboard & trackpad, Apple PCIe SSD, USB 3, SD card slot, About This Mac model/year, sleep/wake | External HDMI / Thunderbolt 2 displays and Continuity features pending full pass |
+| **MacBook Pro (15-inch, Early / Late 2011)** (`MacBookPro8,2`) | **Experimental** | Graphics (AMD & Intel OpenGL), Wi-Fi, Ethernet, Bluetooth, speakers & mic, keyboard & trackpad, About This Mac model/year, sleep/wake | Metal-only apps, dynamic GPU muxing, brightness keys on Intel GPU, Control Center sliders |
+| **MacBook Pro (13-inch, Early / Late 2011)** (`MacBookPro8,1`) | **Experimental** | Graphics (Intel HD 3000 OpenGL, Single-Link LVDS), Wi-Fi, Ethernet, Bluetooth, speakers & mic, keyboard & trackpad, SD card slot, About This Mac model/year | Pass `--unproven` when creating the USB installer; Metal-only apps, Control Center sliders |
+| **Generic Intel (`x86_64`)** | **Experimental** | Basic software display for QEMU and test VMs | Pass `--unproven`; no Mac hardware drivers or GPU acceleration |
 
 ## Quick Start: Create a Bootable USB Installer
 
@@ -55,9 +56,9 @@ chmod +x hao
 ```
 
 `hao` verifies the release's Ed25519 signatures (`release.json.sig` and `SHA256SUMS.sig`), downloads its own pinned Python runtime, and asks up to three numbered questions:
-1. **Target Mac:** Choose your MacBook Pro model (`MacBookPro16,1` or `MacBookPro8,2`).
+1. **Target Mac:** Choose your MacBook Pro model (`MacBookPro16,1`, `MacBookPro11,1`, `MacBookPro9,2`, or `MacBookPro8,2`; pass `./hao --unproven` to include experimental `MacBookPro8,1`).
 2. **USB Drive:** Choose your external `64 GB+` USB drive (`diskN`) and confirm erasing it (asks for your macOS administrator password once).
-3. **GPU Mode (dual-GPU Macs):** Choose **`dgpu`** (AMD Radeon GPU; required for external USB-C monitors on `MacBookPro16,1`) or **`igpu`** (Intel integrated graphics; internal display only).
+3. **GPU Mode (dual-GPU Macs):** Choose **`auto`** (Automatic Graphics Switching on `MacBookPro16,1`), **`dgpu`** (AMD Radeon GPU; required for external USB-C monitors on `MacBookPro16,1`), or **`igpu`** (Intel integrated graphics; internal display only).
 
 `hao` then downloads the pinned Apple installers and open-source release archive, checks every file by SHA-256, builds donor components locally, writes the bootable USB stick, and ejects it when finished. If a download is interrupted, run `./hao` again in `~/hao-usb` to resume.
 
@@ -68,7 +69,7 @@ Before booting the USB installer on a **2019 16-inch MacBook Pro (`MacBookPro16,
 2. In the top menu bar, open **Utilities → Startup Security Utility** and authenticate.
 3. Set **Secure Boot** to **No Security** and **Allowed Boot Media** to **Allow booting from external or removable media**.
 
-*(Non-T2 Macs such as `MacBookPro8,2` and `MacBookPro9,2` can skip this step.)*
+*(Non-T2 Macs such as `MacBookPro11,1`, `MacBookPro9,2`, `MacBookPro8,2`, and `MacBookPro8,1` can skip this step.)*
 
 ### 4. Boot the USB Installer & Install macOS 27.2.1
 
@@ -116,7 +117,7 @@ PY="$(command -v python3.14 || command -v python3)"
 "$PY" -I tools/hao/hao create-installer
 ```
 
-*(Note: Rebuilding legacy Metal 3802 `.metallib` shaders from source for `MacBookPro9,2` requires Xcode 27.2 with its Metal Toolchain component; `MacBookPro16,1` and `MacBookPro8,2` require only Command Line Tools.)*
+*(Note: Pre-built Metal 3802 `.metallib` repairs use the pinned `metal-llvm` 15.0.7 toolchain, so `MacBookPro16,1`, `MacBookPro11,1`, `MacBookPro9,2`, `MacBookPro8,2`, and `MacBookPro8,1` require only Command Line Tools.)*
 
 ### Direct External SSD Build (Advanced)
 
@@ -152,7 +153,7 @@ See [docs/building.md](docs/building.md) for build inputs and QEMU testing, [doc
 |---|---|
 | `pipeline/` | Image assembly, input pins, targets, profiles, and `release-cut` |
 | `patches/` | Installation recipes, one folder per fix ([catalog](docs/PATCHES.md)) |
-| `packs/` | Hardware and OS recipe packs (`base`, `mbp161`, `mbp82`, `mbp92`) |
+| `packs/` | Hardware and OS recipe packs (`base`, `mbp161`, `mbp111`, `mbp92`, `mbp82`, `mbp81`, `intel-haswell`, `metal-3802`, `nonmetal-common`) |
 | `tools/` | `hao` CLI, `acquire`, `cache-dylib`, `edit-engine`, and contract checks |
 | `docs/` | [Manifest](docs/MANIFEST.md), [patch catalog](docs/PATCHES.md), architecture, and build guides |
 

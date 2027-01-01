@@ -8,7 +8,9 @@
  },
  "oclp_patchsets": [],
  "phase": "installer",
- "proven_on": [],
+ "proven_on": [
+  "MacBookPro11,1"
+ ],
  "layer": "platform",
  "kind": "model",
  "platform": "apple-intel"

@@ -3,7 +3,7 @@
  "pack": "mbp111",
  "stage": "oclp-hook",
  "status": "product",
- "validated": false,
+ "validated": true,
  "files": [
   {
    "path": "System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64.01",
@@ -26,5 +26,14 @@
   "firmware": [
    "none"
   ]
- }
+ },
+ "proven_on": [
+  {
+   "model": "MacBookPro11,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2026-12-31 MacBookPro11,1 boot on 26B131/25G342 (commit cffff9df): x86_64 shared-cache model-gate rename applied and verified in cryptex build"
+  }
+ ]
 }

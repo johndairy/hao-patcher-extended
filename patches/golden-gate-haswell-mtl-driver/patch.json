@@ -7,7 +7,7 @@
   "metal_framebuffer_3802"
  ],
  "status": "product",
- "validated": false,
+ "validated": true,
  "files": [
   {
    "path": "System/Library/Extensions/AppleIntelHD5000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD5000GraphicsMTLDriver",
@@ -67,5 +67,14 @@
    "intel-hsw"
   ],
   "firmware": "any"
- }
+ },
+ "proven_on": [
+  {
+   "model": "MacBookPro11,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2026-12-31 MacBookPro11,1 boot on 26B131/25G342 (commit cffff9df): AppleIntelHD5000GraphicsMTLDriver loads selector and framebuffer shims with accelerated WindowServer compositing"
+  }
+ ]
 }

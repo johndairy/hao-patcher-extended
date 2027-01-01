@@ -8,7 +8,7 @@ Haswell (`intel-hsw` variant of `golden-gate-metal-libraries` in pack `metal-380
 
 ## Validation
 
-NEEDS VALIDATION: Haswell 12.5 `runtime.igil64.split` (4,357 symbols + SIMD/quad additions) and `iCBE.dylib` (`Convert_ACTIVE_CHANNEL_MASK` repair) built and verified offline; hardware boot pending.
+Validated on physical `MacBookPro11,1` (`Mac-189A3D4F975D5FFC`, Core i5-4258U, Intel Iris 5100, `26B131` with `25G342` donor, 2026-12-31, commit `cffff9df`): repaired `26B131` `.metallib` shaders, Haswell quad/simd `runtime.igil64.split`, and `iCBE.dylib` render Setup Assistant and the macOS 27 desktop.
 
 ## Revisions
 - r1 2026-12-31 Initial `intel-hsw` variant of `golden-gate-metal-libraries` targeting Haswell 12.5 `iCBE.dylib` and `runtime.igil64.split`.

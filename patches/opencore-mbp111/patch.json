@@ -3,7 +3,7 @@
  "pack": "mbp111",
  "stage": "post",
  "status": "product",
- "validated": false,
+ "validated": true,
  "requires": {
   "os": [
    "26B131"
@@ -21,5 +21,14 @@
    "none"
   ]
  },
- "inputs": []
+ "inputs": [],
+ "proven_on": [
+  {
+   "model": "MacBookPro11,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 2,
+   "evidence": "2026-12-31 MacBookPro11,1 USB install and internal SSD boot on 26B131/25G342 (commit cffff9df): OpenCore 1.0.5 with CryptexFixup and -crypt_force_avx grafts OS cryptex and boots to desktop"
+  }
+ ]
 }

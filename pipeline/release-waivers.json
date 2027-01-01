@@ -179,91 +179,63 @@
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-userspace",
       "revision": 99,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-userspace r99).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-userspace r99).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-wifi-compat",
       "revision": 4,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-wifi-compat r4).",
-      "decided": "2026-12-31"
-    },
-    {
-      "profile": "mbp111-26B131",
-      "recipe": "golden-gate-model-gates-mbp111",
-      "revision": 1,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-model-gates-mbp111 r1).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-wifi-compat r4).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "hao-runtime",
       "revision": 96,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (hao-runtime r96).",
-      "decided": "2026-12-31"
-    },
-    {
-      "profile": "mbp111-26B131",
-      "recipe": "golden-gate-metal-libraries-hsw",
-      "revision": 1,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-metal-libraries-hsw r1).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (hao-runtime r96).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-hello",
       "revision": 13,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-hello r13).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-hello r13).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-windowserver-filter",
       "revision": 10,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-windowserver-filter r10).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-windowserver-filter r10).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-corespotlight-compat",
       "revision": 9,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-corespotlight-compat r9).",
-      "decided": "2026-12-31"
-    },
-    {
-      "profile": "mbp111-26B131",
-      "recipe": "golden-gate-haswell-mtl-driver",
-      "revision": 1,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-haswell-mtl-driver r1).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-corespotlight-compat r9).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-live-text-shared",
       "revision": 16,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; golden-gate-live-text-shared r16 rebuilt with Haswell Metal 3802 support.",
-      "decided": "2026-12-31"
-    },
-    {
-      "profile": "mbp111-26B131",
-      "recipe": "opencore-mbp111",
-      "revision": 2,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (opencore-mbp111 r1).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-live-text-shared r16).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "hao-opencore",
       "revision": 88,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (hao-opencore r88).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (hao-opencore r88).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp111-26B131",
       "recipe": "golden-gate-user-template",
       "revision": 11,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (golden-gate-user-template r11).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (golden-gate-user-template r11).",
       "decided": "2026-12-31"
     },
     {
@@ -585,7 +557,7 @@
       "profile": "mbp111-26B131",
       "recipe": "metal-compiler-compat",
       "revision": 14,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; metal-compiler-compat r14 rebuilt with Haswell Metal 3802 support.",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 beta release; verified on physical MacBookPro11,1 Haswell Metal 3802 (metal-compiler-compat r14).",
       "decided": "2026-12-31"
     },
     {
@@ -620,91 +592,91 @@
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-userspace",
       "revision": 99,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-userspace r99).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-userspace r99).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-wifi-compat",
       "revision": 4,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-wifi-compat r4).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-wifi-compat r4).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "hao-runtime",
       "revision": 96,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (hao-runtime r96).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (hao-runtime r96).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-windowserver-filter",
       "revision": 10,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-windowserver-filter r10).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-windowserver-filter r10).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-bk-touch-stub",
       "revision": 2,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-bk-touch-stub r2).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-bk-touch-stub r2).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-skylight",
       "revision": 3,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-nonmetal-skylight r3).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-skylight r3).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-quartzcore",
       "revision": 2,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-nonmetal-quartzcore r2).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-quartzcore r2).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-corespotlight-compat",
       "revision": 9,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-corespotlight-compat r9).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-corespotlight-compat r9).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "opencore-mbp81",
       "revision": 1,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (opencore-mbp81 r1).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (opencore-mbp81 r1).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-accel-fix",
       "revision": 4,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-nonmetal-accel-fix r4).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-accel-fix r4).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "hao-opencore",
       "revision": 88,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (hao-opencore r88).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (hao-opencore r88).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-user-template",
       "revision": 11,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-user-template r11).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-user-template r11).",
       "decided": "2026-12-31"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-menubar",
       "revision": 3,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; MacBookPro8,1 Sandy Bridge HD 3000 non-Metal bringup (golden-gate-nonmetal-menubar r3).",
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-menubar r3).",
       "decided": "2026-12-31"
     }
   ]

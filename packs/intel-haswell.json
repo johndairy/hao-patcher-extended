@@ -13,7 +13,9 @@
   "PCIe FaceTime Camera"
  ],
  "phase": "installer",
- "proven_on": [],
+ "proven_on": [
+  "MacBookPro11,1"
+ ],
  "layer": "platform",
  "kind": "gpu",
  "platform": "apple-intel"

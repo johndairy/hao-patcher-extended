@@ -12,7 +12,8 @@
  "phase": "installer",
  "proven_on": [
   "MacBookPro9,2",
-  "MacBookPro8,2"
+  "MacBookPro8,2",
+  "MacBookPro11,1"
  ],
  "layer": "platform",
  "kind": "audio",

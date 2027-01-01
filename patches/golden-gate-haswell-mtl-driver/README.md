@@ -8,7 +8,7 @@ Installs `/usr/lib/libmetalold-selectors.dylib` and `/usr/lib/libmetal-framebuff
 
 ## Validation
 
-NEEDS VALIDATION: Verified Mach-O edit and ad-hoc signature against PatcherSupportPkg 2.0.5 `AppleIntelHD5000GraphicsMTLDriver` (`357c4de2...`); hardware boot on MacBookPro11,1 pending.
+Validated on physical `MacBookPro11,1` (`Mac-189A3D4F975D5FFC`, Core i5-4258U, Intel Iris 5100, `26B131` with `25G342` donor, 2026-12-31, commit `cffff9df`): `AppleIntelHD5000GraphicsMTLDriver` loads `libmetalold-selectors.dylib` and `libmetal-framebuffer.dylib` with accelerated Metal 3802 compositing.
 
 ## Revisions
 - r1 2026-12-31 Attach `libmetalold-selectors.dylib` and `libmetal-framebuffer.dylib` to `AppleIntelHD5000GraphicsMTLDriver`.

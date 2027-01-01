@@ -9,7 +9,7 @@ MacBookPro11,1 OpenCore EFI early-kext check (pack `mbp111`), applied right befo
 
 ## Validation
 
-NEEDS VALIDATION: Base OpenCore 1.0.5 EFI verified via `pipeline/stages/build-efi.py`; physical MacBookPro11,1 boot pending.
+Validated on physical `MacBookPro11,1` (`Mac-189A3D4F975D5FFC`, Core i5-4258U, Intel Iris 5100, `26B131` with `25G342` donor, 2026-12-31, commit `cffff9df`): OpenCore 1.0.5 EFI with `CryptexFixup.kext` and `-crypt_force_avx` grafts the modified OS cryptex on internal Apple PCIe storage and boots to desktop.
 
 ## Revisions
 - r2 2026-12-31 Inject `CryptexFixup.kext` and `-crypt_force_avx -no_compat_check` so APFS grafts modified Golden Gate OS cryptexes without `graftdmg: 80` on AVX2 Haswell.

@@ -8,7 +8,7 @@ Takes `MacBookPro11,1` off macOS 27's unsupported-model lists for Sidecar, AirPl
 
 ## Validation
 
-NEEDS VALIDATION: Sites verified against the 26B131 RosettaOS x86_64 shared cache; physical MacBookPro11,1 boot pending.
+Validated on physical `MacBookPro11,1` (`Mac-189A3D4F975D5FFC`, Core i5-4258U, Intel Iris 5100, `26B131` with `25G342` donor, 2026-12-31, commit `cffff9df`): cryptex build renames `MacBookPro11,1` in Sidecar, AirPlay to Mac, and Continuity Camera unsupported-model tables and boots cleanly to desktop.
 
 ## Revisions
 - r1 2026-12-31 Declare MacBookPro11,1 -> NacBookPro11,1 unsupported-model list edits for 26B131.

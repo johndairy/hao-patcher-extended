@@ -23,7 +23,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-deep-sleep-off | r2 | post | product |  | x |  |  |  | ok (r1) | r2 2026-11-18 Validated r1 on hardware (Validation); nothing it installs changes. |
 | golden-gate-dyld-internal | r5 | oclp-hook | product |  | x |  |  |  | ok (r4) | r5 2026-11-19 Validated r4 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-font-registry | r11 | post | product | caches | x |  |  |  | ok (r3) | r11 2026-11-19 The Setup account's fontregistry.user is declared `"content": "seed"`: fontd rewrites it at run |
-| golden-gate-haswell-mtl-driver | r1 | oclp-hook | product |  |  |  |  |  | **needs** | r1 2026-12-31 Attach `libmetalold-selectors.dylib` and `libmetal-framebuffer.dylib` to `AppleIntelHD5000Graphi |
+| golden-gate-haswell-mtl-driver | r1 | oclp-hook | product |  |  |  |  |  | ok | r1 2026-12-31 Attach `libmetalold-selectors.dylib` and `libmetal-framebuffer.dylib` to `AppleIntelHD5000Graphi |
 | golden-gate-hd4000-planes | r8 | oclp-hook | product |  | x |  |  |  | ok (r7) | r8 2026-11-19 Validated r7 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-hello | r13 | oclp-hook | product |  | x | x |  |  | **needs** | r13 2026-11-22 Pin the portable LLVM 15.0.7 output for 26B131; the builder uses release tools without Xcode. |
 | golden-gate-icon-caches | r10 | post | product | caches | x |  |  |  | ok (r3) | r10 2026-11-19 The store.index of root's and the Setup account's IconServices caches are declared `"content":  |
@@ -39,10 +39,10 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-metal-framebuffer | r14 | oclp-hook | product |  | x | x |  |  | ok (r13) | r14 2026-11-19 Validated r13 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-metal-gva | r2 | oclp-hook | product |  |  |  |  |  | **needs** | r2 2026-11-20 Current recipe format: kc-hook.sh, pack metal-3802-extras (opt-in), 26B131 requires; overlaps no |
 | golden-gate-metal-libraries | r26 | oclp-hook | product |  | x | x |  |  | **needs** | r26 2026-12-31 Pin 26B131 metallib repairs rebuilt with universal LLVM 15.0.7 (`399957f4`). |
-| golden-gate-metal-libraries-hsw | r1 | oclp-hook | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial `intel-hsw` variant of `golden-gate-metal-libraries` targeting Haswell 12.5 `iCBE.dylib` |
+| golden-gate-metal-libraries-hsw | r1 | oclp-hook | product |  |  |  |  |  | ok | r1 2026-12-31 Initial `intel-hsw` variant of `golden-gate-metal-libraries` targeting Haswell 12.5 `iCBE.dylib` |
 | golden-gate-metal27 | r6 | oclp-hook | dev |  |  |  |  |  | **needs** | r6 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | golden-gate-mobile-assets | r3 | post | product | caches |  |  |  |  | **needs** | r3 2026-11-19 Pack os-extras: dev profiles name it, release profiles leave it out (Apple-derived; returns when |
-| golden-gate-model-gates-mbp111 | r1 | oclp-hook | product |  |  |  |  |  | **needs** | r1 2026-12-31 Declare MacBookPro11,1 -> NacBookPro11,1 unsupported-model list edits for 26B131. |
+| golden-gate-model-gates-mbp111 | r1 | oclp-hook | product |  |  |  |  |  | ok | r1 2026-12-31 Declare MacBookPro11,1 -> NacBookPro11,1 unsupported-model list edits for 26B131. |
 | golden-gate-model-gates-mbp92 | r1 | oclp-hook | product |  | x |  |  |  | **needs** | r1 2026-11-17 New (GEN1): golden-gate-userspace's model-gates edit, declared for pack mbp92; the 9,2 and its n |
 | golden-gate-native-identities | r16 | oclp-hook | product |  | x | x |  |  | ok (r15) | r16 2026-11-22 Validated r15 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-nonmetal-accel-fix | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-19 NonMetalAccelFix.kext HD 3000 Tahoe IOSurface & IOAcceleratorFamily2 compatibility update. |
@@ -73,7 +73,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | metal-metalold | r4 | oclp-hook | unfinished |  |  |  |  |  | **needs** | r4 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | metalold-selectors | r10 | oclp-hook | product |  | x | x |  |  | ok | r10 2026-11-18 Row metalold_selectors hashes and publishes only libmetalold-selectors.dylib (`# hash: release- |
 | opencore-generic | r6 | post | experiment |  |  |  |  |  | **needs** | r6 2026-11-18 Test only: hao-opencore knows the generic config from the generic target's `platform_data` (`ope |
-| opencore-mbp111 | r2 | post | product |  |  |  |  |  | **needs** | r2 2026-12-31 Inject `CryptexFixup.kext` and `-crypt_force_avx -no_compat_check` so APFS grafts modified Golde |
+| opencore-mbp111 | r2 | post | product |  |  |  |  |  | ok | r2 2026-12-31 Inject `CryptexFixup.kext` and `-crypt_force_avx -no_compat_check` so APFS grafts modified Golde |
 | opencore-mbp161 | r3 | post | product |  |  |  |  |  | ok | r3 2026-12-29 Default `HAO_GPU_MODE` to `auto` (dynamic Automatic Graphics Switching with `AppleMuxControl2` a |
 | opencore-mbp81 | r1 | post | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial MacBookPro8,1 Sandy Bridge HD 3000 OpenCore recipe for 26B131. |
 | opencore-mbp82 | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-19 Sync Dual-Link iGPU demux, NonMetalAccelFix v1.0.14 staging, and CVM 32023 routing for USB insta |

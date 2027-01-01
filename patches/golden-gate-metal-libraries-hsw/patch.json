@@ -9,7 +9,7 @@
   "metal_quad_runtime_haswell"
  ],
  "status": "product",
- "validated": false,
+ "validated": true,
  "files": [
   {
    "path": "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/Resources/default.metallib",
@@ -138,5 +138,14 @@
    "intel-hsw"
   ],
   "firmware": "any"
- }
+ },
+ "proven_on": [
+  {
+   "model": "MacBookPro11,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2026-12-31 MacBookPro11,1 boot on 26B131/25G342 (commit cffff9df): Haswell Iris 5100 Metal 3802 metallibs, quad/simd runtime, and iCBE render Setup Assistant and macOS 27 desktop"
+  }
+ ]
 }
