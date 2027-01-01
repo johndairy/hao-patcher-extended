@@ -42,6 +42,13 @@
    "donor": "25G342",
    "revision": 1,
    "evidence": "2026-12-31 MacBookPro11,1 boot on 26B131/25G342 (commit 165bcf45): local.hao.about-mac-model populates user com.apple.SystemProfiler and About This Mac displays Retina, 13-inch, Late 2013"
+  },
+  {
+   "model": "MacBookPro8,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2027-01-01 MacBookPro8,1 clean USB install and boot on 26B131/25G342 (commit d04f9698): installed via base pack and booted to desktop"
   }
  ]
 }

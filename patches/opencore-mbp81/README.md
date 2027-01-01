@@ -12,7 +12,7 @@ MacBookPro8,1 (13-inch, Early/Late 2011) OpenCore EFI adjustments applied before
 
 ## Validation
 
-NEEDS VALIDATION: Base OpenCore 1.0.5 EFI and `config_reasons.py` audit verified offline; physical MacBookPro8,1 boot pending.
+Validated on physical `MacBookPro8,1` (`Mac-94245B3640C91C81`, Sandy Bridge Intel HD Graphics 3000, `26B131` with `25G342` donor, 2027-01-01, commit `d04f9698`): USB installer booted Tahoe Recovery over USB 2.0, completed `/Volumes/HAO/install` onto the internal SATA SSD, and booted macOS 27.2.1 to the desktop with Single-Link `1280x800` LVDS OpenGL acceleration (Wi-Fi untested; no Airport card installed in test unit).
 
 ## Revisions
 - r1 2026-12-31 Initial MacBookPro8,1 Sandy Bridge HD 3000 OpenCore recipe for 26B131.

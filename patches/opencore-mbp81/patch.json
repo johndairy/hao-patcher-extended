@@ -3,7 +3,7 @@
  "pack": "mbp81",
  "stage": "post",
  "status": "product",
- "validated": false,
+ "validated": true,
  "requires": {
   "os": [
    "26B131"
@@ -21,5 +21,14 @@
    "none"
   ]
  },
- "inputs": []
+ "inputs": [],
+ "proven_on": [
+  {
+   "model": "MacBookPro8,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2027-01-01 MacBookPro8,1 USB install and internal SATA SSD boot on 26B131/25G342 (commit d04f9698): OpenCore 1.0.5 with Sandy Bridge sub-4GB DMA, USB ownership, and Single-Link HD 3000 LVDS boots to desktop (Wi-Fi untested; no Airport card installed in test unit)"
+  }
+ ]
 }

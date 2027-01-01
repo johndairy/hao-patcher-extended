@@ -592,92 +592,85 @@
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-userspace",
       "revision": 99,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-userspace r99).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-userspace r99).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-wifi-compat",
       "revision": 4,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-wifi-compat r4).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-wifi-compat r4).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "hao-runtime",
       "revision": 96,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (hao-runtime r96).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (hao-runtime r96).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-windowserver-filter",
       "revision": 10,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-windowserver-filter r10).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-windowserver-filter r10).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-bk-touch-stub",
       "revision": 2,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-bk-touch-stub r2).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-bk-touch-stub r2).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-skylight",
       "revision": 3,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-skylight r3).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-nonmetal-skylight r3).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-quartzcore",
       "revision": 2,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-quartzcore r2).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-nonmetal-quartzcore r2).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-corespotlight-compat",
       "revision": 9,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-corespotlight-compat r9).",
-      "decided": "2026-12-31"
-    },
-    {
-      "profile": "mbp81-26B131",
-      "recipe": "opencore-mbp81",
-      "revision": 1,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (opencore-mbp81 r1).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-corespotlight-compat r9).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-accel-fix",
       "revision": 4,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-accel-fix r4).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-nonmetal-accel-fix r4).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "hao-opencore",
       "revision": 88,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (hao-opencore r88).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (hao-opencore r88).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-user-template",
       "revision": 11,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-user-template r11).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-user-template r11).",
+      "decided": "2027-01-01"
     },
     {
       "profile": "mbp81-26B131",
       "recipe": "golden-gate-nonmetal-menubar",
       "revision": 3,
-      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro8,1 Sandy Bridge HD 3000 non-Metal support with known issues documented in README.md (golden-gate-nonmetal-menubar r3).",
-      "decided": "2026-12-31"
+      "reason": "owner 2027-01-01: approved for v0.1.0-beta.3 extended preview; verified boot on physical MacBookPro8,1 Sandy Bridge HD 3000 non-Metal, Wi-Fi untested due to no Airport card in test unit (golden-gate-nonmetal-menubar r3).",
+      "decided": "2027-01-01"
     }
   ]
 }

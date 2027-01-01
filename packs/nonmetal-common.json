@@ -11,7 +11,8 @@
  ],
  "phase": "installer",
  "proven_on": [
-  "MacBookPro8,2"
+  "MacBookPro8,2",
+  "MacBookPro8,1"
  ],
  "layer": "platform",
  "kind": "gpu",
