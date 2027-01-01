@@ -77,7 +77,7 @@ Undeclared: opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, 
 | metal-metalold | r4 | unfinished | oclp-hook | yes | - | metalold_22d68 dd1ad676 MetalOld.dylib |
 | metalold-selectors | r10 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131, golden-gate | metalold_selectors b246e614 metalold-selectors-20261231-c65ee83321e8 (hao-patcher 789a8c7d) |
 | opencore-generic | r6 | experiment | post | undeclared | generic | qemu_reference_efi 57e3f1c3 qemu-reference-efi-20261117; oclp_source ff509df0 oclp-source.tar |
-| opencore-mbp111 | r1 | product | post | undeclared | mbp111-26B131 | - |
+| opencore-mbp111 | r2 | product | post | undeclared | mbp111-26B131 | - |
 | opencore-mbp161 | r3 | product | post | undeclared | mbp161-26B131 | oclp_source ff509df0 oclp-source.tar |
 | opencore-mbp81 | r1 | product | post | undeclared | mbp81-26B131 | - |
 | opencore-mbp82 | r4 | product | post | undeclared | mbp82-26B131 | - |

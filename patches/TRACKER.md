@@ -72,7 +72,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | metal-metalold | r4 | oclp-hook | unfinished |  |  |  |  |  | **needs** | r4 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | metalold-selectors | r10 | oclp-hook | product |  | x | x |  |  | ok | r10 2026-11-18 Row metalold_selectors hashes and publishes only libmetalold-selectors.dylib (`# hash: release- |
 | opencore-generic | r6 | post | experiment |  |  |  |  |  | **needs** | r6 2026-11-18 Test only: hao-opencore knows the generic config from the generic target's `platform_data` (`ope |
-| opencore-mbp111 | r1 | post | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial MacBookPro11,1 OpenCore early-kext recipe for 26B131. |
+| opencore-mbp111 | r2 | post | product |  |  |  |  |  | **needs** | r2 2026-12-31 Inject `CryptexFixup.kext` and `-crypt_force_avx -no_compat_check` so APFS grafts modified Golde |
 | opencore-mbp161 | r3 | post | product |  |  |  |  |  | ok | r3 2026-12-29 Default `HAO_GPU_MODE` to `auto` (dynamic Automatic Graphics Switching with `AppleMuxControl2` a |
 | opencore-mbp81 | r1 | post | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial MacBookPro8,1 Sandy Bridge HD 3000 OpenCore recipe for 26B131. |
 | opencore-mbp82 | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-19 Sync Dual-Link iGPU demux, NonMetalAccelFix v1.0.14 staging, and CVM 32023 routing for USB insta |

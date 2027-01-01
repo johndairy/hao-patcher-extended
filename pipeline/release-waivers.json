@@ -248,7 +248,7 @@
     {
       "profile": "mbp111-26B131",
       "recipe": "opencore-mbp111",
-      "revision": 1,
+      "revision": 2,
       "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; experimental MacBookPro11,1 Haswell Metal 3802 bringup (opencore-mbp111 r1).",
       "decided": "2026-12-31"
     },
