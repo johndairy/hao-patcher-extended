@@ -7,15 +7,34 @@
 	<key>ProgramArguments</key>
 	<array>
 		<string>/usr/local/lib/hao/python/bin/python3</string>
+		<string>-I</string>
 		<string>-B</string>
 		<string>-c</string>
 		<string>import ctypes, plistlib, re, subprocess, tempfile
 from pathlib import Path
 
 MODELS = {
+    "MacBook5,1": "MacBook (13-inch, Aluminum, Late 2008)",
+    "MacBook6,1": "MacBook (13-inch, Late 2009)",
+    "MacBook7,1": "MacBook (13-inch, Mid 2010)",
+    "MacBook8,1": "MacBook (Retina, 12-inch, Early 2015)",
+    "MacBook9,1": "MacBook (Retina, 12-inch, Early 2016)",
+    "MacBook10,1": "MacBook (Retina, 12-inch, 2017)",
+    "MacBookAir1,1": "MacBook Air (Early 2008)",
+    "MacBookAir3,1": "MacBook Air (11-inch, Late 2010)",
+    "MacBookAir3,2": "MacBook Air (13-inch, Late 2010)",
+    "MacBookAir4,1": "MacBook Air (11-inch, Mid 2011)",
+    "MacBookAir4,2": "MacBook Air (13-inch, Mid 2011)",
+    "MacBookAir5,1": "MacBook Air (11-inch, Mid 2012)",
+    "MacBookAir5,2": "MacBook Air (13-inch, Mid 2012)",
+    "MacBookAir7,1": "MacBook Air (11-inch, Early 2015)",
+    "MacBookAir8,1": "MacBook Air (Retina, 13-inch, 2018)",
+    "MacBookAir8,2": "MacBook Air (Retina, 13-inch, 2019)",
+    "MacBookAir9,1": "MacBook Air (Retina, 13-inch, 2020)",
+    "MacBookPro4,1": "MacBook Pro (Early 2008)",
     "MacBookPro5,1": "MacBook Pro (15-inch, Late 2008)",
-    "MacBookPro5,2": "MacBook Pro (17-inch, Mid 2009)",
     "MacBookPro5,3": "MacBook Pro (15-inch, Mid 2009)",
+    "MacBookPro5,4": "MacBook Pro (15-inch, Mid 2009)",
     "MacBookPro5,5": "MacBook Pro (13-inch, Mid 2009)",
     "MacBookPro6,1": "MacBook Pro (17-inch, Mid 2010)",
     "MacBookPro6,2": "MacBook Pro (15-inch, Mid 2010)",
@@ -36,26 +55,62 @@ MODELS = {
     "MacBookPro16,2": "MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)",
     "MacBookPro16,3": "MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)",
     "MacBookPro16,4": "MacBook Pro (16-inch, 2019)",
-    "MacBookAir4,1": "MacBook Air (11-inch, Mid 2011)",
-    "MacBookAir4,2": "MacBook Air (13-inch, Mid 2011)",
-    "MacBookAir5,1": "MacBook Air (11-inch, Mid 2012)",
-    "MacBookAir5,2": "MacBook Air (13-inch, Mid 2012)",
-    "MacBookAir7,1": "MacBook Air (11-inch, Early 2015)",
-    "MacBookAir8,1": "MacBook Air (Retina, 13-inch, 2018)",
-    "MacBookAir8,2": "MacBook Air (Retina, 13-inch, 2019)",
-    "MacBookAir9,1": "MacBook Air (Retina, 13-inch, 2020)",
-    "MacBook8,1": "MacBook (Retina, 12-inch, Early 2015)",
-    "MacBook9,1": "MacBook (Retina, 12-inch, Early 2016)",
-    "MacBook10,1": "MacBook (Retina, 12-inch, 2017)",
+    "iMac8,1": "iMac (Early 2008)",
+    "iMac9,1": "iMac (Early 2009)",
+    "iMac10,1": "iMac (Late 2009)",
+    "iMac11,1": "iMac (27-inch, Late 2009)",
+    "iMac11,2": "iMac (21.5-inch, Mid 2010)",
+    "iMac11,3": "iMac (27-inch, Mid 2010)",
+    "iMac12,1": "iMac (21.5-inch, Mid 2011)",
+    "iMac12,2": "iMac (27-inch, Mid 2011)",
+    "iMac13,1": "iMac (21.5-inch, Late 2012)",
+    "iMac13,2": "iMac (27-inch, Late 2012)",
+    "iMac13,3": "iMac (21.5-inch, Early 2013)",
+    "iMac14,1": "iMac (21.5-inch, Late 2013)",
+    "iMac14,2": "iMac (27-inch, Late 2013)",
+    "iMac14,3": "iMac (21.5-inch, Late 2013)",
+    "iMac14,4": "iMac (21.5-inch, Mid 2014)",
+    "iMac16,1": "iMac (21.5-inch, Late 2015)",
+    "iMac16,2": "iMac (Retina 4K, 21.5-inch, Late 2015)",
+    "iMac17,1": "iMac (Retina 5K, 27-inch, Late 2015)",
+    "iMac18,1": "iMac (21.5-inch, 2017)",
+    "iMac18,2": "iMac (Retina 4K, 21.5-inch, 2017)",
+    "iMac18,3": "iMac (Retina 5K, 27-inch, 2017)",
+    "iMac19,1": "iMac (Retina 5K, 27-inch, 2019)",
+    "iMac19,2": "iMac (Retina 4K, 21.5-inch, 2019)",
+    "iMac20,1": "iMac (Retina 5K, 27-inch, 2020)",
+    "iMac20,2": "iMac (Retina 5K, 27-inch, 2020)",
+    "iMacPro1,1": "iMac Pro (2017)",
+    "Macmini3,1": "Mac mini (2009)",
+    "Macmini4,1": "Mac mini (Mid 2010)",
+    "Macmini5,1": "Mac mini (Mid 2011)",
+    "Macmini5,2": "Mac mini (Mid 2011)",
+    "Macmini5,3": "Mac mini (Mid 2011)",
+    "Macmini6,1": "Mac mini (Late 2012)",
+    "Macmini6,2": "Mac mini (Late 2012)",
+    "Macmini7,1": "Mac mini (Late 2014)",
+    "Macmini8,1": "Mac mini (2018)",
+    "MacPro3,1": "Mac Pro (Early 2008)",
+    "MacPro4,1": "Mac Pro (Early 2009)",
+    "MacPro6,1": "Mac Pro (Late 2013)",
+    "MacPro7,1": "Mac Pro (2019)",
 }
+
+SIM_PLIST = Path("/System/Library/PrivateFrameworks/ServerInformation.framework/Versions/A/Resources/en.lproj/SIMachineAttributes.plist")
 
 def sysctl_s(k):
     r = subprocess.run(["/usr/sbin/sysctl", "-n", k], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else ""
 
-def resolve_name(m, cpu):
+def resolve_name(m, cpu, sim_path=SIM_PLIST):
     if m in MODELS:
         return MODELS[m]
+    if m == "MacBook5,2":
+        return "MacBook (13-inch, " + ("Mid 2009" if "P7450" in cpu else "Early 2009") + ")"
+    if m == "MacBookAir2,1":
+        return "MacBook Air (" + ("Mid 2009" if any(t in cpu for t in ("SL9400", "SL9600")) else "Late 2008") + ")"
+    if m == "MacBookPro5,2":
+        return "MacBook Pro (17-inch, " + ("Early 2009" if any(t in cpu for t in ("T9550", "T9800")) else "Mid 2009") + ")"
     if m == "MacBookPro8,1":
         return "MacBook Pro (13-inch, " + ("Late 2011" if any(t in cpu for t in ("2435M", "2640M")) else "Early 2011") + ")"
     if m == "MacBookPro8,2":
@@ -79,15 +134,39 @@ def resolve_name(m, cpu):
         return f"MacBook Air ({sz}, " + ("Early 2014" if "4260U" in cpu else "Mid 2013") + ")"
     if m == "MacBookAir7,2":
         return "MacBook Air (13-inch, " + ("2017" if "5350U" in cpu else "Early 2015") + ")"
+    if m == "iMac15,1":
+        return "iMac (Retina 5K, 27-inch, " + ("Mid 2015" if "4590" in cpu else "Late 2014") + ")"
+    if m == "MacPro5,1":
+        return "Mac Pro (" + ("Mid 2012" if any(t in cpu for t in ("W3565", "E5645", "X5675")) else "Mid 2010") + ")"
+    if sim_path and Path(sim_path).is_file():
+        try:
+            sim = plistlib.loads(Path(sim_path).read_bytes())
+            ent = sim.get(m) or {}
+            if ent.get("architecture") == "x86_64":
+                loc = ent.get("_LOCALIZABLE_") or {}
+                fam = (loc.get("model") or "").strip()
+                mm = (loc.get("marketingModel") or "").strip()
+                parens = re.findall(r"\(([^()]+)\)", mm)
+                if fam and parens:
+                    return f"{fam} ({parens[-1].strip()})"
+        except Exception:
+            pass
     return None
 
 def main():
-    mkt = resolve_name(sysctl_s("hw.model"), sysctl_s("machdep.cpu.brand_string"))
+    io_pl = plistlib.loads(subprocess.check_output(["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice", "-a"]))
+    root_d = io_pl[0] if io_pl else {}
+    io_model = root_d.get("model", "")
+    if isinstance(io_model, (bytes, bytearray)):
+        io_model = io_model.split(b"\x00", 1)[0].decode("utf-8", "ignore")
+    io_model = str(io_model).strip()
+    hw_m = sysctl_s("hw.model")
+    model = io_model if (not hw_m or hw_m.startswith("VMM")) and io_model else (hw_m or io_model)
+    mkt = resolve_name(model, sysctl_s("machdep.cpu.brand_string"))
     if not mkt:
         return
-    io_pl = plistlib.loads(subprocess.check_output(["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice", "-a"]))
-    serial = (io_pl[0] if io_pl else {}).get("IOPlatformSerialNumber", "")
-    if isinstance(serial, bytes):
+    serial = root_d.get("IOPlatformSerialNumber", "")
+    if isinstance(serial, (bytes, bytearray)):
         serial = serial.split(b"\x00", 1)[0].decode("utf-8", "ignore")
     serial = str(serial).strip()
     codes = []
@@ -96,32 +175,38 @@ def main():
         asi = ctypes.CDLL("/System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo")
         cf.CFStringGetCString.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long, ctypes.c_uint32]
         cf.CFStringGetCString.restype = ctypes.c_bool
+        cf.CFRelease.argtypes = [ctypes.c_void_p]
         asi.ASI_CopyMachineConfigurationCode.restype = ctypes.c_void_p
         ptr = asi.ASI_CopyMachineConfigurationCode()
         buf = ctypes.create_string_buffer(64)
-        if ptr and cf.CFStringGetCString(ctypes.c_void_p(ptr), buf, 64, 0x08000100):
-            c = buf.value.decode("utf-8", "ignore").strip()
-            if c:
-                codes.append(c)
+        if ptr:
+            if cf.CFStringGetCString(ctypes.c_void_p(ptr), buf, 64, 0x08000100):
+                c = buf.value.decode("utf-8", "ignore").strip()
+                if c:
+                    codes.append(c)
+            cf.CFRelease(ctypes.c_void_p(ptr))
     except Exception:
         pass
     if len(serial) &gt;= 12 and serial[-4:] not in codes:
         codes.append(serial[-4:])
     elif len(serial) == 11 and serial[-3:] not in codes:
         codes.append(serial[-3:])
+    elif len(serial) &gt;= 4 and not codes:
+        codes.append(serial[-4:])
     if not serial or not codes:
         return
     locales = ["en-US_US", "en_US", "en-US", "en"]
     al = subprocess.run(["/usr/bin/defaults", "read", "-g", "AppleLocale"], capture_output=True, text=True)
     if al.returncode == 0 and al.stdout.strip():
-        loc = al.stdout.strip()
-        if loc not in locales:
-            locales.insert(0, loc)
-        if "_" in loc:
-            lg, rg = loc.split("_", 1)
-            hy = f"{lg}-{rg}_{rg}"
-            if hy not in locales:
-                locales.insert(0, hy)
+        raw_loc = al.stdout.strip().split("@", 1)[0]
+        for cand in (al.stdout.strip(), raw_loc, raw_loc.replace("_", "-")):
+            if cand and cand not in locales:
+                locales.insert(0, cand)
+        if "_" in raw_loc:
+            lg, rg = raw_loc.split("_", 1)
+            for cand in (f"{lg}-{rg}_{rg}", lg):
+                if cand and cand not in locales:
+                    locales.insert(0, cand)
     cur = {}
     exp = subprocess.run(["/usr/bin/defaults", "export", "com.apple.SystemProfiler", "-"], capture_output=True)
     if exp.returncode == 0 and exp.stdout:
@@ -129,6 +214,8 @@ def main():
             cur = plistlib.loads(exp.stdout)
         except Exception:
             cur = {}
+    if not isinstance(cur, dict):
+        cur = {}
     cn, mn = dict(cur.get("CPU Names") or {}), dict(cur.get("ModelNames") or {})
     needed = not (cur.get("cachedSerial") == serial)
     for cc in codes:
@@ -145,51 +232,12 @@ def main():
         tf.write(plistlib.dumps(cur, fmt=plistlib.FMT_BINARY))
     try:
         subprocess.run(["/usr/bin/defaults", "import", "com.apple.SystemProfiler", str(tp)], check=True)
-        subprocess.run(["/usr/bin/killall", "System Information", "AboutExtension"], capture_output=True)
+        subprocess.run(["/usr/bin/killall", "System Information", "AboutExtension", "AboutSettingsIntents"], capture_output=True)
     finally:
         tp.unlink(missing_ok=True)
 
 if __name__ == "__main__":
     main()
-def _hao_fix_wallpaper_index():
-    for idx_p in (
-        Path.home() / "Library/Application Support/com.apple.wallpaper/Store/Index.plist",
-    ):
-        if not idx_p.is_file():
-            continue
-        try:
-            pl = plistlib.loads(idx_p.read_bytes())
-        except Exception:
-            continue
-        changed = False
-
-        def _walk(node):
-            nonlocal changed
-            if isinstance(node, dict):
-                for k, v in list(node.items()):
-                    if k == "EncodedOptionValues" and isinstance(v, (bytes, bytearray)) and len(v) == 0:
-                        node[k] = "$null"
-                        changed = True
-                    else:
-                        _walk(v)
-            elif isinstance(node, list):
-                for item in node:
-                    _walk(item)
-
-        _walk(pl)
-        if changed:
-            tmp_p = idx_p.with_suffix(".plist.hao-tmp")
-            tmp_p.write_bytes(plistlib.dumps(pl, fmt=plistlib.FMT_BINARY))
-            tmp_p.replace(idx_p)
-            subprocess.run(["/usr/bin/killall", "WallpaperAgent"], check=False, capture_output=True)
-
-_hao_fix_wallpaper_index()
-
-def _hao_seed_user_lockscreen_defaults():
-    for _k in ("_NSSolariumEnabled", "NSSolariumEnabled", "SolariumEnabled"):
-        subprocess.run(["/usr/bin/defaults", "write", "com.apple.loginwindow", _k, "-bool", "false"], check=False, capture_output=True)
-
-_hao_seed_user_lockscreen_defaults()
 </string>
 	</array>
 	<key>RunAtLoad</key>

@@ -39,3 +39,4 @@ dev-diagnostics
 dev-keepawake
 dev-session
 hao-command                       # the hao command on the Mac: bundled CPython + tools/hao under /usr/local/lib/hao, /usr/local/bin/hao
+golden-gate-about-mac-model

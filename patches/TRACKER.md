@@ -15,6 +15,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | dev-diagnostics | r11 | post | dev |  |  |  |  |  | **needs** | r11 2026-11-22 hao_crash=1 left out: with it a dev image's first boot stalls before sandboxd (QEMU, ab855d51;  |
 | dev-keepawake | r3 | post | dev |  |  |  |  |  | **needs** | r3 2026-11-17 Declares its scope (`requires`, docs/requires.md): power settings and a launchd job: no build or |
 | dev-session | r2 | post | dev |  |  |  |  |  | **needs** | r2 2026-11-18 The test account's Setup Assistant record is complete, so the per-user Setup Assistant does not  |
+| golden-gate-about-mac-model | r1 | post | product |  | x |  |  |  | ok | r1 2026-12-31 Promote and expand `local.hao.about-mac-model.plist` from `golden-gate-mbp161-desktop-defaults`  |
 | golden-gate-appstore-slices | r6 | post | diagnostic |  |  | x |  |  | **needs** | r6 2026-11-17 Every path in apply.sh is quoted: an install runs recipe scripts from the installer volume, whos |
 | golden-gate-av1-encoder-x86 | r5 | oclp-hook | product |  | x |  |  |  | ok (r4) | r5 2026-11-19 Validated r4 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-bk-touch-stub | r2 | oclp-hook | product |  |  |  |  |  | **needs** | r2 2026-12-06 Chain `/usr/lib/libbk_touch_stub.dylib` onto `/usr/lib/windowserver_filter.dylib` instead of `/u |
@@ -30,7 +31,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-launchd-warm | r7 | oclp-hook | product |  | x |  |  |  | ok (r6) | r7 2026-11-22 Validated r6 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-live-text-service | r8 | post | product |  | x |  |  |  | ok (r7) | r8 2026-11-19 Validated r7 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-live-text-shared | r16 | oclp-hook | product |  | x |  |  |  | **needs** | r16 2026-12-31 Rebuild `live_text_framework` with Haswell Iris / HD 4xxx-5000 device matching in `libLiveTextL |
-| golden-gate-mbp161-desktop-defaults | r5 | post | product |  |  |  |  |  | ok | r5 2026-12-29 Default `HAO_GPU_MODE` to `auto` (`GPUSwitch = 2` Automatic Graphics Switching) while supporting |
+| golden-gate-mbp161-desktop-defaults | r6 | post | product |  |  |  |  |  | ok | r6 2026-12-31 Split universal `com.apple.SystemProfiler` model-year resolver out into `golden-gate-about-mac-m |
 | golden-gate-mbp161-drivers | r2 | oclp-hook | product |  |  |  |  |  | ok | r2 2026-12-28 Add 27 missing Tahoe 25G342 `/System/Library/Audio/Tunings/` files (`DeviceDSPDatabase.plist`, ` |
 | golden-gate-mbp161-runtime-fixes | r3 | oclp-hook | product |  |  |  |  |  | ok | r3 2026-12-28 `mbp161_amd_mtl_shim`: sanitize discrete `MTLLoadActionDontCare` color passes against recycled G |
 | golden-gate-mbp82-gpuswitch | r2 | post | experiment |  |  |  |  |  | **needs** | r2 2026-12-12 Mark experiment (excluded from default mbp82-26B131 product set) so pmset gpuswitch does not rac |

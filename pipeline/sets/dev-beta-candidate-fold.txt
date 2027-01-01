@@ -36,3 +36,4 @@ golden-gate-unsupported-daemons   # Apple services this hardware cannot run (App
 golden-gate-appstore-slices
 dev-access                        # dev only: root SSH with the bench host's key, so a test boot can be checked unattended
 hao-command                       # the hao command on the Mac: bundled CPython + tools/hao under /usr/local/lib/hao, /usr/local/bin/hao
+golden-gate-about-mac-model

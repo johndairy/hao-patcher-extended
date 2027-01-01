@@ -71,3 +71,4 @@ dev-diagnostics                    # dev only: hao-runtime measurement boot-args
 dev-keepawake                      # dev only: never sleeps, from the first boot on (system LaunchDaemons: caffeinate, power settings)
 dev-session                        # dev only: the test account logged in with no lock screen or password prompts, GUI helper pre-granted (owner 2026-11-18)
 hao-command                        # the hao command on the Mac (bundled CPython + tools/hao): last, as in every set
+golden-gate-about-mac-model # Intel Macs: populate com.apple.SystemProfiler size and year subtitle at login

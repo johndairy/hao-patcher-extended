@@ -23,3 +23,4 @@ golden-gate-deep-sleep-off
 golden-gate-nonmetal-menubar
 golden-gate-unsupported-daemons
 hao-command
+golden-gate-about-mac-model

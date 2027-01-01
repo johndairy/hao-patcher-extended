@@ -37,3 +37,4 @@ dev-capture
 dev-keepawake
 dev-session
 hao-command
+golden-gate-about-mac-model

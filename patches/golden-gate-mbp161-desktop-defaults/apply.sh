@@ -37,7 +37,7 @@ for DIR in \
     fi
 done
 install_root_644 "$SRC/local.hao.mbp161-gpuswitch.plist" "$D/Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist"
-install_root_644 "$SRC/local.hao.about-mac-model.plist" "$D/Library/LaunchAgents/local.hao.about-mac-model.plist"
+install_root_644 "$SRC/local.hao.mbp161-user-defaults.plist" "$D/Library/LaunchAgents/local.hao.mbp161-user-defaults.plist"
 install_root_644 "$SRC/LoginUIKit.plist" "$D/Library/Preferences/FeatureFlags/Domain/LoginUIKit.plist"
 for F in \
     "$D/Library/Preferences/com.apple.loginwindow.plist" \

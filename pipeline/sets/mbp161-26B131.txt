@@ -20,3 +20,4 @@ golden-gate-deep-sleep-off
 golden-gate-mbp161-desktop-defaults
 golden-gate-unsupported-daemons
 hao-command
+golden-gate-about-mac-model

@@ -1,5 +1,5 @@
 {
- "revision": 5,
+ "revision": 6,
  "pack": "mbp161",
  "stage": "post",
  "inputs": [],
@@ -14,10 +14,10 @@
    }
   },
   {
-   "path": "Library/LaunchAgents/local.hao.about-mac-model.plist",
+   "path": "Library/LaunchAgents/local.hao.mbp161-user-defaults.plist",
    "origin": {
     "kind": "hao",
-    "note": "launchd agent (root 644, Data volume): populates com.apple.SystemProfiler model subtitle (16-inch, 2019), seeds user loginwindow _NSSolariumEnabled=false, and repairs 0-byte EncodedOptionValues in com.apple.wallpaper/Store/Index.plist"
+    "note": "launchd agent (root 644, Data volume): seeds user loginwindow _NSSolariumEnabled=false and repairs 0-byte EncodedOptionValues in com.apple.wallpaper/Store/Index.plist on MacBookPro16,1"
    }
   },
   {

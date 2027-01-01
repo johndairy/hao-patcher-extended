@@ -31,3 +31,4 @@ golden-gate-vfs-fat-mounts
 golden-gate-deep-sleep-off
 golden-gate-unsupported-daemons
 hao-command
+golden-gate-about-mac-model

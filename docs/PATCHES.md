@@ -9,7 +9,7 @@ A file made on the target lists what it is made *after* there. A *seed* file is 
 changes after install (`"content": "seed"` with a `"reason"`): `hao verify` checks it is there with its
 attributes, not its bytes.
 
-75 of 81 patches declare their files so far.
+76 of 82 patches declare their files so far.
 
 ## darwin27-kernel
 
@@ -99,6 +99,12 @@ Revision r2, status dev. [Recipe](../patches/dev-session/README.md)
 - `Library/LaunchDaemons/dev.hao.session.plist`: whole file from hao. Data volume; runs dev-session at every boot (idempotent); root:wheel 0644.
 - `private/var/db/hao-dev/session.conf`: whole file from hao (row dev_session_config). Data volume; the account name and the GUI helper's path and identifier (private input), root:wheel 0600.
 - `private/var/db/.AppleSetupDone`: whole file from hao. Data volume; empty marker, root:wheel 0644: the dev image skips Setup Assistant (the script makes the account).
+
+## golden-gate-about-mac-model
+
+Revision r1, status product. [Recipe](../patches/golden-gate-about-mac-model/README.md)
+
+- `Library/LaunchAgents/local.hao.about-mac-model.plist`: whole file from hao. Launchd agent (root:wheel 0644, Data volume): populates user com.apple.SystemProfiler (cachedSerial, CPU Names, and ModelNames) from hw.model, CPU brand, ASI_CopyMachineConfigurationCode(), and SIMachineAttributes.plist so About This Mac and System Settings display the model size and year subtitle across Intel Macs. Installed mode 0644, owner root:wheel.
 
 ## golden-gate-appstore-slices
 
@@ -264,10 +270,10 @@ Revision r16, status product. [Recipe](../patches/golden-gate-live-text-shared/R
 
 ## golden-gate-mbp161-desktop-defaults
 
-Revision r5, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defaults/README.md)
+Revision r6, status product. [Recipe](../patches/golden-gate-mbp161-desktop-defaults/README.md)
 
 - `Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist`: whole file from hao. Launchd daemon (root 644, Data volume): reads /Library/Preferences/com.apple.PowerManagement.plist GPUSwitch, enforces pmset -a gpuswitch without restarting WindowServer, and reinforces loginwindow/SecurityAgent _NSSolariumEnabled opt-outs.
-- `Library/LaunchAgents/local.hao.about-mac-model.plist`: whole file from hao. Launchd agent (root 644, Data volume): populates com.apple.SystemProfiler model subtitle (16-inch, 2019), seeds user loginwindow _NSSolariumEnabled=false, and repairs 0-byte EncodedOptionValues in com.apple.wallpaper/Store/Index.plist.
+- `Library/LaunchAgents/local.hao.mbp161-user-defaults.plist`: whole file from hao. Launchd agent (root 644, Data volume): seeds user loginwindow _NSSolariumEnabled=false and repairs 0-byte EncodedOptionValues in com.apple.wallpaper/Store/Index.plist on MacBookPro16,1.
 - `Library/Preferences/FeatureFlags/Domain/LoginUIKit.plist`: whole file from hao. FeatureFlags override (root 644, Data volume): disables LoginUIKit/Solarium on Data volume.
 - `Library/Preferences/com.apple.loginwindow.plist`: whole file from hao. Data volume; apply.sh seeds AppKit _NSSolariumEnabled=false and NSSolariumEnabled=false for loginwindow before first boot. Seed (macOS changes it after install): Loginwindow updates RecentUsers and console session state at boot and login.
 - `Library/Preferences/com.apple.SecurityAgent.plist`: whole file from hao. Data volume; apply.sh seeds AppKit _NSSolariumEnabled=false and NSSolariumEnabled=false for SecurityAgent (UID 92) so LUI2BigTimeTextField is selected on the Lock Screen. Seed (macOS changes it after install): SecurityAgent and defaults update pre-login preference state at boot.

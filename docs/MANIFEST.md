@@ -7,7 +7,7 @@ when it is stale. `patches.py manifest --record RUN` adds a build, `--laptop NAM
 
 ## 1. Installable
 
-81 patches: 73 installable, 6 undeclared (files not declared), 2 with a row missing.
+82 patches: 74 installable, 6 undeclared (files not declared), 2 with a row missing.
 
 Undeclared: opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, opencore-mbp82, opencore-mbp92.
 
@@ -20,6 +20,7 @@ Undeclared: opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, 
 | dev-diagnostics | r11 | dev | post | yes | dev-alpha-v0.1.0, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-metal27 | - |
 | dev-keepawake | r3 | dev | post | yes | dev-alpha-v0.1.0, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27 | - |
 | dev-session | r2 | dev | post | yes | dev-alpha-v0.1.0, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27 | dev_session_config 8786bcbc session.conf |
+| golden-gate-about-mac-model | r1 | product | post | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, generic, golden-gate-26B131, mbp111-26B131, mbp161-26B131, mbp81-26B131, mbp82-26B131 | - |
 | golden-gate-appstore-slices | r6 | diagnostic | post | yes | dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-metal27, golden-gate | appstore_slice_guard f61a65ee appstore-slices-20261114-5b3f353e7405 (hao-patcher 1ee6d4a8) |
 | golden-gate-av1-encoder-x86 | r5 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131 | - |
 | golden-gate-bk-touch-stub | r2 | product | oclp-hook | yes | mbp81-26B131, mbp82-26B131 | bk_touch_stub b96ce1bc libbk_touch_stub.dylib |
@@ -35,7 +36,7 @@ Undeclared: opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, 
 | golden-gate-launchd-warm | r7 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, generic, golden-gate-26B131, mbp111-26B131, mbp161-26B131, mbp81-26B131, mbp82-26B131 | - |
 | golden-gate-live-text-service | r8 | product | post | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131, mbp111-26B131 | - |
 | golden-gate-live-text-shared | r16 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, beta-v0.0.1, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-beta-v0.0.1, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, dev-ssh-alpha-v0.1.0-fold-catalog, dev-ssh-alpha-v0.1.0, dev-ssh-full-witness, golden-gate-26B131, mbp111-26B131 | live_text_framework 69b52022 framework (hao-patcher f479d6c7) |
-| golden-gate-mbp161-desktop-defaults | r5 | product | post | yes | mbp161-26B131 | - |
+| golden-gate-mbp161-desktop-defaults | r6 | product | post | yes | mbp161-26B131 | - |
 | golden-gate-mbp161-drivers | r2 | product | oclp-hook | yes | mbp161-26B131 | tahoe_mbp161_drivers f0b4c20b tahoe-mbp161-drivers-25G342 |
 | golden-gate-mbp161-runtime-fixes | r3 | product | oclp-hook | yes | mbp161-26B131 | mbp161_actuator_shim e60c32e5 m161_act.dylib; mbp161_mtlcompiler_service 058247d1 MTLCompilerService; mbp161_io80211_tahoe 52913b20 IO80211Tahoe.dylib; mbp161_io80211_compat 7bd80c4e IO80211; mbp161_igc_plugin 290620fb libMTLIGCCompilerPlugin.dylib; mbp161_amd_mtl_shim 7579f0cd libm161_amd_mtl.dylib |
 | golden-gate-mbp82-gpuswitch | r2 | experiment | post | yes | - | - |
@@ -129,6 +130,8 @@ Undeclared: opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, 
   - `Library/LaunchDaemons/dev.hao.session.plist`: from hao
   - `private/var/db/hao-dev/session.conf`: from hao (row dev_session_config)
   - `private/var/db/.AppleSetupDone`: from hao
+- **golden-gate-about-mac-model** r1
+  - `Library/LaunchAgents/local.hao.about-mac-model.plist`: from hao
 - **golden-gate-appstore-slices** r6
   - `usr/local/libexec/hao-slice-guard`: from hao (row appstore_slice_guard)
   - `Library/LaunchDaemons/org.hao.slice-guard.plist`: from hao
@@ -187,9 +190,9 @@ Undeclared: opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, 
   - `usr/lib/hao-live-text/libLiveTextPolicy.dylib`: from hao (row live_text_framework)
   - `usr/lib/hao-live-text/libhao_input_coherence.dylib`: from hao (row live_text_framework)
   - `usr/lib/hao-live-text/build.json`: from hao (row live_text_framework)
-- **golden-gate-mbp161-desktop-defaults** r5
+- **golden-gate-mbp161-desktop-defaults** r6
   - `Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist`: from hao
-  - `Library/LaunchAgents/local.hao.about-mac-model.plist`: from hao
+  - `Library/LaunchAgents/local.hao.mbp161-user-defaults.plist`: from hao
   - `Library/Preferences/FeatureFlags/Domain/LoginUIKit.plist`: from hao
   - `Library/Preferences/com.apple.loginwindow.plist`: from hao
   - `Library/Preferences/com.apple.SecurityAgent.plist`: from hao

@@ -10,7 +10,7 @@ PATCH = Path(__file__).resolve().parents[1]
 
 
 class DesktopDefaultsTest(unittest.TestCase):
-    def test_launchd_plists_and_inline_model_resolver(self):
+    def test_launchd_plists(self):
         gpu_pl = plistlib.loads((PATCH / "src/local.hao.mbp161-gpuswitch.plist").read_bytes())
         self.assertEqual(gpu_pl["Label"], "local.hao.mbp161-gpuswitch")
         cmd = gpu_pl["ProgramArguments"][2]
@@ -20,15 +20,12 @@ class DesktopDefaultsTest(unittest.TestCase):
         self.assertNotIn("WindowServer", cmd)
         self.assertIn("_NSSolariumEnabled", cmd)
 
-        abt_pl = plistlib.loads((PATCH / "src/local.hao.about-mac-model.plist").read_bytes())
-        self.assertEqual(abt_pl["Label"], "local.hao.about-mac-model")
-        code = abt_pl["ProgramArguments"][3]
+        usr_pl = plistlib.loads((PATCH / "src/local.hao.mbp161-user-defaults.plist").read_bytes())
+        self.assertEqual(usr_pl["Label"], "local.hao.mbp161-user-defaults")
+        code = usr_pl["ProgramArguments"][4]
         self.assertIn("_hao_fix_wallpaper_index", code)
         self.assertIn("_hao_seed_user_lockscreen_defaults", code)
-        head_code = code.split("if __name__ ==")[0]
-        ns = {}
-        exec(compile(head_code, "<about_mac_model>", "exec"), ns)
-        self.assertEqual(ns["resolve_name"]("MacBookPro16,1", "Intel(R) Core(TM) i9-9980HK"), "MacBook Pro (16-inch, 2019)")
+        self.assertNotIn("SystemProfiler", code)
 
     def test_apply_sh_stages_dgpu_and_igpu_modes(self):
         for mode, want_sw in (("auto", 2), ("", 2), ("dgpu", 1), ("igpu", 0)):
@@ -39,6 +36,7 @@ class DesktopDefaultsTest(unittest.TestCase):
                 if os.geteuid() != 0:
                     env["HAO_TEST_NONROOT"] = "1"
                 subprocess.run(["sh", str(PATCH / "apply.sh"), str(dat_d)], env=env, check=True)
+                self.assertTrue((dat_d / "Library/LaunchAgents/local.hao.mbp161-user-defaults.plist").is_file())
                 for rel in (
                     "Library/Preferences/com.apple.loginwindow.plist",
                     "Library/Preferences/com.apple.SecurityAgent.plist",

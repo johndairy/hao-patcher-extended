@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.hao.mbp161-user-defaults</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/lib/hao/python/bin/python3</string>
+		<string>-I</string>
+		<string>-B</string>
+		<string>-c</string>
+		<string>import plistlib, subprocess
+from pathlib import Path
+
+def _hao_fix_wallpaper_index():
+    for idx_p in (
+        Path.home() / "Library/Application Support/com.apple.wallpaper/Store/Index.plist",
+    ):
+        if not idx_p.is_file():
+            continue
+        try:
+            pl = plistlib.loads(idx_p.read_bytes())
+        except Exception:
+            continue
+        changed = False
+
+        def _walk(node):
+            nonlocal changed
+            if isinstance(node, dict):
+                for k, v in list(node.items()):
+                    if k == "EncodedOptionValues" and isinstance(v, (bytes, bytearray)) and len(v) == 0:
+                        node[k] = "$null"
+                        changed = True
+                    else:
+                        _walk(v)
+            elif isinstance(node, list):
+                for item in node:
+                    _walk(item)
+
+        _walk(pl)
+        if changed:
+            tmp_p = idx_p.with_suffix(".plist.hao-tmp")
+            tmp_p.write_bytes(plistlib.dumps(pl, fmt=plistlib.FMT_BINARY))
+            tmp_p.replace(idx_p)
+            subprocess.run(["/usr/bin/killall", "WallpaperAgent"], check=False, capture_output=True)
+
+def _hao_seed_user_lockscreen_defaults():
+    for _k in ("_NSSolariumEnabled", "NSSolariumEnabled", "SolariumEnabled"):
+        subprocess.run(["/usr/bin/defaults", "write", "com.apple.loginwindow", _k, "-bool", "false"], check=False, capture_output=True)
+
+if __name__ == "__main__":
+    _hao_fix_wallpaper_index()
+    _hao_seed_user_lockscreen_defaults()
+</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+</dict>
+</plist>

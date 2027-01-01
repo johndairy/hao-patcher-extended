@@ -5,7 +5,7 @@ Configures Data-volume power and About This Mac model-subtitle defaults for `Mac
 ## What it changes (Data volume)
 
 - `Library/LaunchDaemons/local.hao.mbp161-gpuswitch.plist` (root 644): runs `pmset -a gpuswitch 2` once on first boot so Automatic Graphics Switching stays active across battery and AC, preventing discrete-only `VectorKit` (`Maps.app`) compositor flicker while leaving `/private/var/db/.hao-mbp161-gpuswitch` so user changes persist.
-- `Library/LaunchAgents/local.hao.about-mac-model.plist` (root 644): populates `com.apple.SystemProfiler` (`cachedSerial`, `CPU Names`, and `ModelNames`) using `ASI_CopyMachineConfigurationCode()` and `hw.model` so **About This Mac** displays `16-inch, 2019` underneath `MacBook Pro`.
+- `Library/LaunchAgents/local.hao.mbp161-user-defaults.plist` (root 644): seeds user `com.apple.loginwindow` `_NSSolariumEnabled=false` and repairs 0-byte `EncodedOptionValues` in `com.apple.wallpaper/Store/Index.plist` (universal `com.apple.SystemProfiler` model-year population now lives in `golden-gate-about-mac-model` in `pack: base`).
 
 ## Verify
 
@@ -19,6 +19,7 @@ Validated on physical `MacBookPro16,1` (2026-12-28 clean USB build & install): V
 
 ## Revisions
 
+- r6 2026-12-31 Split universal `com.apple.SystemProfiler` model-year resolver out into `golden-gate-about-mac-model` (`pack: base`), keeping `MacBookPro16,1` lock-screen Solarium and wallpaper defaults in `local.hao.mbp161-user-defaults.plist`.
 - r5 2026-12-29 Default `HAO_GPU_MODE` to `auto` (`GPUSwitch = 2` Automatic Graphics Switching) while supporting `dgpu` (`1`) and `igpu` (`0`), and check `/private/var/db/.hao-mbp161-gpuswitch` so user changes persist across reboots.
 - r4 2026-12-26 Remove `WindowServer` `launchctl kickstart` and `_NSGlassEnabled` overrides from `local.hao.mbp161-gpuswitch.plist` and `apply.sh`.
 - r3 2026-12-26 Fix `PowerManagement.plist` path, restart `WindowServer` once on first-boot `dgpu` `IGAccelSurface` race, and seed `_NSSolariumEnabled` across `loginwindow` and `SecurityAgent`.

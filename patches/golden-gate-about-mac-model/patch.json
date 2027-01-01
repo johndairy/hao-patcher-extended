@@ -1,0 +1,40 @@
+{
+ "revision": 1,
+ "pack": "base",
+ "stage": "post",
+ "inputs": [],
+ "status": "product",
+ "validated": true,
+ "files": [
+  {
+   "path": "Library/LaunchAgents/local.hao.about-mac-model.plist",
+   "origin": {
+    "kind": "hao",
+    "note": "launchd agent (root:wheel 0644, Data volume): populates user com.apple.SystemProfiler (cachedSerial, CPU Names, and ModelNames) from hw.model, CPU brand, ASI_CopyMachineConfigurationCode(), and SIMachineAttributes.plist so About This Mac and System Settings display the model size and year subtitle across Intel Macs"
+   },
+   "install": {
+    "mode": "0644",
+    "owner": "root:wheel"
+   }
+  }
+ ],
+ "requires": {
+  "os": [
+   "26A428",
+   "26B131"
+  ],
+  "donor": "any",
+  "cpu": "any",
+  "gpu": "any",
+  "firmware": "any"
+ },
+ "proven_on": [
+  {
+   "model": "MacBookPro16,1",
+   "os": "26B131",
+   "donor": "25G342",
+   "revision": 1,
+   "evidence": "2026-12-28 MacBookPro16,1 boot on 26B131/25G342: local.hao.about-mac-model populates user com.apple.SystemProfiler via ASI_CopyMachineConfigurationCode() and About This Mac / System Settings display '16-inch, 2019'"
+  }
+ ]
+}
