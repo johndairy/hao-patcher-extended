@@ -587,6 +587,34 @@
       "revision": 14,
       "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; metal-compiler-compat r14 rebuilt with Haswell Metal 3802 support.",
       "decided": "2026-12-31"
+    },
+    {
+      "profile": "alpha-v0.1.0-fold",
+      "recipe": "golden-gate-metal-libraries",
+      "revision": 26,
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; golden-gate-metal-libraries r26 rebuilt with clean LLVM 15.0.7 and Haswell Metal 3802 support.",
+      "decided": "2026-12-31"
+    },
+    {
+      "profile": "alpha-v0.1.0",
+      "recipe": "golden-gate-metal-libraries",
+      "revision": 26,
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; golden-gate-metal-libraries r26 rebuilt with clean LLVM 15.0.7 and Haswell Metal 3802 support.",
+      "decided": "2026-12-31"
+    },
+    {
+      "profile": "beta-v0.0.1",
+      "recipe": "golden-gate-metal-libraries",
+      "revision": 26,
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; golden-gate-metal-libraries r26 rebuilt with clean LLVM 15.0.7 and Haswell Metal 3802 support.",
+      "decided": "2026-12-31"
+    },
+    {
+      "profile": "golden-gate-26B131",
+      "recipe": "golden-gate-metal-libraries",
+      "revision": 26,
+      "reason": "owner 2026-12-31: approved for v0.1.0-beta.3 extended preview; golden-gate-metal-libraries r26 rebuilt with clean LLVM 15.0.7 and Haswell Metal 3802 support.",
+      "decided": "2026-12-31"
     }
   ]
 }

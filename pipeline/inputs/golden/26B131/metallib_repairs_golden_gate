@@ -1,3 +1,3 @@
-# Repaired Golden Gate metallibs made by cache/metallib make (r56) from 26B131, including VectorKit, AlloyCommon, VFX and SceneKit (macOS and iOSSupport) (SOURCES names the System libraries they replace).
+# Repaired Golden Gate 26B131 metallibs made by cache/metallib make with metal-llvm-15.0.7-399957f4.
 # hash: without build.json  # build records and intermediates: a remake of the same payload matches
-c7d8d3aa9f120702be75d84d84bbfd96790c8140c020573ad232a1f5e2f0fab2 store/artifacts/metallib-repairs-llvm15-20261122
+92bd7b34a85a1505c66fd983f0846924f89f6992591b7af6fdc557685189f10e store/artifacts/metallib-repairs-llvm15-20261122

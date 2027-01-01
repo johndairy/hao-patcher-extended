@@ -37,7 +37,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | golden-gate-metal-argbuf | r12 | oclp-hook | product |  | x |  |  |  | ok | r12 2026-11-20 Row metal_argbuf from f60029d7: the wrapper reads constant pointers through the inline constant |
 | golden-gate-metal-framebuffer | r14 | oclp-hook | product |  | x | x |  |  | ok (r13) | r14 2026-11-19 Validated r13 on hardware (Validation). Nothing it installs changes. |
 | golden-gate-metal-gva | r2 | oclp-hook | product |  |  |  |  |  | **needs** | r2 2026-11-20 Current recipe format: kc-hook.sh, pack metal-3802-extras (opt-in), 26B131 requires; overlaps no |
-| golden-gate-metal-libraries | r25 | oclp-hook | product |  | x | x |  |  | ok (r24) | r25 2026-11-22 Validated r24 on hardware (Validation). Nothing it installs changes. |
+| golden-gate-metal-libraries | r26 | oclp-hook | product |  | x | x |  |  | **needs** | r26 2026-12-31 Pin 26B131 metallib repairs rebuilt with universal LLVM 15.0.7 (`399957f4`). |
 | golden-gate-metal-libraries-hsw | r1 | oclp-hook | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial `intel-hsw` variant of `golden-gate-metal-libraries` targeting Haswell 12.5 `iCBE.dylib` |
 | golden-gate-metal27 | r6 | oclp-hook | dev |  |  |  |  |  | **needs** | r6 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | golden-gate-mobile-assets | r3 | post | product | caches |  |  |  |  | **needs** | r3 2026-11-19 Pack os-extras: dev profiles name it, release profiles leave it out (Apple-derived; returns when |
