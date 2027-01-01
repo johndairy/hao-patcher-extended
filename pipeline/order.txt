@@ -41,6 +41,7 @@ golden-gate-metal27                # dev only: 27.2.1's own Metal for every proc
 golden-gate-native-identities      # Apple originals of the native programs the image re-signed ad hoc + /usr/lib/hao/native-identities, for golden-gate-userspace's code identity carrier. Last oclp-hook: after every recipe that re-signs
 opencore-mbp92                     # MacBookPro9,2 early Tahoe display/Ethernet kexts in OpenCore's Kernel.Add (none on recorded builds); split out of hao-opencore, right before it (the model's config first; with no kext to add the config is the same)
 opencore-mbp82                     # MacBookPro8,2 early display/network kexts plus Darwin 27.2 sub-4GB DMA and IOHIDFamily topcase patches; right before hao-opencore
+opencore-mbp81                     # MacBookPro8,1 Sandy Bridge HD 3000 early kexts and Darwin 27 <4GB DMA / USB topcase patches
 golden-gate-nonmetal-accel-fix     # non-Metal: NonMetalAccelFix.kext (Lilu plugin) for Darwin 27 IOSurface/IOAcceleratorFamily2 ABI; right before hao-opencore
 opencore-generic                   # generic model (VMs, non-Apple PCs): SMBIOS iMac20,1, VirtualSMC, the QEMU reference's firmware quirks; right before hao-opencore
 opencore-mbp161                    # MacBookPro16,1: CryptexFixup + AMFIPass + -crypt_force_avx with T2 AppleVTD kept on; right before hao-opencore

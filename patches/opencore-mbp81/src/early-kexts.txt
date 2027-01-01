@@ -1,0 +1,4 @@
+# MacBookPro8,1 early Sandy Bridge HD 3000 display and BCM57765 wired-network roots.
+com.apple.driver.AppleIntelSNBGraphicsFB
+com.apple.driver.AppleIntelHD3000Graphics
+com.apple.iokit.AppleBCM5701Ethernet

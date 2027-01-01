@@ -74,6 +74,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | opencore-generic | r6 | post | experiment |  |  |  |  |  | **needs** | r6 2026-11-18 Test only: hao-opencore knows the generic config from the generic target's `platform_data` (`ope |
 | opencore-mbp111 | r1 | post | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial MacBookPro11,1 OpenCore early-kext recipe for 26B131. |
 | opencore-mbp161 | r3 | post | product |  |  |  |  |  | ok | r3 2026-12-29 Default `HAO_GPU_MODE` to `auto` (dynamic Automatic Graphics Switching with `AppleMuxControl2` a |
+| opencore-mbp81 | r1 | post | product |  |  |  |  |  | **needs** | r1 2026-12-31 Initial MacBookPro8,1 Sandy Bridge HD 3000 OpenCore recipe for 26B131. |
 | opencore-mbp82 | r4 | post | product |  |  |  |  |  | **needs** | r4 2026-12-19 Sync Dual-Link iGPU demux, NonMetalAccelFix v1.0.14 staging, and CVM 32023 routing for USB insta |
 | opencore-mbp92 | r6 | post | product |  | x | x |  |  | ok (r5) | r6 2026-11-19 Validated r5 on hardware (Validation). Nothing it installs changes. |
 | rec-audio | r5 | recovery | product |  |  |  | x |  | **needs** | r5 2026-11-17 Every path in apply.sh is quoted: an install runs recipe scripts from the installer volume, whos |

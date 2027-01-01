@@ -817,6 +817,15 @@
     "libmetal-framebuffer.dylib"
    ],
    "reason": "libmetal-framebuffer.dylib compiled from patches/golden-gate-metal-framebuffer/build/src by tools/metal-framebuffer-dylib/make; build.json is left out"
+  },
+  "oclp_hardware_mbp81": {
+   "class": "made-on-mac",
+   "producer": "tools/oclp-hardware (--profile profiles/mbp81.json)",
+   "inputs": [
+    "psp_2.0.5",
+    "oclp_source"
+   ],
+   "reason": "OCLP's legacy hardware overlay for MacBookPro8,1: Sandy Bridge HD 3000 OpenGL, Broadcom wireless and audio binaries from PatcherSupportPkg"
   }
  }
 }

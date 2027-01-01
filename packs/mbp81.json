@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "description": "MacBookPro8,1 model files: Sandy Bridge HD 3000 OpenCore EFI kernel patches and early kexts.",
+ "detect": {
+  "board_ids": [
+   "Mac-94245B3640C91C81"
+  ]
+ },
+ "oclp_patchsets": [],
+ "phase": "installer",
+ "proven_on": [],
+ "layer": "platform",
+ "kind": "model",
+ "platform": "apple-intel"
+}

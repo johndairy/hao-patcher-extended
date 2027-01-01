@@ -9,7 +9,7 @@ A file made on the target lists what it is made *after* there. A *seed* file is 
 changes after install (`"content": "seed"` with a `"reason"`): `hao verify` checks it is there with its
 attributes, not its bytes.
 
-75 of 80 patches declare their files so far.
+75 of 81 patches declare their files so far.
 
 ## darwin27-kernel
 
@@ -933,4 +933,4 @@ Revision r5, status product. [Recipe](../patches/rec-wifi-autojoin/README.md)
 
 ## Not declared yet
 
-opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp82, opencore-mbp92
+opencore-generic, opencore-mbp111, opencore-mbp161, opencore-mbp81, opencore-mbp82, opencore-mbp92
