@@ -95,8 +95,15 @@ def choose(c, key, question, choices, default=1):
 
 
 def proven_models(release):
-    """The models a release is proven on (release.json "proven_models"), else those of this checkout's targets whose
-    packs are all proven on them."""
+    """The models a release is proven on (cut profiles' proven_models when "profiles" is present, else top-level
+    "proven_models"), else those of this checkout's targets whose packs are all proven on them."""
+    if release and isinstance(release.get('profiles'), dict) and release['profiles']:
+        from_profiles = list(dict.fromkeys(
+            m for prof in release['profiles'].values()
+            if isinstance(prof, dict) for m in (prof.get('proven_models') or [])
+        ))
+        if from_profiles:
+            return from_profiles
     if release and release.get('proven_models'):
         return list(release['proven_models'])
     out = []
@@ -113,8 +120,12 @@ def proven_models(release):
 def recorded_unproven_models(release):
     """Models with both a pipeline target and a recorded OCLP profile that are not in proven_models(release)."""
     proven = set(proven_models(release))
+    allowed_targets = ({prof.get('target') for prof in release['profiles'].values() if isinstance(prof, dict)}
+                       if release and isinstance(release.get('profiles'), dict) and release['profiles'] else None)
     out = []
     for p in sorted(DETECT.TARGETS.glob('*.json')):
+        if allowed_targets is not None and p.stem not in allowed_targets:
+            continue
         data = json.loads(p.read_text())
         model = data.get('model')
         if not model or data.get('generic') or model in proven:
@@ -574,9 +585,15 @@ def make_rows(a, c, release_path, cache, userspace_on, run=subprocess.call):
 def preflight(c, release, cache, kit=False):
     """hao doctor --for create-installer, before any question: a failed check stops with doctor's own exit code."""
     checks = DOCTOR_CHECKS('create-installer', FD.where(), release, cache, offline=False)
+    has_metal_llvm = (isinstance(release, dict)
+                      and any(isinstance(x, dict) and x.get('row') == 'metal_llvm'
+                              for x in (release.get('assets') or [])))
+    needs_xcode_metal = (isinstance(release, dict)
+                         and any(isinstance(m, dict) and m.get('row') in ('hello_metallib_golden_gate', 'metallib_repairs_golden_gate')
+                                 for m in (release.get('made_on_mac') or []))
+                         and not has_metal_llvm)
     clt_ok = (isinstance(release, dict) and 'made_on_mac' in release
-              and not any(m.get('row') in ('hello_metallib_golden_gate', 'metallib_repairs_golden_gate')
-                          for m in (release.get('made_on_mac') or []))
+              and not needs_xcode_metal
               and Path('/usr/bin/codesign').is_file())
     if kit or clt_ok:
         why_skip = ' (skipped: pre-staged --kit)' if kit else ' (skipped: Command Line Tools sufficient for this release)'

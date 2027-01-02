@@ -56,7 +56,7 @@ chmod +x hao
 ```
 
 `hao` verifies the release's Ed25519 signatures (`release.json.sig` and `SHA256SUMS.sig`), downloads its own pinned Python runtime, and asks up to three numbered questions:
-1. **Target Mac:** Choose your MacBook Pro model (`MacBookPro16,1`, `MacBookPro11,1`, `MacBookPro9,2`, `MacBookPro8,2`, or `MacBookPro8,1`).
+1. **Target Mac:** Choose your MacBook Pro model (`MacBookPro16,1`, `MacBookPro11,1`, `MacBookPro8,2`, or `MacBookPro8,1`).
 2. **USB Drive:** Choose your external `64 GB+` USB drive (`diskN`) and confirm erasing it (asks for your macOS administrator password once).
 3. **GPU Mode (dual-GPU Macs):** Choose **`auto`** (Automatic Graphics Switching on `MacBookPro16,1`), **`dgpu`** (AMD Radeon GPU; required for external USB-C monitors on `MacBookPro16,1`), or **`igpu`** (Intel integrated graphics; internal display only).
 

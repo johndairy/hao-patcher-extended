@@ -847,6 +847,20 @@ class MultiModelSelectionTest(unittest.TestCase):
         self.assertIsNone(INST.release_assembly(single, None, target='mbp82'))
         self.assertEqual(INST.release_assembly(single, None, target=None), 'mbp92-26B131')
 
+    def test_multi_profile_proven_models_and_metal_llvm_preflight(self):
+        rel = {
+            'proven_models': ['MacBookPro11,1', 'MacBookPro16,1', 'MacBookPro8,1', 'MacBookPro8,2', 'MacBookPro9,2'],
+            'profiles': {
+                'mbp161-26B131': {'target': 'mbp161', 'proven_models': ['MacBookPro16,1']},
+                'mbp111-26B131': {'target': 'mbp111', 'proven_models': ['MacBookPro11,1']},
+                'mbp82-26B131': {'target': 'mbp82', 'proven_models': ['MacBookPro8,2']},
+                'mbp81-26B131': {'target': 'mbp81', 'proven_models': ['MacBookPro8,1']},
+            },
+        }
+        self.assertEqual(INST.proven_models(rel),
+                         ['MacBookPro16,1', 'MacBookPro11,1', 'MacBookPro8,2', 'MacBookPro8,1'])
+        self.assertNotIn('MacBookPro9,2', INST.recorded_unproven_models(rel))
+
     def test_ask_mac_lists_recorded_unproven_models_only_with_flag(self):
         orig = INST.recorded_unproven_models
         orig_t = INST.DETECT.target_for_model
